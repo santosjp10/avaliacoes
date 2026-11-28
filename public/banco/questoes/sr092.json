@@ -1,0 +1,46 @@
+{
+  "id": "sr092",
+  "tipo": "me",
+  "enunciado": "A figura ilustra o reamostramento (resampling) de uma imagem de um pixel original (10 m) para 20 m. Sobre o reamostramento, é correto afirmar:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Processamento digital",
+  "nivel": "Fácil",
+  "linhas": 0,
+  "criterio": "O reamostramento atribui valores à nova grade por interpolação (vizinho mais próximo, bilinear, convolução cúbica). Passar de 10 m para 20 m degrada, e não melhora, a resolução.",
+  "fonte": "adaptada de simulado de concursos enviado pelo professor (banca não identificada)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "aumenta a resolução espacial da imagem."
+    },
+    {
+      "id": "b",
+      "texto": "altera a resolução radiométrica da imagem."
+    },
+    {
+      "id": "c",
+      "texto": "é aplicado apenas para correção atmosférica."
+    },
+    {
+      "id": "d",
+      "texto": "pode usar métodos como vizinho mais próximo, bilinear ou cúbico."
+    },
+    {
+      "id": "e",
+      "texto": "elimina a necessidade de georreferenciamento."
+    }
+  ],
+  "correta": "d",
+  "imagens": [
+    {
+      "src": "img/sr092.png",
+      "pos": "abaixo"
+    }
+  ],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28"
+}

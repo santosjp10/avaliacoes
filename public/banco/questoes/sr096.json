@@ -1,0 +1,46 @@
+{
+  "id": "sr096",
+  "tipo": "me",
+  "enunciado": "A figura mostra o espectro de frequências de uma imagem, com componente de baixa (A) e alta (B) frequência. Na filtragem no domínio de Fourier, a remoção da região (B) tende a:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Processamento digital",
+  "nivel": "Difícil",
+  "linhas": 0,
+  "criterio": "Remover as altas frequências equivale a um filtro passa-baixa: bordas e detalhes finos ficam atenuados e a imagem fica suavizada.",
+  "fonte": "adaptada de simulado de concursos enviado pelo professor (banca não identificada)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "realçar bordas."
+    },
+    {
+      "id": "b",
+      "texto": "aumentar o ruído."
+    },
+    {
+      "id": "c",
+      "texto": "melhorar a resolução espacial."
+    },
+    {
+      "id": "d",
+      "texto": "corrigir o relevo."
+    },
+    {
+      "id": "e",
+      "texto": "suavizar a imagem."
+    }
+  ],
+  "correta": "e",
+  "imagens": [
+    {
+      "src": "img/sr096.png",
+      "pos": "abaixo"
+    }
+  ],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28"
+}

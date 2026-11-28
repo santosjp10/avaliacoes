@@ -1,0 +1,46 @@
+{
+  "id": "sr087",
+  "tipo": "me",
+  "enunciado": "A figura mostra duas texturas de uma mesma classe, com diferentes padrões espaciais: A – textura lisa e B – textura rugosa. Na análise de textura por matriz de coocorrência (GLCM), a imagem B tende a apresentar:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Processamento digital",
+  "nivel": "Médio",
+  "linhas": 0,
+  "criterio": "Textura rugosa tem níveis de cinza mais desordenados: entropia, contraste e variância maiores; homogeneidade e correlação menores.",
+  "fonte": "adaptada de simulado de concursos enviado pelo professor (banca não identificada)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "menor contraste."
+    },
+    {
+      "id": "b",
+      "texto": "maior homogeneidade."
+    },
+    {
+      "id": "c",
+      "texto": "maior entropia."
+    },
+    {
+      "id": "d",
+      "texto": "menor variância."
+    },
+    {
+      "id": "e",
+      "texto": "maior correlação."
+    }
+  ],
+  "correta": "c",
+  "imagens": [
+    {
+      "src": "img/sr087.png",
+      "pos": "abaixo"
+    }
+  ],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28"
+}

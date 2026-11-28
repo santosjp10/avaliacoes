@@ -1,0 +1,46 @@
+{
+  "id": "sr085",
+  "tipo": "me",
+  "enunciado": "A figura compara a mesma área antes (A – multiespectral, 30 m) e depois (B – fusão, 15 m) da fusão de imagens (pan-sharpening). Em geral, a fusão proporciona:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Fusão de imagens",
+  "nivel": "Médio",
+  "linhas": 0,
+  "criterio": "A fusão combina a banda pancromática (melhor resolução espacial) com as multiespectrais. Ganha-se detalhe espacial, mas as cores podem sofrer distorção espectral.",
+  "fonte": "adaptada de simulado de concursos enviado pelo professor (banca não identificada)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "melhor detalhamento espacial, com possível perda da fidelidade espectral."
+    },
+    {
+      "id": "b",
+      "texto": "maior resolução espectral."
+    },
+    {
+      "id": "c",
+      "texto": "aumento do número de bandas."
+    },
+    {
+      "id": "d",
+      "texto": "eliminação de ruídos."
+    },
+    {
+      "id": "e",
+      "texto": "correção atmosférica."
+    }
+  ],
+  "correta": "a",
+  "imagens": [
+    {
+      "src": "img/sr085.png",
+      "pos": "abaixo"
+    }
+  ],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28"
+}

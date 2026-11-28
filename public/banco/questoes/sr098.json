@@ -1,0 +1,46 @@
+{
+  "id": "sr098",
+  "tipo": "me",
+  "enunciado": "A figura apresenta um esquema de amostragem para avaliação da acurácia de uma classificação, com as classes floresta, agricultura e urbano e os pontos amostrais. O método ilustrado corresponde à:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Validação",
+  "nivel": "Médio",
+  "linhas": 0,
+  "criterio": "Os pontos são distribuídos dentro de cada classe mapeada (estratos), garantindo amostras em todas as classes. Atenção: a figura não é muito clara; se quiser evitar recurso, acrescente ao enunciado \"pontos sorteados dentro de cada classe\".",
+  "fonte": "adaptada de simulado de concursos enviado pelo professor (banca não identificada)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "amostragem aleatória simples."
+    },
+    {
+      "id": "b",
+      "texto": "amostragem sistemática."
+    },
+    {
+      "id": "c",
+      "texto": "amostragem por conglomerados."
+    },
+    {
+      "id": "d",
+      "texto": "amostragem estratificada."
+    },
+    {
+      "id": "e",
+      "texto": "amostragem em transectos."
+    }
+  ],
+  "correta": "d",
+  "imagens": [
+    {
+      "src": "img/sr098.png",
+      "pos": "abaixo"
+    }
+  ],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "sr093",
+  "tipo": "me",
+  "enunciado": "A figura mostra a curva de calibração radiométrica de um sensor, que relaciona o número digital (DN) com a radiância no topo da atmosfera (Lλ): Lλ = 0,02·DN + 1,0. Para um DN = 100, a radiância será:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Correções",
+  "nivel": "Médio",
+  "linhas": 0,
+  "criterio": "Lλ = 0,02 × 100 + 1,0 = 3,0 W·m⁻²·sr⁻¹·µm⁻¹. Atenção: a reta desenhada na figura está um pouco abaixo da equação (dá cerca de 2,8 em DN = 100); vale resolver pela equação.",
+  "fonte": "adaptada de simulado de concursos enviado pelo professor (banca não identificada)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "1,0"
+    },
+    {
+      "id": "b",
+      "texto": "2,0"
+    },
+    {
+      "id": "c",
+      "texto": "3,0"
+    },
+    {
+      "id": "d",
+      "texto": "4,0"
+    },
+    {
+      "id": "e",
+      "texto": "5,0"
+    }
+  ],
+  "correta": "c",
+  "imagens": [
+    {
+      "src": "img/sr093.png",
+      "pos": "abaixo"
+    }
+  ],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28"
+}

@@ -1,0 +1,41 @@
+{
+  "id": "sr099",
+  "tipo": "me",
+  "enunciado": "Em avaliação de classificação, o índice Kappa (κ) é preferível à acurácia global porque:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Validação",
+  "nivel": "Médio",
+  "linhas": 0,
+  "criterio": "O Kappa desconta da concordância observada a concordância esperada ao acaso, calculada a partir da própria matriz de confusão.",
+  "fonte": "adaptada de simulado de concursos enviado pelo professor (banca não identificada)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "é calculado apenas com amostras de campo."
+    },
+    {
+      "id": "b",
+      "texto": "considera o acordo ao acaso entre as classes."
+    },
+    {
+      "id": "c",
+      "texto": "gera sempre valores maiores que a acurácia global."
+    },
+    {
+      "id": "d",
+      "texto": "independe da matriz de confusão."
+    },
+    {
+      "id": "e",
+      "texto": "é mais simples de interpretar que a acurácia global."
+    }
+  ],
+  "correta": "b",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28"
+}
