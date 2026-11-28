@@ -6,7 +6,7 @@
   "assunto": "Princípios físicos",
   "nivel": "Médio",
   "linhas": 0,
-  "criterio": "E = σT⁴",
+  "criterio": "Stefan-Boltzmann: M = σ·T⁴, com σ ≈ 5,67 × 10⁻⁸ W·m⁻²·K⁻⁴. Dobrar a temperatura multiplica a emitância por 16.",
   "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
   "alternativas": [
     {
@@ -37,5 +37,6 @@
   "licenca": "CC BY 4.0",
   "contribuidor": "santosjp10",
   "issue": "",
-  "publicadaEm": "2026-11-28"
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
 }

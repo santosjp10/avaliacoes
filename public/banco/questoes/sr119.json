@@ -6,7 +6,7 @@
   "assunto": "Comportamento espectral",
   "nivel": "Médio",
   "linhas": 0,
-  "criterio": "",
+  "criterio": "A água das folhas tem bandas de absorção em torno de 1,45 e 1,94 µm (SWIR): quanto mais úmida a folha, menor a reflectância nessa faixa. O visível é dominado pelos pigmentos.",
   "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
   "alternativas": [
     {
@@ -37,5 +37,6 @@
   "licenca": "CC BY 4.0",
   "contribuidor": "santosjp10",
   "issue": "",
-  "publicadaEm": "2026-11-28"
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
 }

@@ -6,7 +6,7 @@
   "assunto": "Sensores e resoluções",
   "nivel": "Fácil",
   "linhas": 0,
-  "criterio": "",
+  "criterio": "Resolução temporal = intervalo de revisita (ex.: 16 dias no Landsat 8; 5 dias na constelação Sentinel-2). As demais opções descrevem as resoluções espectral, espacial e radiométrica e a largura da faixa.",
   "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
   "alternativas": [
     {
@@ -37,5 +37,6 @@
   "licenca": "CC BY 4.0",
   "contribuidor": "santosjp10",
   "issue": "",
-  "publicadaEm": "2026-11-28"
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
 }

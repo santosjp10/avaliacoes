@@ -6,7 +6,7 @@
   "assunto": "Classificação e validação",
   "nivel": "Difícil",
   "linhas": 0,
-  "criterio": "Comissão = 1 - exatidão do usuário",
+  "criterio": "Erro de comissão: pixel incluído numa classe a que não pertence (erro de inclusão) = 1 − exatidão do usuário. A alternativa sobre pixel de referência não incluído no mapa descreve o erro de omissão.",
   "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
   "alternativas": [
     {
@@ -37,5 +37,6 @@
   "licenca": "CC BY 4.0",
   "contribuidor": "santosjp10",
   "issue": "",
-  "publicadaEm": "2026-11-28"
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
 }

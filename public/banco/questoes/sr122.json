@@ -6,7 +6,7 @@
   "assunto": "Índices de vegetação",
   "nivel": "Médio",
   "linhas": 0,
-  "criterio": "",
+  "criterio": "EVI = 2,5·(NIR − Red)/(NIR + 6·Red − 7,5·Blue + 1). A banda azul corrige aerossóis, e os termos de ajuste reduzem a influência do solo e a saturação em dosséis densos.",
   "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
   "alternativas": [
     {
@@ -37,5 +37,6 @@
   "licenca": "CC BY 4.0",
   "contribuidor": "santosjp10",
   "issue": "",
-  "publicadaEm": "2026-11-28"
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
 }

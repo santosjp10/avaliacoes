@@ -6,7 +6,7 @@
   "assunto": "Princípios físicos",
   "nivel": "Fácil",
   "linhas": 0,
-  "criterio": "",
+  "criterio": "Certo. Corpo negro: ε = 1 em todos os comprimentos de onda. Corpo cinza: ε constante e menor que 1. Corpos reais (radiadores seletivos) têm ε variável com o comprimento de onda.",
   "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
   "alternativas": [],
   "correta": "V",
@@ -16,5 +16,6 @@
   "licenca": "CC BY 4.0",
   "contribuidor": "santosjp10",
   "issue": "",
-  "publicadaEm": "2026-11-28"
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
 }

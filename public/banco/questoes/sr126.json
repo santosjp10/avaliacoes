@@ -6,7 +6,7 @@
   "assunto": "Processamento digital de imagens",
   "nivel": "Difícil",
   "linhas": 0,
-  "criterio": "a = 255/150 = 1,70; b = -50 * 1,70 = -85",
+  "criterio": "a = 255/(200 − 50) = 1,70; b = −50 × 1,70 = −85. Conferência: 50 → 0 e 200 → 255.",
   "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
   "alternativas": [
     {
@@ -37,5 +37,6 @@
   "licenca": "CC BY 4.0",
   "contribuidor": "santosjp10",
   "issue": "",
-  "publicadaEm": "2026-11-28"
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
 }

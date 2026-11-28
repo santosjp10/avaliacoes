@@ -6,7 +6,7 @@
   "assunto": "Comportamento espectral",
   "nivel": "Fácil",
   "linhas": 0,
-  "criterio": "",
+  "criterio": "Sedimentos em suspensão espalham a radiação e aumentam a reflectância no visível, sobretudo no verde e no vermelho. Em concentrações altas a reflectância também sobe no NIR; por isso a alternativa original sobre o NIR foi trocada, pois também era correta.",
   "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
   "alternativas": [
     {
@@ -19,7 +19,7 @@
     },
     {
       "id": "c",
-      "texto": "aumentar a reflectância no infravermelho próximo."
+      "texto": "reduzir a reflectância em todas as faixas do espectro óptico."
     },
     {
       "id": "d",
@@ -37,5 +37,6 @@
   "licenca": "CC BY 4.0",
   "contribuidor": "santosjp10",
   "issue": "",
-  "publicadaEm": "2026-11-28"
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
 }

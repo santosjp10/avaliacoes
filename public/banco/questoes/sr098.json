@@ -1,12 +1,12 @@
 {
   "id": "sr098",
   "tipo": "me",
-  "enunciado": "A figura apresenta um esquema de amostragem para avaliação da acurácia de uma classificação, com as classes floresta, agricultura e urbano e os pontos amostrais. O método ilustrado corresponde à:",
+  "enunciado": "A figura apresenta um esquema de amostragem para avaliação da acurácia de uma classificação, com as classes floresta, agricultura e urbano. Os pontos amostrais foram sorteados separadamente dentro de cada classe do mapa. O método ilustrado corresponde à:",
   "disciplina": "Sensoriamento Remoto",
   "assunto": "Validação",
   "nivel": "Médio",
   "linhas": 0,
-  "criterio": "Os pontos são distribuídos dentro de cada classe mapeada (estratos), garantindo amostras em todas as classes. Atenção: a figura não é muito clara; se quiser evitar recurso, acrescente ao enunciado \"pontos sorteados dentro de cada classe\".",
+  "criterio": "Sortear pontos dentro de cada classe mapeada (estrato) é amostragem aleatória estratificada, que garante amostras em todas as classes, inclusive nas raras. Na aleatória simples, os pontos são sorteados sobre toda a área, sem considerar as classes.",
   "fonte": "adaptada de simulado de concursos enviado pelo professor (banca não identificada)",
   "alternativas": [
     {
@@ -42,5 +42,6 @@
   "licenca": "CC BY 4.0",
   "contribuidor": "santosjp10",
   "issue": "",
-  "publicadaEm": "2026-11-28"
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
 }

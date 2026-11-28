@@ -6,7 +6,7 @@
   "assunto": "Aplicações",
   "nivel": "Médio",
   "linhas": 0,
-  "criterio": "",
+  "criterio": "O Programa Queimadas do INPE usa sensores de moderada resolução espacial e alta frequência de observação (MODIS, VIIRS e o geoestacionário GOES), com bandas no infravermelho médio e termal.",
   "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
   "alternativas": [
     {
@@ -37,5 +37,6 @@
   "licenca": "CC BY 4.0",
   "contribuidor": "santosjp10",
   "issue": "",
-  "publicadaEm": "2026-11-28"
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
 }

@@ -6,7 +6,7 @@
   "assunto": "Comportamento espectral",
   "nivel": "Médio",
   "linhas": 0,
-  "criterio": "",
+  "criterio": "Certo. A umidade escurece o solo: a água ocupa os poros e absorve radiação, o que reduz a reflectância em todo o espectro óptico.",
   "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
   "alternativas": [],
   "correta": "V",
@@ -16,5 +16,6 @@
   "licenca": "CC BY 4.0",
   "contribuidor": "santosjp10",
   "issue": "",
-  "publicadaEm": "2026-11-28"
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
 }

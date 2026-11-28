@@ -6,7 +6,7 @@
   "assunto": "Índices de vegetação",
   "nivel": "Médio",
   "linhas": 0,
-  "criterio": "",
+  "criterio": "NDMI = (NIR − SWIR)/(NIR + SWIR): sensível ao teor de água da vegetação, útil para estresse hídrico e risco de fogo.",
   "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
   "alternativas": [
     {
@@ -37,5 +37,6 @@
   "licenca": "CC BY 4.0",
   "contribuidor": "santosjp10",
   "issue": "",
-  "publicadaEm": "2026-11-28"
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
 }

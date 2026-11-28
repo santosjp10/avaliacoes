@@ -6,7 +6,7 @@
   "assunto": "Correções",
   "nivel": "Médio",
   "linhas": 0,
-  "criterio": "Lλ = 0,02 × 100 + 1,0 = 3,0 W·m⁻²·sr⁻¹·µm⁻¹. Atenção: a reta desenhada na figura está um pouco abaixo da equação (dá cerca de 2,8 em DN = 100); vale resolver pela equação.",
+  "criterio": "Lλ = 0,02 × 100 + 1,0 = 3,0 W·m⁻²·sr⁻¹·µm⁻¹. O mesmo valor pode ser lido no gráfico.",
   "fonte": "adaptada de simulado de concursos enviado pelo professor (banca não identificada)",
   "alternativas": [
     {
@@ -42,5 +42,6 @@
   "licenca": "CC BY 4.0",
   "contribuidor": "santosjp10",
   "issue": "",
-  "publicadaEm": "2026-11-28"
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
 }

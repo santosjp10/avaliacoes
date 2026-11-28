@@ -6,7 +6,7 @@
   "assunto": "Princípios físicos",
   "nivel": "Médio",
   "linhas": 0,
-  "criterio": "6000/300 = 20",
+  "criterio": "Lei de Wien: λmáx = 2.898 µm·K / T. Para 300 K, λmáx ≈ 9,7 µm (termal); para 6.000 K, λmáx ≈ 0,48 µm (visível). Razão: 6.000/300 = 20.",
   "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
   "alternativas": [
     {
@@ -37,5 +37,6 @@
   "licenca": "CC BY 4.0",
   "contribuidor": "santosjp10",
   "issue": "",
-  "publicadaEm": "2026-11-28"
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
 }

@@ -1,12 +1,12 @@
 {
   "id": "sr038",
   "tipo": "me",
-  "enunciado": "A figura mostra a incorporação de três bandas espectrais (B4, B3 e B2 do Landsat) na composição colorida RGB. A composição RGB (4-3-2) é utilizada com o objetivo principal de:",
+  "enunciado": "A figura mostra a combinação das bandas B4 (infravermelho próximo), B3 (vermelho) e B2 (verde) dos sensores TM/ETM+ (Landsat 5 e 7) nos canais R, G e B. A composição colorida RGB 4-3-2 é utilizada com o objetivo principal de:",
   "disciplina": "Sensoriamento Remoto",
   "assunto": "Composições coloridas",
   "nivel": "Médio",
   "linhas": 0,
-  "criterio": "Nos Landsat 5 e 7, as bandas 4 (NIR), 3 (vermelho) e 2 (verde) em RGB formam a falsa-cor infravermelha clássica, que realça a vegetação (em vermelho). Atenção: na figura a composição aparece em tons de verde, o que não corresponde à falsa-cor real; vale comentar com a turma. Nos Landsat 8 e 9, a numeração muda (NIR = B5).",
+  "criterio": "Com o infravermelho próximo no canal vermelho, a vegetação sadia aparece em tons de vermelho intenso (falsa-cor infravermelha clássica), o que realça a vegetação. Cores naturais exigiriam R = vermelho, G = verde e B = azul (3-2-1 no TM). No Landsat 8 e 9 a composição equivalente é 5-4-3.",
   "fonte": "adaptada de ANM/CEBRASPE, 2025; banca e ano conforme a figura-resumo enviada pelo professor, não conferidos na prova original",
   "alternativas": [
     {
@@ -42,5 +42,6 @@
   "licenca": "CC BY 4.0",
   "contribuidor": "santosjp10",
   "issue": "",
-  "publicadaEm": "2026-11-28"
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
 }

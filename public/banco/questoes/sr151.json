@@ -6,7 +6,7 @@
   "assunto": "Sensores e resoluções",
   "nivel": "Médio",
   "linhas": 0,
-  "criterio": "",
+  "criterio": "Whisk broom (ex.: TM/ETM+) varre transversalmente com espelho oscilante; push broom (ex.: OLI, MSI) usa arranjos lineares que registram uma linha inteira de cada vez.",
   "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
   "alternativas": [
     {
@@ -37,5 +37,6 @@
   "licenca": "CC BY 4.0",
   "contribuidor": "santosjp10",
   "issue": "",
-  "publicadaEm": "2026-11-28"
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
 }

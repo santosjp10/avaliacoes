@@ -6,7 +6,7 @@
   "assunto": "Classificação e validação",
   "nivel": "Fácil",
   "linhas": 0,
-  "criterio": "",
+  "criterio": "Errado. Na classificação não supervisionada (K-médias, ISODATA), o algoritmo agrupa os pixels sem amostras; o analista rotula os grupos depois.",
   "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
   "alternativas": [],
   "correta": "F",
@@ -16,5 +16,6 @@
   "licenca": "CC BY 4.0",
   "contribuidor": "santosjp10",
   "issue": "",
-  "publicadaEm": "2026-11-28"
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
 }

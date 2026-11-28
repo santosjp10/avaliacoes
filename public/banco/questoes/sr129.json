@@ -6,7 +6,7 @@
   "assunto": "Classificação e validação",
   "nivel": "Médio",
   "linhas": 0,
-  "criterio": "",
+  "criterio": "Exatidão do usuário = acertos da classe / total classificado como a classe no mapa; é o complemento do erro de comissão. A proporção de pixels de referência corretamente mapeados é a exatidão do produtor.",
   "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
   "alternativas": [
     {
@@ -37,5 +37,6 @@
   "licenca": "CC BY 4.0",
   "contribuidor": "santosjp10",
   "issue": "",
-  "publicadaEm": "2026-11-28"
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
 }

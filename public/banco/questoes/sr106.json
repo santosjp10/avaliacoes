@@ -1,12 +1,12 @@
 {
   "id": "sr106",
   "tipo": "me",
-  "enunciado": "A Grandeza Física que representa a quantidade de energia radiante emitida por unidade de área, por unidade de ângulo sólido, em uma determinada direção, é denominada:",
+  "enunciado": "A grandeza radiométrica que expressa o fluxo radiante que deixa uma superfície, por unidade de área projetada e por unidade de ângulo sólido, em uma determinada direção, é denominada:",
   "disciplina": "Sensoriamento Remoto",
   "assunto": "Princípios físicos",
   "nivel": "Fácil",
   "linhas": 0,
-  "criterio": "Radiância é a grandeza medida pelos sensores",
+  "criterio": "Radiância (W·m⁻²·sr⁻¹) é a grandeza medida pelos sensores. Irradiância é o fluxo que incide numa superfície por unidade de área, sem dependência de direção; reflectância é uma razão adimensional.",
   "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
   "alternativas": [
     {
@@ -37,5 +37,6 @@
   "licenca": "CC BY 4.0",
   "contribuidor": "santosjp10",
   "issue": "",
-  "publicadaEm": "2026-11-28"
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
 }

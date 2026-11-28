@@ -6,7 +6,7 @@
   "assunto": "Sensores e resoluções",
   "nivel": "Médio",
   "linhas": 0,
-  "criterio": "Swath ≈ 2·h·tan(FOV/2)",
+  "criterio": "Swath ≈ 2·h·tan(FOV/2) = 2 × 700 km × tan 30° ≈ 2 × 700 × 0,577 ≈ 808 km (aproximação de terreno plano).",
   "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
   "alternativas": [
     {
@@ -37,5 +37,6 @@
   "licenca": "CC BY 4.0",
   "contribuidor": "santosjp10",
   "issue": "",
-  "publicadaEm": "2026-11-28"
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
 }

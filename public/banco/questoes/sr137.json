@@ -6,7 +6,7 @@
   "assunto": "Agricultura e VANTs",
   "nivel": "Médio",
   "linhas": 0,
-  "criterio": "",
+  "criterio": "Câmeras RGB de alta resolução mostram falhas e desuniformidades visíveis. Estresse hídrico e temperatura exigem sensor termal, NDVI exige banda NIR e a detecção pré-sintomática exige sensores multi ou hiperespectrais.",
   "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
   "alternativas": [
     {
@@ -37,5 +37,6 @@
   "licenca": "CC BY 4.0",
   "contribuidor": "santosjp10",
   "issue": "",
-  "publicadaEm": "2026-11-28"
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
 }

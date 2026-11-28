@@ -6,7 +6,7 @@
   "assunto": "Sensores e resoluções",
   "nivel": "Médio",
   "linhas": 0,
-  "criterio": "B2, B3, B4 e B8 têm 10 m",
+  "criterio": "No Sentinel-2 (MSI), as bandas B2 (azul), B3 (verde), B4 (vermelho) e B8 (NIR) têm 10 m; red-edge e SWIR têm 20 m; B1, B9 e B10, 60 m. O MSI não tem banda termal.",
   "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
   "alternativas": [
     {
@@ -37,5 +37,6 @@
   "licenca": "CC BY 4.0",
   "contribuidor": "santosjp10",
   "issue": "",
-  "publicadaEm": "2026-11-28"
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
 }

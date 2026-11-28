@@ -1,12 +1,12 @@
 {
   "id": "sr099",
   "tipo": "me",
-  "enunciado": "Em avaliação de classificação, o índice Kappa (κ) é preferível à acurácia global porque:",
+  "enunciado": "Em avaliação de classificação, o índice Kappa (κ) difere da acurácia global porque:",
   "disciplina": "Sensoriamento Remoto",
   "assunto": "Validação",
   "nivel": "Médio",
   "linhas": 0,
-  "criterio": "O Kappa desconta da concordância observada a concordância esperada ao acaso, calculada a partir da própria matriz de confusão.",
+  "criterio": "O Kappa desconta da concordância observada a concordância esperada ao acaso, calculada a partir dos totais marginais da matriz de confusão: κ = (po − pe)/(1 − pe). Observação: a literatura recente (ex.: Pontius e Millones, 2011) recomenda relatar também as exatidões global, do produtor e do usuário, e não apenas o Kappa.",
   "fonte": "adaptada de simulado de concursos enviado pelo professor (banca não identificada)",
   "alternativas": [
     {
@@ -37,5 +37,6 @@
   "licenca": "CC BY 4.0",
   "contribuidor": "santosjp10",
   "issue": "",
-  "publicadaEm": "2026-11-28"
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
 }

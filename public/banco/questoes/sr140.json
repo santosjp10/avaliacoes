@@ -6,7 +6,7 @@
   "assunto": "Sensores e resoluções",
   "nivel": "Médio",
   "linhas": 0,
-  "criterio": "",
+  "criterio": "Certo. O OLI-2 do Landsat 9 quantiza em 14 bits (16.384 níveis); o OLI do Landsat 8 usa 12 bits e o TM do Landsat 5 usava 8 bits.",
   "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
   "alternativas": [],
   "correta": "V",
@@ -16,5 +16,6 @@
   "licenca": "CC BY 4.0",
   "contribuidor": "santosjp10",
   "issue": "",
-  "publicadaEm": "2026-11-28"
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
 }

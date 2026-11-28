@@ -6,7 +6,7 @@
   "assunto": "Classificação e validação",
   "nivel": "Difícil",
   "linhas": 0,
-  "criterio": "",
+  "criterio": "Com exatidão global 0,85 e κ = 0,20, a concordância esperada ao acaso é pe = (0,85 − 0,20)/(1 − 0,20) ≈ 0,81: o mapa acerta pouco além do acaso, situação típica de classes muito desbalanceadas.",
   "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
   "alternativas": [
     {
@@ -37,5 +37,6 @@
   "licenca": "CC BY 4.0",
   "contribuidor": "santosjp10",
   "issue": "",
-  "publicadaEm": "2026-11-28"
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
 }

@@ -6,7 +6,7 @@
   "assunto": "Classificação e validação",
   "nivel": "Médio",
   "linhas": 0,
-  "criterio": "A separação é obrigatória para evitar overfitting e estimar a exatidão real",
+  "criterio": "Errado. A exatidão deve ser estimada com amostras independentes das de treinamento, para evitar sobreajuste (overfitting). O erro OOB do Random Forest é uma estimativa interna e não substitui essa validação.",
   "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
   "alternativas": [],
   "correta": "F",
@@ -16,5 +16,6 @@
   "licenca": "CC BY 4.0",
   "contribuidor": "santosjp10",
   "issue": "",
-  "publicadaEm": "2026-11-28"
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
 }

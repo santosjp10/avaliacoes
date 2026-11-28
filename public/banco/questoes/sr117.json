@@ -6,7 +6,7 @@
   "assunto": "Radar",
   "nivel": "Difícil",
   "linhas": 0,
-  "criterio": "",
+  "criterio": "Encostas voltadas para a antena recebem o sinal com pequeno ângulo de incidência local e aparecem claras, com encurtamento (foreshortening) e, se mais inclinadas que o ângulo de incidência, layover. A sombra ocorre nas encostas opostas e íngremes.",
   "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
   "alternativas": [
     {
@@ -37,5 +37,6 @@
   "licenca": "CC BY 4.0",
   "contribuidor": "santosjp10",
   "issue": "",
-  "publicadaEm": "2026-11-28"
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
 }

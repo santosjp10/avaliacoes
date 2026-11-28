@@ -6,7 +6,7 @@
   "assunto": "Agricultura e VANTs",
   "nivel": "Fácil",
   "linhas": 0,
-  "criterio": "",
+  "criterio": "O NDVI responde à biomassa verde e ao vigor; mapas de NDVI orientam o manejo localizado (zonas de manejo, adubação em taxa variável).",
   "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
   "alternativas": [
     {
@@ -37,5 +37,6 @@
   "licenca": "CC BY 4.0",
   "contribuidor": "santosjp10",
   "issue": "",
-  "publicadaEm": "2026-11-28"
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
 }

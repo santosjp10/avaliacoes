@@ -6,7 +6,7 @@
   "assunto": "Plataformas e órbitas",
   "nivel": "Médio",
   "linhas": 0,
-  "criterio": "Landsat leva ~99 minutos para uma órbita completa",
+  "criterio": "O Landsat 8 completa uma órbita em cerca de 99 minutos (~14,5 órbitas por dia). Períodos de 24 h são de órbitas geoestacionárias.",
   "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
   "alternativas": [
     {
@@ -37,5 +37,6 @@
   "licenca": "CC BY 4.0",
   "contribuidor": "santosjp10",
   "issue": "",
-  "publicadaEm": "2026-11-28"
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
 }

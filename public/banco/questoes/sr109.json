@@ -6,7 +6,7 @@
   "assunto": "Interação com a atmosfera",
   "nivel": "Médio",
   "linhas": 0,
-  "criterio": "",
+  "criterio": "As principais janelas estão no visível, no infravermelho próximo e de ondas curtas, no termal (cerca de 8–14 µm) e nas micro-ondas. Raios X, ultravioleta extremo e grande parte do infravermelho distante são absorvidos pela atmosfera.",
   "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
   "alternativas": [
     {
@@ -37,5 +37,6 @@
   "licenca": "CC BY 4.0",
   "contribuidor": "santosjp10",
   "issue": "",
-  "publicadaEm": "2026-11-28"
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
 }
