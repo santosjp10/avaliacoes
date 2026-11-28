@@ -1,0 +1,20 @@
+{
+  "id": "sr128",
+  "tipo": "vf",
+  "enunciado": "A Análise por Componentes Principais (ACP) é uma técnica de transformação espectral que gera componentes não correlacionadas, concentrando a variância da imagem nas primeiras componentes.",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Processamento digital de imagens",
+  "nivel": "Médio",
+  "linhas": 0,
+  "criterio": "",
+  "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
+  "alternativas": [],
+  "correta": "V",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28"
+}

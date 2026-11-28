@@ -1,0 +1,41 @@
+{
+  "id": "sr133",
+  "tipo": "me",
+  "enunciado": "O sistema PRODES, do INPE, utiliza imagens de satélite para:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Aplicações",
+  "nivel": "Médio",
+  "linhas": 0,
+  "criterio": "",
+  "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "previsão do tempo."
+    },
+    {
+      "id": "b",
+      "texto": "monitoramento do desmatamento na Amazônia Legal por corte raso."
+    },
+    {
+      "id": "c",
+      "texto": "mapeamento de solos."
+    },
+    {
+      "id": "d",
+      "texto": "detecção de navios."
+    },
+    {
+      "id": "e",
+      "texto": "medição de marés."
+    }
+  ],
+  "correta": "b",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28"
+}

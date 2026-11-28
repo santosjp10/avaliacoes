@@ -1,0 +1,41 @@
+{
+  "id": "sr141",
+  "tipo": "me",
+  "enunciado": "A Lei de Stefan-Boltzmann estabelece que a energia total emitida por um corpo negro é proporcional a:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Princípios físicos",
+  "nivel": "Médio",
+  "linhas": 0,
+  "criterio": "E = σT⁴",
+  "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "T."
+    },
+    {
+      "id": "b",
+      "texto": "T²."
+    },
+    {
+      "id": "c",
+      "texto": "T³."
+    },
+    {
+      "id": "d",
+      "texto": "T⁴."
+    },
+    {
+      "id": "e",
+      "texto": "1/T."
+    }
+  ],
+  "correta": "d",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28"
+}

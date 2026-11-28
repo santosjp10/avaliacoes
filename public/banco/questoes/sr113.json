@@ -1,0 +1,41 @@
+{
+  "id": "sr113",
+  "tipo": "me",
+  "enunciado": "Sobre a resolução espacial, é correto afirmar que:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Sensores e resoluções",
+  "nivel": "Médio",
+  "linhas": 0,
+  "criterio": "",
+  "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "quanto menor o IFOV projetado no terreno, maior o nível de detalhe que pode ser distinguido."
+    },
+    {
+      "id": "b",
+      "texto": "quanto maior o valor em metros, maior o detalhamento da imagem."
+    },
+    {
+      "id": "c",
+      "texto": "é sinônimo exato de tamanho do pixel em todas as situações."
+    },
+    {
+      "id": "d",
+      "texto": "independe da altitude da plataforma."
+    },
+    {
+      "id": "e",
+      "texto": "sensores de radar não possuem resolução espacial."
+    }
+  ],
+  "correta": "a",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28"
+}

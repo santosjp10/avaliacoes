@@ -1,0 +1,41 @@
+{
+  "id": "sr143",
+  "tipo": "me",
+  "enunciado": "A sigla SAR significa:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Radar",
+  "nivel": "Fácil",
+  "linhas": 0,
+  "criterio": "",
+  "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "Sistema de Alta Resolução."
+    },
+    {
+      "id": "b",
+      "texto": "Sensor de Alerta Remoto."
+    },
+    {
+      "id": "c",
+      "texto": "Synthetic Aperture Radar (Radar de Abertura Sintética)."
+    },
+    {
+      "id": "d",
+      "texto": "Sistema Analógico de Radiância."
+    },
+    {
+      "id": "e",
+      "texto": "Satélite de Alta Resolução."
+    }
+  ],
+  "correta": "c",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28"
+}

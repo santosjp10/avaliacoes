@@ -1,0 +1,41 @@
+{
+  "id": "sr106",
+  "tipo": "me",
+  "enunciado": "A Grandeza Física que representa a quantidade de energia radiante emitida por unidade de área, por unidade de ângulo sólido, em uma determinada direção, é denominada:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Princípios físicos",
+  "nivel": "Fácil",
+  "linhas": 0,
+  "criterio": "Radiância é a grandeza medida pelos sensores",
+  "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "Irradiância."
+    },
+    {
+      "id": "b",
+      "texto": "Radiância."
+    },
+    {
+      "id": "c",
+      "texto": "Reflectância."
+    },
+    {
+      "id": "d",
+      "texto": "Emissividade."
+    },
+    {
+      "id": "e",
+      "texto": "Fluxo radiante."
+    }
+  ],
+  "correta": "b",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28"
+}

@@ -1,0 +1,41 @@
+{
+  "id": "sr151",
+  "tipo": "me",
+  "enunciado": "A diferença entre os sensores \"whisk broom\" e \"push broom\" é que:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Sensores e resoluções",
+  "nivel": "Médio",
+  "linhas": 0,
+  "criterio": "",
+  "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "o whisk broom usa um espelho oscilante para varrer a cena, enquanto o push broom usa arranjos lineares de detectores."
+    },
+    {
+      "id": "b",
+      "texto": "o push broom usa um espelho oscilante e o whisk broom arranjos lineares."
+    },
+    {
+      "id": "c",
+      "texto": "ambos usam apenas um detector."
+    },
+    {
+      "id": "d",
+      "texto": "o whisk broom é usado apenas em radar."
+    },
+    {
+      "id": "e",
+      "texto": "o push broom não permite imageamento."
+    }
+  ],
+  "correta": "a",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28"
+}

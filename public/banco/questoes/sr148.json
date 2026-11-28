@@ -1,0 +1,41 @@
+{
+  "id": "sr148",
+  "tipo": "me",
+  "enunciado": "Em imagens ópticas, a presença de sedimentos em suspensão na água tende a:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Comportamento espectral",
+  "nivel": "Fácil",
+  "linhas": 0,
+  "criterio": "",
+  "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "aumentar a reflectância no visível, especialmente no verde e vermelho, tornando a água mais clara."
+    },
+    {
+      "id": "b",
+      "texto": "diminuir a reflectância no visível, tornando a água mais escura."
+    },
+    {
+      "id": "c",
+      "texto": "aumentar a reflectância no infravermelho próximo."
+    },
+    {
+      "id": "d",
+      "texto": "não alterar a assinatura espectral da água."
+    },
+    {
+      "id": "e",
+      "texto": "tornar a água invisível nas imagens."
+    }
+  ],
+  "correta": "a",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "sr154",
+  "tipo": "vf",
+  "enunciado": "Sensores imageadores ópticos não conseguem obter imagens através de nuvens espessas, o que torna o radar uma alternativa para regiões de alta nebulosidade.",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Aplicações",
+  "nivel": "Fácil",
+  "linhas": 0,
+  "criterio": "",
+  "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
+  "alternativas": [],
+  "correta": "V",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28"
+}

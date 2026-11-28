@@ -1,0 +1,41 @@
+{
+  "id": "sr117",
+  "tipo": "me",
+  "enunciado": "Em uma imagem SAR de uma encosta voltada para o sensor (foreslope), espera-se:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Radar",
+  "nivel": "Difícil",
+  "linhas": 0,
+  "criterio": "",
+  "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "sombreamento (shadow), pois a encosta bloqueia o sinal."
+    },
+    {
+      "id": "b",
+      "texto": "layover, independentemente da inclinação."
+    },
+    {
+      "id": "c",
+      "texto": "ausência total de retorno."
+    },
+    {
+      "id": "d",
+      "texto": "speckle nulo."
+    },
+    {
+      "id": "e",
+      "texto": "alto retroespalhamento, pois a superfície é iluminada mais diretamente."
+    }
+  ],
+  "correta": "e",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28"
+}

@@ -1,0 +1,41 @@
+{
+  "id": "sr139",
+  "tipo": "me",
+  "enunciado": "O satélite Sentinel-2, do programa Copernicus, possui resolução espacial de 10 m nas bandas:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Sensores e resoluções",
+  "nivel": "Médio",
+  "linhas": 0,
+  "criterio": "B2, B3, B4 e B8 têm 10 m",
+  "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "apenas no infravermelho termal."
+    },
+    {
+      "id": "b",
+      "texto": "azul, verde, vermelho e NIR."
+    },
+    {
+      "id": "c",
+      "texto": "apenas no SWIR."
+    },
+    {
+      "id": "d",
+      "texto": "apenas no red-edge."
+    },
+    {
+      "id": "e",
+      "texto": "em todas as 13 bandas."
+    }
+  ],
+  "correta": "b",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28"
+}

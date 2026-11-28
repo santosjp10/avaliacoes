@@ -1,0 +1,20 @@
+{
+  "id": "sr138",
+  "tipo": "vf",
+  "enunciado": "Sensores multiespectrais em VANTs podem operar com bandas no vermelho e infravermelho próximo, permitindo o cálculo de NDVI em alta resolução espacial.",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Agricultura e VANTs",
+  "nivel": "Médio",
+  "linhas": 0,
+  "criterio": "",
+  "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
+  "alternativas": [],
+  "correta": "V",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28"
+}

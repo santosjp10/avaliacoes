@@ -1,0 +1,41 @@
+{
+  "id": "sr120",
+  "tipo": "me",
+  "enunciado": "A água limpa e profunda, em imagens ópticas, tipicamente apresenta:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Comportamento espectral",
+  "nivel": "Fácil",
+  "linhas": 0,
+  "criterio": "",
+  "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "alta reflectância no infravermelho próximo."
+    },
+    {
+      "id": "b",
+      "texto": "reflectância máxima no vermelho."
+    },
+    {
+      "id": "c",
+      "texto": "assinatura espectral idêntica à da vegetação."
+    },
+    {
+      "id": "d",
+      "texto": "alto retroespalhamento no visível."
+    },
+    {
+      "id": "e",
+      "texto": "baixa reflectância no visível e muito baixa no infravermelho próximo."
+    }
+  ],
+  "correta": "e",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28"
+}

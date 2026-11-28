@@ -1,0 +1,20 @@
+{
+  "id": "sr146",
+  "tipo": "vf",
+  "enunciado": "A validação de uma classificação por árvores de decisão (como Random Forest) não exige separação de amostras independentes de treino e teste, desde que o modelo tenha alta acurácia.",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Classificação e validação",
+  "nivel": "Médio",
+  "linhas": 0,
+  "criterio": "A separação é obrigatória para evitar overfitting e estimar a exatidão real",
+  "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
+  "alternativas": [],
+  "correta": "F",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28"
+}

@@ -1,0 +1,41 @@
+{
+  "id": "sr122",
+  "tipo": "me",
+  "enunciado": "O índice EVI (Enhanced Vegetation Index) foi desenvolvido para:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Índices de vegetação",
+  "nivel": "Médio",
+  "linhas": 0,
+  "criterio": "",
+  "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "reduzir influências atmosféricas e saturação em áreas de vegetação densa, incorporando a banda azul."
+    },
+    {
+      "id": "b",
+      "texto": "substituir o NDVI em todas as aplicações."
+    },
+    {
+      "id": "c",
+      "texto": "medir apenas umidade do solo."
+    },
+    {
+      "id": "d",
+      "texto": "estimar temperatura da superfície."
+    },
+    {
+      "id": "e",
+      "texto": "detectar apenas áreas queimadas."
+    }
+  ],
+  "correta": "a",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28"
+}

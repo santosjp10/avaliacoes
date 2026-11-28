@@ -1,0 +1,41 @@
+{
+  "id": "sr131",
+  "tipo": "me",
+  "enunciado": "O classificador de máxima verossimilhança (MAXVER) pressupõe que:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Classificação e validação",
+  "nivel": "Médio",
+  "linhas": 0,
+  "criterio": "",
+  "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "não seja necessário fornecer amostras de treinamento."
+    },
+    {
+      "id": "b",
+      "texto": "as bandas sejam sempre independentes."
+    },
+    {
+      "id": "c",
+      "texto": "os dados sejam sempre radar."
+    },
+    {
+      "id": "d",
+      "texto": "as classes tenham distribuição normal multivariada."
+    },
+    {
+      "id": "e",
+      "texto": "a imagem tenha apenas duas classes."
+    }
+  ],
+  "correta": "d",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28"
+}

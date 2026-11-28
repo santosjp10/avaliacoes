@@ -1,0 +1,20 @@
+{
+  "id": "sr124",
+  "tipo": "vf",
+  "enunciado": "O índice SAVI (Soil-Adjusted Vegetation Index) foi proposto para reduzir a influência do solo exposto na estimativa de vegetação, especialmente em áreas com cobertura vegetal esparsa.",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Índices de vegetação",
+  "nivel": "Fácil",
+  "linhas": 0,
+  "criterio": "",
+  "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
+  "alternativas": [],
+  "correta": "V",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28"
+}

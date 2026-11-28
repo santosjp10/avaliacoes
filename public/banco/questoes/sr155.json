@@ -1,0 +1,41 @@
+{
+  "id": "sr155",
+  "tipo": "me",
+  "enunciado": "Considerando uma matriz de confusão, o erro de comissão ocorre quando:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Classificação e validação",
+  "nivel": "Difícil",
+  "linhas": 0,
+  "criterio": "Comissão = 1 - exatidão do usuário",
+  "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "um pixel da classe de referência não é incluído no mapa."
+    },
+    {
+      "id": "b",
+      "texto": "a exatidão global é superior a 90%."
+    },
+    {
+      "id": "c",
+      "texto": "um pixel é classificado em uma classe da qual não faz parte na realidade."
+    },
+    {
+      "id": "d",
+      "texto": "o índice kappa é negativo."
+    },
+    {
+      "id": "e",
+      "texto": "não há dados de referência."
+    }
+  ],
+  "correta": "c",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28"
+}

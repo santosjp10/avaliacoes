@@ -1,0 +1,41 @@
+{
+  "id": "sr112",
+  "tipo": "me",
+  "enunciado": "A resolução temporal de um sensor orbital é definida como:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Sensores e resoluções",
+  "nivel": "Fácil",
+  "linhas": 0,
+  "criterio": "",
+  "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "o número de bandas espectrais disponíveis."
+    },
+    {
+      "id": "b",
+      "texto": "a menor área do terreno representada por um pixel."
+    },
+    {
+      "id": "c",
+      "texto": "o intervalo de tempo entre duas aquisições consecutivas da mesma área."
+    },
+    {
+      "id": "d",
+      "texto": "o número de níveis de quantização do sinal."
+    },
+    {
+      "id": "e",
+      "texto": "a largura da faixa imageada."
+    }
+  ],
+  "correta": "c",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28"
+}

@@ -1,0 +1,41 @@
+{
+  "id": "sr115",
+  "tipo": "me",
+  "enunciado": "A órbita heliossíncrona é preferida para satélites de recursos terrestres porque:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Plataformas e órbitas",
+  "nivel": "Médio",
+  "linhas": 0,
+  "criterio": "",
+  "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "permite observação contínua de um mesmo ponto."
+    },
+    {
+      "id": "b",
+      "texto": "elimina totalmente a cobertura de nuvens."
+    },
+    {
+      "id": "c",
+      "texto": "mantém condições de iluminação solar semelhantes entre passagens, favorecendo comparações multitemporais."
+    },
+    {
+      "id": "d",
+      "texto": "dispensa correção geométrica."
+    },
+    {
+      "id": "e",
+      "texto": "tem altitude idêntica à dos satélites geoestacionários."
+    }
+  ],
+  "correta": "c",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28"
+}
