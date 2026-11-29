@@ -1,0 +1,41 @@
+{
+  "id": "dt041",
+  "tipo": "me",
+  "enunciado": "Em desenho técnico mecânico, quando não há indicação em contrário, as cotas lineares são expressas em:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Cotagem",
+  "nivel": "Fácil",
+  "linhas": 0,
+  "criterio": "Escreve-se 50, e não 50 mm. Outras unidades devem ser indicadas (por exemplo, em nota ou na legenda).",
+  "fonte": "elaborada com base na ABNT NBR 17068:2022 (antiga NBR 10126)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "centímetros, com o símbolo cm."
+    },
+    {
+      "id": "b",
+      "texto": "milímetros, sem a indicação da unidade junto ao valor."
+    },
+    {
+      "id": "c",
+      "texto": "metros, com o símbolo m."
+    },
+    {
+      "id": "d",
+      "texto": "milímetros, sempre seguidos do símbolo mm."
+    },
+    {
+      "id": "e",
+      "texto": "polegadas."
+    }
+  ],
+  "correta": "b",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

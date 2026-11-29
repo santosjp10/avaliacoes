@@ -1,0 +1,41 @@
+{
+  "id": "dt028",
+  "tipo": "me",
+  "enunciado": "Quando duas ou mais linhas de tipos diferentes coincidem em um desenho, deve prevalecer a linha que representa:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Tipos de linhas",
+  "nivel": "Médio",
+  "linhas": 0,
+  "criterio": "Ordem usual de prioridade: visíveis → não visíveis → planos de corte → linhas de centro → linhas de centro de gravidade → linhas de cota e extensão.",
+  "fonte": "elaborada com base na ABNT NBR 16861:2020 (hierarquia de linhas sobrepostas)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "arestas e contornos não visíveis."
+    },
+    {
+      "id": "b",
+      "texto": "linhas de centro."
+    },
+    {
+      "id": "c",
+      "texto": "arestas e contornos visíveis."
+    },
+    {
+      "id": "d",
+      "texto": "planos de corte."
+    },
+    {
+      "id": "e",
+      "texto": "linhas de cota."
+    }
+  ],
+  "correta": "c",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

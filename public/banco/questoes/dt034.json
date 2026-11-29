@@ -1,0 +1,41 @@
+{
+  "id": "dt034",
+  "tipo": "me",
+  "enunciado": "A largura (comprimento horizontal) da legenda em folhas de desenho técnico, segundo a ABNT NBR 16752:2020, é de:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Layout da folha",
+  "nivel": "Médio",
+  "linhas": 0,
+  "criterio": "A NBR 16752 adota legenda com 180 mm de largura. Na antiga NBR 10068 eram 178 mm (A2 a A4) e 175 mm (A0 e A1), valores ainda cobrados em provas antigas.",
+  "fonte": "elaborada com base na ABNT NBR 16752:2020",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "120 mm"
+    },
+    {
+      "id": "b",
+      "texto": "150 mm"
+    },
+    {
+      "id": "c",
+      "texto": "175 mm"
+    },
+    {
+      "id": "d",
+      "texto": "178 mm"
+    },
+    {
+      "id": "e",
+      "texto": "180 mm"
+    }
+  ],
+  "correta": "e",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

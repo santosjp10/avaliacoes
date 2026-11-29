@@ -1,0 +1,41 @@
+{
+  "id": "dt040",
+  "tipo": "me",
+  "enunciado": "Quanto à posição de utilização das folhas, a ABNT NBR 16752:2020 recomenda que os formatos maiores que o A4 sejam utilizados na posição:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Layout da folha",
+  "nivel": "Médio",
+  "linhas": 0,
+  "criterio": "Formatos A3 a A0: preferencialmente horizontais. O A4 é usado em geral na vertical.",
+  "fonte": "elaborada com base na ABNT NBR 16752:2020",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "vertical (retrato)."
+    },
+    {
+      "id": "b",
+      "texto": "horizontal (paisagem)."
+    },
+    {
+      "id": "c",
+      "texto": "indiferente, a critério do desenhista."
+    },
+    {
+      "id": "d",
+      "texto": "vertical, com a legenda no topo."
+    },
+    {
+      "id": "e",
+      "texto": "horizontal, com a legenda no canto superior esquerdo."
+    }
+  ],
+  "correta": "b",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

@@ -1,0 +1,41 @@
+{
+  "id": "dt004",
+  "tipo": "me",
+  "enunciado": "Nos formatos da série A, a razão entre o lado maior e o lado menor da folha é constante e igual a:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Formatos de folha",
+  "nivel": "Médio",
+  "linhas": 0,
+  "criterio": "Com lados na razão √2:1, a metade de uma folha tem a mesma proporção da folha inteira. É isso que permite ampliar ou reduzir cópias entre formatos sem distorção.",
+  "fonte": "elaborada com base na ABNT NBR 16752:2020",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "1,5, como na proporção 2:3 das fotografias."
+    },
+    {
+      "id": "b",
+      "texto": "2, pois cada folha é o dobro da anterior."
+    },
+    {
+      "id": "c",
+      "texto": "1,618 (razão áurea)."
+    },
+    {
+      "id": "d",
+      "texto": "√2 (≈ 1,414), o que mantém a proporção ao dividir a folha ao meio."
+    },
+    {
+      "id": "e",
+      "texto": "4/3, como nos antigos monitores."
+    }
+  ],
+  "correta": "d",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

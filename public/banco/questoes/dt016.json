@@ -1,0 +1,41 @@
+{
+  "id": "dt016",
+  "tipo": "me",
+  "enunciado": "Quando uma mesma folha contém desenhos em escalas diferentes, a indicação correta das escalas é:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Escalas",
+  "nivel": "Médio",
+  "linhas": 0,
+  "criterio": "A legenda traz a escala geral; detalhes e vistas em outras escalas têm a escala indicada junto ao seu título.",
+  "fonte": "elaborada com base na ABNT NBR 16752:2020 (antiga NBR 8196)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "somente a menor escala, na legenda."
+    },
+    {
+      "id": "b",
+      "texto": "somente a maior escala, junto ao desenho principal."
+    },
+    {
+      "id": "c",
+      "texto": "nenhuma escala, pois as cotas tornam a indicação desnecessária."
+    },
+    {
+      "id": "d",
+      "texto": "todas as escalas na margem esquerda da folha."
+    },
+    {
+      "id": "e",
+      "texto": "a escala principal na legenda e as demais junto à identificação de cada desenho a que se referem."
+    }
+  ],
+  "correta": "e",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

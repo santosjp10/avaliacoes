@@ -1,0 +1,41 @@
+{
+  "id": "dt014",
+  "tipo": "me",
+  "enunciado": "Um terreno retangular de 30 m × 20 m deve ser desenhado em uma folha A3 cujo espaço útil disponível, descontadas margens e legenda, é de cerca de 380 mm × 210 mm. Entre as escalas a seguir, a MAIOR que permite representar todo o terreno nesse espaço é:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Escalas",
+  "nivel": "Médio",
+  "linhas": 0,
+  "criterio": "1:100 → 300 × 200 mm (cabe). 1:50 → 600 × 400 mm (não cabe). 1:200 e 1:500 cabem, mas são menores (menos detalhe).",
+  "fonte": "adaptada de questão de concurso (escolha de escala × formato); norma: ABNT NBR 16752:2020",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "1:20"
+    },
+    {
+      "id": "b",
+      "texto": "1:50"
+    },
+    {
+      "id": "c",
+      "texto": "1:100"
+    },
+    {
+      "id": "d",
+      "texto": "1:200"
+    },
+    {
+      "id": "e",
+      "texto": "1:500"
+    }
+  ],
+  "correta": "c",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

@@ -1,0 +1,41 @@
+{
+  "id": "dt029",
+  "tipo": "me",
+  "enunciado": "A interrupção de uma vista (ruptura) ou o limite de uma vista parcial é representado por linha:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Tipos de linhas",
+  "nivel": "Fácil",
+  "linhas": 0,
+  "criterio": "Ruptura e limites de vistas parciais: contínua estreita à mão livre (traçada à mão) ou em zigue-zague (indicada para desenhos em CAD).",
+  "fonte": "elaborada com base na ABNT NBR 16861:2020",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "contínua larga."
+    },
+    {
+      "id": "b",
+      "texto": "tracejada larga."
+    },
+    {
+      "id": "c",
+      "texto": "traço longo e ponto larga."
+    },
+    {
+      "id": "d",
+      "texto": "traço longo e dois pontos."
+    },
+    {
+      "id": "e",
+      "texto": "contínua estreita à mão livre ou em zigue-zague."
+    }
+  ],
+  "correta": "e",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

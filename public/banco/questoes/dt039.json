@@ -1,0 +1,41 @@
+{
+  "id": "dt039",
+  "tipo": "me",
+  "enunciado": "Entre as informações a seguir, a que NÃO costuma fazer parte da legenda de uma folha de desenho técnico é:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Layout da folha",
+  "nivel": "Fácil",
+  "linhas": 0,
+  "criterio": "A legenda identifica o documento (título, número, escala, data, autoria, revisão). As cotas pertencem ao desenho.",
+  "fonte": "elaborada com base na ABNT NBR 16752:2020",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "o título do desenho."
+    },
+    {
+      "id": "b",
+      "texto": "as cotas da peça representada."
+    },
+    {
+      "id": "c",
+      "texto": "a escala."
+    },
+    {
+      "id": "d",
+      "texto": "a data e o responsável técnico."
+    },
+    {
+      "id": "e",
+      "texto": "o número do desenho ou da folha."
+    }
+  ],
+  "correta": "b",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

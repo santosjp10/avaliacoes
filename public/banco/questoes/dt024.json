@@ -1,0 +1,41 @@
+{
+  "id": "dt024",
+  "tipo": "me",
+  "enunciado": "Segundo a ABNT NBR 16861:2020, as larguras das linhas estreita, larga e extralarga devem guardar entre si a relação:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Tipos de linhas",
+  "nivel": "Médio",
+  "linhas": 0,
+  "criterio": "Ex.: grupo 0,50 → estreita 0,25 mm, larga 0,50 mm, extralarga 1,00 mm.",
+  "fonte": "elaborada com base na ABNT NBR 16861:2020",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "1:2:4"
+    },
+    {
+      "id": "b",
+      "texto": "1:1,5:2"
+    },
+    {
+      "id": "c",
+      "texto": "1:2:3"
+    },
+    {
+      "id": "d",
+      "texto": "1:3:6"
+    },
+    {
+      "id": "e",
+      "texto": "1:√2:2"
+    }
+  ],
+  "correta": "a",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

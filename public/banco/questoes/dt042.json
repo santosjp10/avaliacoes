@@ -1,0 +1,41 @@
+{
+  "id": "dt042",
+  "tipo": "me",
+  "enunciado": "Os elementos básicos da cotagem linear, segundo a ABNT NBR 17068:2022, são:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Cotagem",
+  "nivel": "Fácil",
+  "linhas": 0,
+  "criterio": "A NBR 17068 chama de linha de dimensão a antiga linha de cota e de linha de extensão a antiga linha auxiliar.",
+  "fonte": "elaborada com base na ABNT NBR 17068:2022",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "linha de centro, linha de corte, seta e legenda."
+    },
+    {
+      "id": "b",
+      "texto": "linha de chamada, hachura, valor e escala."
+    },
+    {
+      "id": "c",
+      "texto": "linha de dimensão, linhas de extensão, terminações e valor da dimensão."
+    },
+    {
+      "id": "d",
+      "texto": "linha tracejada, seta, cota e símbolo de origem obrigatório."
+    },
+    {
+      "id": "e",
+      "texto": "quadro, margem, legenda e escala."
+    }
+  ],
+  "correta": "c",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

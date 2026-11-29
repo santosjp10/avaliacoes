@@ -1,0 +1,41 @@
+{
+  "id": "dt031",
+  "tipo": "me",
+  "enunciado": "Segundo a ABNT NBR 16752:2020, as margens das folhas de desenho dos formatos A0 a A4 devem ter:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Layout da folha",
+  "nivel": "Médio",
+  "linhas": 0,
+  "criterio": "A NBR 16752 uniformizou as margens: 20 mm à esquerda e 10 mm nas demais. A antiga NBR 10068 usava 25 mm à esquerda e 10 mm (A0/A1) ou 7 mm (A2–A4) nas demais. Atenção: provas antigas ainda cobram esses valores.",
+  "fonte": "elaborada com base na ABNT NBR 16752:2020 (questões de concurso anteriores a 2020 usam a NBR 10068)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "25 mm à esquerda e 10 mm nas demais bordas, em todos os formatos."
+    },
+    {
+      "id": "b",
+      "texto": "25 mm à esquerda e 7 mm nas demais bordas, nos formatos A2 a A4."
+    },
+    {
+      "id": "c",
+      "texto": "10 mm em todas as bordas."
+    },
+    {
+      "id": "d",
+      "texto": "20 mm à esquerda e 10 mm nas demais bordas, em todos os formatos."
+    },
+    {
+      "id": "e",
+      "texto": "20 mm em todas as bordas."
+    }
+  ],
+  "correta": "d",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

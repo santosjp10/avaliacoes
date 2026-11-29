@@ -1,0 +1,41 @@
+{
+  "id": "dt049",
+  "tipo": "me",
+  "enunciado": "No método usual de cotagem (leitura pela base e pela direita da folha), os valores das cotas devem ser posicionados:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Cotagem",
+  "nivel": "Médio",
+  "linhas": 0,
+  "criterio": "Os valores ficam paralelos às linhas de dimensão, ligeiramente afastados delas, e são lidos da base ou da direita da folha.",
+  "fonte": "elaborada com base na ABNT NBR 17068:2022",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "abaixo das linhas horizontais e à direita das verticais."
+    },
+    {
+      "id": "b",
+      "texto": "sempre na horizontal, interrompendo a linha de dimensão."
+    },
+    {
+      "id": "c",
+      "texto": "dentro das hachuras, sem interrompê-las."
+    },
+    {
+      "id": "d",
+      "texto": "acima das linhas de dimensão horizontais e à esquerda das verticais, legíveis a partir da direita da folha."
+    },
+    {
+      "id": "e",
+      "texto": "sobre as linhas de contorno da peça."
+    }
+  ],
+  "correta": "d",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

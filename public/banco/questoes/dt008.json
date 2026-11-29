@@ -1,0 +1,20 @@
+{
+  "id": "dt008",
+  "tipo": "vf",
+  "enunciado": "A área da folha de formato A2 corresponde à quarta parte da área da folha de formato A0.",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Formatos de folha",
+  "nivel": "Fácil",
+  "linhas": 0,
+  "criterio": "A0 → A1 (metade) → A2 (um quarto). A2 = 420 × 594 mm ≈ 0,25 m².",
+  "fonte": "elaborada com base na ABNT NBR 16752:2020",
+  "alternativas": [],
+  "correta": "V",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

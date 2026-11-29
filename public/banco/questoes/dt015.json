@@ -1,0 +1,41 @@
+{
+  "id": "dt015",
+  "tipo": "me",
+  "enunciado": "Entre as escalas a seguir, a que NÃO pertence à série de escalas recomendadas pela norma geral de desenho técnico (baseada em 1:2, 1:5 e 1:10 e seus múltiplos por 10) é:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Escalas",
+  "nivel": "Médio",
+  "linhas": 0,
+  "criterio": "A série é 1:2, 1:5, 1:10, 1:20, 1:50, 1:100, 1:200, 1:500... A escala 1:25, comum em arquitetura, aparece na NBR 6492:2021, não nessa série.",
+  "fonte": "elaborada com base na ABNT NBR 16752:2020 (escalas recomendadas)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "1:2"
+    },
+    {
+      "id": "b",
+      "texto": "1:5"
+    },
+    {
+      "id": "c",
+      "texto": "1:20"
+    },
+    {
+      "id": "d",
+      "texto": "1:25"
+    },
+    {
+      "id": "e",
+      "texto": "1:500"
+    }
+  ],
+  "correta": "d",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

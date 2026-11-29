@@ -1,0 +1,41 @@
+{
+  "id": "dt035",
+  "tipo": "me",
+  "enunciado": "Ao dobrar cópias de desenhos em formatos A0 a A3 para arquivamento, o formato final e a condição a ser atendida são:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Layout da folha",
+  "nivel": "Médio",
+  "linhas": 0,
+  "criterio": "As dobras começam pelo lado direito (dobras verticais, depois horizontais), resultando em A4 com a legenda à vista. O dobramento hoje consta da NBR 16752 (a NBR 13142 foi cancelada).",
+  "fonte": "elaborada com base na ABNT NBR 16752:2020",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "formato A4, com a legenda totalmente visível na face frontal."
+    },
+    {
+      "id": "b",
+      "texto": "formato A3, com a legenda voltada para dentro."
+    },
+    {
+      "id": "c",
+      "texto": "formato A5, com a margem esquerda visível."
+    },
+    {
+      "id": "d",
+      "texto": "formato A4, com a legenda dobrada para preservar o desenho."
+    },
+    {
+      "id": "e",
+      "texto": "o menor formato possível, sem exigência quanto à legenda."
+    }
+  ],
+  "correta": "a",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

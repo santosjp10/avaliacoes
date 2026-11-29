@@ -1,0 +1,41 @@
+{
+  "id": "dt038",
+  "tipo": "me",
+  "enunciado": "Em uma folha com um único desenho, a escala geral desse desenho deve ser indicada:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Layout da folha",
+  "nivel": "Fácil",
+  "linhas": 0,
+  "criterio": "A escala geral consta na legenda; escalas de detalhes vão junto ao título de cada detalhe.",
+  "fonte": "elaborada com base na ABNT NBR 16752:2020",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "na legenda."
+    },
+    {
+      "id": "b",
+      "texto": "na margem esquerda."
+    },
+    {
+      "id": "c",
+      "texto": "no canto superior esquerdo do quadro."
+    },
+    {
+      "id": "d",
+      "texto": "apenas nas cotas."
+    },
+    {
+      "id": "e",
+      "texto": "no verso da folha."
+    }
+  ],
+  "correta": "a",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

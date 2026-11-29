@@ -1,0 +1,41 @@
+{
+  "id": "dt013",
+  "tipo": "me",
+  "enunciado": "Uma peça com 3 mm de largura foi desenhada com 15 mm de largura. A escala utilizada foi:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Escalas",
+  "nivel": "Médio",
+  "linhas": 0,
+  "criterio": "Escala = desenho/real = 15/3 = 5 → 5:1 (ampliação).",
+  "fonte": "elaborada pelo professor (tema recorrente em concursos)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "1:5"
+    },
+    {
+      "id": "b",
+      "texto": "1:3"
+    },
+    {
+      "id": "c",
+      "texto": "3:1"
+    },
+    {
+      "id": "d",
+      "texto": "5:1"
+    },
+    {
+      "id": "e",
+      "texto": "15:1"
+    }
+  ],
+  "correta": "d",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}
