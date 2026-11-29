@@ -1,0 +1,46 @@
+{
+  "id": "dt078",
+  "tipo": "me",
+  "enunciado": "A NBR 10126:1987 fixa os princípios gerais de cotagem a serem aplicados em todos os desenhos técnicos. Das figuras (A), (B), (C) e (D), aquela que apresenta corretamente a aplicação dos princípios dessa norma é:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Cotagem",
+  "nivel": "Médio",
+  "linhas": 0,
+  "criterio": "Em (A) os contornos visíveis estão em linha larga e as cotas, em linha estreita, e as dimensões são coerentes. Em (B) a distância entre furos (30) não confere; em (C) o contorno da peça está em linha estreita; em (D) a cota do diâmetro e a distância entre furos estão incorretas. Observação: a NBR 10126:1987 foi substituída pela ABNT NBR 17068:2022, que chama a linha de cota de linha de dimensão e a linha auxiliar de linha de extensão; os conceitos cobrados permanecem válidos.",
+  "fonte": "questão de concurso presente na apostila de Desenho Técnico do professor (lista de cotagem, 1)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "Figura (A)."
+    },
+    {
+      "id": "b",
+      "texto": "Figura (B)."
+    },
+    {
+      "id": "c",
+      "texto": "Figura (C)."
+    },
+    {
+      "id": "d",
+      "texto": "Figura (D)."
+    },
+    {
+      "id": "e",
+      "texto": "Nenhuma das figuras."
+    }
+  ],
+  "correta": "a",
+  "imagens": [
+    {
+      "src": "img/dt078.png",
+      "pos": "abaixo"
+    }
+  ],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

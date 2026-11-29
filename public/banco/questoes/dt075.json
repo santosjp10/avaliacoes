@@ -1,0 +1,41 @@
+{
+  "id": "dt075",
+  "tipo": "me",
+  "enunciado": "Um prospecto turístico trará dois mapas: um do Rio Grande do Sul, em escala pequena, para mostrar como chegar a Pelotas, e outro do município, em escala média, para mostrar seus atrativos. As escalas gráficas adequadas são, respectivamente:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Escalas",
+  "nivel": "Médio",
+  "linhas": 0,
+  "criterio": "O mapa do estado precisa da escala menor (1 cm = 50 km ≈ 1:5.000.000); o do município, de escala maior (1 cm = 5 km ≈ 1:500.000).",
+  "fonte": "adaptada de UFPel (2001), presente na apostila de Desenho Técnico do professor (exercício 23)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "1 cm = 50 km e 1 cm = 5 km"
+    },
+    {
+      "id": "b",
+      "texto": "1 cm = 10 km e 1 cm = 5 km"
+    },
+    {
+      "id": "c",
+      "texto": "1 cm = 5 km e 1 cm = 50 km"
+    },
+    {
+      "id": "d",
+      "texto": "1 cm = 100 km e 1 cm = 200 km"
+    },
+    {
+      "id": "e",
+      "texto": "1 cm = 50 km e 1 cm = 100 km"
+    }
+  ],
+  "correta": "a",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

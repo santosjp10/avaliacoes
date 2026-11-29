@@ -1,0 +1,46 @@
+{
+  "id": "dt088",
+  "tipo": "me",
+  "enunciado": "Um desenho técnico deve apresentar corretamente indicadas todas as suas medidas (cotas). Em relação às cotas, é correto afirmar que:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Cotagem",
+  "nivel": "Médio",
+  "linhas": 0,
+  "criterio": "Na figura, o nº 1 aponta a linha auxiliar (extensão) e o nº 2, a linha de cota, e não uma linha de referência. Linhas auxiliares são perpendiculares ao elemento, e as linhas de cota devem evitar cruzamentos. Observação: a NBR 10126:1987 foi substituída pela ABNT NBR 17068:2022, que chama a linha de cota de linha de dimensão e a linha auxiliar de linha de extensão; os conceitos cobrados permanecem válidos.",
+  "fonte": "questão de concurso presente na apostila de Desenho Técnico do professor (lista de cotagem, 11)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "devem ser escritas na posição vertical, de modo a serem lidas com o leitor posicionado no lado direito da prancha."
+    },
+    {
+      "id": "b",
+      "texto": "as linhas de cota são desenhadas paralelas à direção da medida e podem ser cruzadas por qualquer linha do desenho."
+    },
+    {
+      "id": "c",
+      "texto": "os algarismos das cotas são colocados acima da linha de cota, quando ela é contínua; se a linha é interrompida, a cota ocupa o espaço da interrupção."
+    },
+    {
+      "id": "d",
+      "texto": "na figura, o nº 1 indica a linha de extensão e o nº 2 indica a linha de referência."
+    },
+    {
+      "id": "e",
+      "texto": "as linhas auxiliares devem ser paralelas ao elemento dimensionado e, se necessário, oblíquas ao desenho."
+    }
+  ],
+  "correta": "c",
+  "imagens": [
+    {
+      "src": "img/dt088.png",
+      "pos": "abaixo"
+    }
+  ],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

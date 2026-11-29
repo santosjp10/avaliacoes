@@ -1,0 +1,41 @@
+{
+  "id": "dt062",
+  "tipo": "me",
+  "enunciado": "Em uma escala gráfica, cada divisão mede 2,5 cm e representa 40 km no terreno. A escala numérica correspondente é:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Escalas",
+  "nivel": "Médio",
+  "linhas": 0,
+  "criterio": "40 km = 4.000.000 cm; 4.000.000 / 2,5 = 1.600.000 → 1:1.600.000.",
+  "fonte": "apostila de Desenho Técnico do professor (exercício 12, item c)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "1:16.000"
+    },
+    {
+      "id": "b",
+      "texto": "1:160.000"
+    },
+    {
+      "id": "c",
+      "texto": "1:1.600.000"
+    },
+    {
+      "id": "d",
+      "texto": "1:16.000.000"
+    },
+    {
+      "id": "e",
+      "texto": "1:100.000.000"
+    }
+  ],
+  "correta": "c",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

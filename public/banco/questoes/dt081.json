@@ -1,0 +1,41 @@
+{
+  "id": "dt081",
+  "tipo": "me",
+  "enunciado": "Sobre a cotagem em desenho técnico (NBR 10126:1987), assinale a alternativa INCORRETA.",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Cotagem",
+  "nivel": "Médio",
+  "linhas": 0,
+  "criterio": "A norma admite setas ou traços oblíquos, mas apenas uma forma deve ser usada em um mesmo desenho; outra só é admitida quando o espaço é muito pequeno. Observação: a NBR 10126:1987 foi substituída pela ABNT NBR 17068:2022, que chama a linha de cota de linha de dimensão e a linha auxiliar de linha de extensão; os conceitos cobrados permanecem válidos.",
+  "fonte": "questão de concurso presente na apostila de Desenho Técnico do professor (lista de cotagem, 4)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "A indicação dos limites da linha de cota pode ser feita por setas e por traços oblíquos, livremente combinados no mesmo desenho."
+    },
+    {
+      "id": "b",
+      "texto": "Toda cotagem necessária para descrever um projeto deve ser representada diretamente no desenho."
+    },
+    {
+      "id": "c",
+      "texto": "A cotagem deve ser localizada na vista ou no corte que represente mais claramente o elemento."
+    },
+    {
+      "id": "d",
+      "texto": "A linha de cota não deve ser interrompida, mesmo que o desenho seja."
+    },
+    {
+      "id": "e",
+      "texto": "Salvo indicação em contrário, as cotas lineares são expressas em milímetros, sem o símbolo da unidade."
+    }
+  ],
+  "correta": "a",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

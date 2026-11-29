@@ -1,0 +1,41 @@
+{
+  "id": "dt096",
+  "tipo": "me",
+  "enunciado": "Com base na NBR 10126:1987, considere as afirmativas.\n\n1. Linhas auxiliares devem ser perpendiculares ao elemento dimensionado; se necessário, podem ser oblíquas a ele (aproximadamente 60°), porém paralelas entre si.\n2. Linhas auxiliares e de cota podem cruzar-se livremente com outras linhas.\n3. A linha de centro, quando usada como linha auxiliar, deve continuar como linha de centro até a linha de contorno do objeto.\n\nAssinale a alternativa correta.",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Cotagem",
+  "nivel": "Médio",
+  "linhas": 0,
+  "criterio": "Cruzamentos devem ser evitados sempre que possível (afirmativa 2 falsa). Observação: a NBR 10126:1987 foi substituída pela ABNT NBR 17068:2022, que chama a linha de cota de linha de dimensão e a linha auxiliar de linha de extensão; os conceitos cobrados permanecem válidos.",
+  "fonte": "questão de concurso presente na apostila de Desenho Técnico do professor (lista de cotagem, 19–20)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "Somente a afirmativa 3 é verdadeira."
+    },
+    {
+      "id": "b",
+      "texto": "Somente as afirmativas 1 e 3 são verdadeiras."
+    },
+    {
+      "id": "c",
+      "texto": "Somente as afirmativas 1 e 2 são verdadeiras."
+    },
+    {
+      "id": "d",
+      "texto": "Somente as afirmativas 2 e 3 são verdadeiras."
+    },
+    {
+      "id": "e",
+      "texto": "As afirmativas 1, 2 e 3 são verdadeiras."
+    }
+  ],
+  "correta": "b",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

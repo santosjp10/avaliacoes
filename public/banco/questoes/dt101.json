@@ -1,0 +1,41 @@
+{
+  "id": "dt101",
+  "tipo": "me",
+  "enunciado": "Segundo a NBR 10126:1987, cotagem é a representação gráfica no desenho da característica do elemento, por meio de linhas, símbolos, notas e valor numérico em uma unidade de medida. São elementos básicos de cotagem:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Cotagem",
+  "nivel": "Fácil",
+  "linhas": 0,
+  "criterio": "Na NBR 17068:2022, os equivalentes são linha de extensão, linha de dimensão, terminação e valor da dimensão. Observação: a NBR 10126:1987 foi substituída pela ABNT NBR 17068:2022, que chama a linha de cota de linha de dimensão e a linha auxiliar de linha de extensão; os conceitos cobrados permanecem válidos.",
+  "fonte": "questão de concurso presente na apostila de Desenho Técnico do professor (lista de cotagem, 25)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "linha auxiliar, linha de cota, limite da linha de cota e detalhes."
+    },
+    {
+      "id": "b",
+      "texto": "linha de cota, limite da linha de cota, cota e detalhes."
+    },
+    {
+      "id": "c",
+      "texto": "linha auxiliar, linha de cota, cota e detalhes."
+    },
+    {
+      "id": "d",
+      "texto": "linha auxiliar, linha de cota, limite da linha de cota e cota."
+    },
+    {
+      "id": "e",
+      "texto": "linha auxiliar, limite da linha de cota e cota."
+    }
+  ],
+  "correta": "d",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

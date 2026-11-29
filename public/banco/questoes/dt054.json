@@ -1,0 +1,41 @@
+{
+  "id": "dt054",
+  "tipo": "me",
+  "enunciado": "Uma rua com 28 m de largura está representada em um desenho com 14 mm. A escala do desenho é:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Escalas",
+  "nivel": "Médio",
+  "linhas": 0,
+  "criterio": "28 m = 28.000 mm; 28.000 / 14 = 2.000 → escala 1:2.000.",
+  "fonte": "apostila de Desenho Técnico do professor (exercício 4)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "1:20"
+    },
+    {
+      "id": "b",
+      "texto": "1:200"
+    },
+    {
+      "id": "c",
+      "texto": "1:2.000"
+    },
+    {
+      "id": "d",
+      "texto": "1:20.000"
+    },
+    {
+      "id": "e",
+      "texto": "2:1"
+    }
+  ],
+  "correta": "c",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

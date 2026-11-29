@@ -1,0 +1,41 @@
+{
+  "id": "dt069",
+  "tipo": "me",
+  "enunciado": "Considerando o erro gráfico de 0,2 mm, a menor escala na qual um elemento com 50,0 m de comprimento ainda terá representação é:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Escalas",
+  "nivel": "Difícil",
+  "linhas": 0,
+  "criterio": "Escala mínima: 0,2 mm / 50.000 mm = 1/250.000 → 1:250.000. Em escalas menores (ex.: 1:500.000), o elemento ficaria abaixo de 0,2 mm.",
+  "fonte": "apostila de Desenho Técnico do professor (exercício 18)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "1:25.000"
+    },
+    {
+      "id": "b",
+      "texto": "1:100.000"
+    },
+    {
+      "id": "c",
+      "texto": "1:250.000"
+    },
+    {
+      "id": "d",
+      "texto": "1:500.000"
+    },
+    {
+      "id": "e",
+      "texto": "1:2.500.000"
+    }
+  ],
+  "correta": "c",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

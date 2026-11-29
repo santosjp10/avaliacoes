@@ -1,0 +1,41 @@
+{
+  "id": "dt067",
+  "tipo": "me",
+  "enunciado": "Em uma carta na escala 1:250.000, um canal mede 12,0 mm. Seu comprimento real é:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Escalas",
+  "nivel": "Fácil",
+  "linhas": 0,
+  "criterio": "12 mm × 250.000 = 3.000.000 mm = 3 km.",
+  "fonte": "apostila de Desenho Técnico do professor (exercício 16)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "300 m"
+    },
+    {
+      "id": "b",
+      "texto": "3 km"
+    },
+    {
+      "id": "c",
+      "texto": "30 km"
+    },
+    {
+      "id": "d",
+      "texto": "300 km"
+    },
+    {
+      "id": "e",
+      "texto": "3.000 km"
+    }
+  ],
+  "correta": "b",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

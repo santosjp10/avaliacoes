@@ -1,0 +1,41 @@
+{
+  "id": "dt098",
+  "tipo": "me",
+  "enunciado": "Segundo a NBR 10126:1987, entre as alternativas a seguir, a que apresenta elementos de cotagem é:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Cotagem",
+  "nivel": "Fácil",
+  "linhas": 0,
+  "criterio": "Os elementos de cotagem são linha auxiliar, linha de cota, limite da linha de cota e a cota (valor numérico). Observação: a NBR 10126:1987 foi substituída pela ABNT NBR 17068:2022, que chama a linha de cota de linha de dimensão e a linha auxiliar de linha de extensão; os conceitos cobrados permanecem válidos.",
+  "fonte": "questão de concurso presente na apostila de Desenho Técnico do professor (lista de cotagem, 22)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "linha auxiliar, linha de cota e linha de chamada."
+    },
+    {
+      "id": "b",
+      "texto": "linha auxiliar, linha de cota e limite da linha de cota."
+    },
+    {
+      "id": "c",
+      "texto": "linha auxiliar, linha de cota e linha de centro."
+    },
+    {
+      "id": "d",
+      "texto": "linha de cota, limite da linha auxiliar e linha auxiliar."
+    },
+    {
+      "id": "e",
+      "texto": "linha de chamada, linha de cota e limite da linha de chamada."
+    }
+  ],
+  "correta": "b",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

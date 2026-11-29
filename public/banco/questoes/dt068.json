@@ -1,0 +1,41 @@
+{
+  "id": "dt068",
+  "tipo": "me",
+  "enunciado": "Considerando que o erro gráfico (menor dimensão perceptível no papel) é de 0,2 mm, uma edificação com 50 m de comprimento real, em uma carta na escala 1:100.000:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Escalas",
+  "nivel": "Difícil",
+  "linhas": 0,
+  "criterio": "50 m = 50.000 mm; 50.000 / 100.000 = 0,5 mm > 0,2 mm. O erro gráfico corresponde a 0,2 mm × 100.000 = 20.000 mm = 20 m.",
+  "fonte": "apostila de Desenho Técnico do professor (exercício 17)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "não pode ser representada, pois mede 0,05 mm na carta."
+    },
+    {
+      "id": "b",
+      "texto": "pode ser representada, pois mede 0,5 mm na carta, valor maior que o erro gráfico (que equivale a 20 m no terreno)."
+    },
+    {
+      "id": "c",
+      "texto": "não pode ser representada, pois o erro gráfico equivale a 200 m no terreno."
+    },
+    {
+      "id": "d",
+      "texto": "pode ser representada, pois qualquer elemento aparece em qualquer escala."
+    },
+    {
+      "id": "e",
+      "texto": "não pode ser representada, pois mede exatamente 0,2 mm na carta."
+    }
+  ],
+  "correta": "b",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

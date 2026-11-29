@@ -1,0 +1,41 @@
+{
+  "id": "dt074",
+  "tipo": "me",
+  "enunciado": "Uma trilha ecológica em linha reta, com 11 km, deve ser representada inteira em folha A4 (210 mm × 297 mm). Entre as escalas a seguir, a que permite essa representação é:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Escalas",
+  "nivel": "Médio",
+  "linhas": 0,
+  "criterio": "11 km = 11.000.000 mm. Em 1:40.000 → 275 mm (cabe nos 297 mm). Em 1:20.000 → 550 mm (não cabe nem na diagonal da folha, ≈ 364 mm).",
+  "fonte": "adaptada de UFRGS (2000), presente na apostila de Desenho Técnico do professor (exercício 22)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "1:5"
+    },
+    {
+      "id": "b",
+      "texto": "1:1"
+    },
+    {
+      "id": "c",
+      "texto": "1:1.100"
+    },
+    {
+      "id": "d",
+      "texto": "1:20.000"
+    },
+    {
+      "id": "e",
+      "texto": "1:40.000"
+    }
+  ],
+  "correta": "e",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

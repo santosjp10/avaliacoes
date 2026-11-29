@@ -1,0 +1,41 @@
+{
+  "id": "dt083",
+  "tipo": "me",
+  "enunciado": "Com base na NBR 10126:1987, classifique como verdadeiras (V) ou falsas (F) as afirmativas e assinale a sequência correta, de cima para baixo.\n\n( ) Cotagem é a representação gráfica, no desenho, de características do elemento, por meio de linhas, símbolos, notas e valor numérico em uma unidade de medida.\n( ) Quando for inevitável o cruzamento das linhas de cota e auxiliares, as linhas devem ser interrompidas no ponto de cruzamento.\n( ) O símbolo \"⌀ ESF\" precedendo a cota indica um diâmetro esférico.",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Cotagem",
+  "nivel": "Médio",
+  "linhas": 0,
+  "criterio": "A norma pede que as linhas de cotagem evitem cruzamentos; quando inevitáveis, não há interrupção das linhas. ⌀ ESF indica diâmetro esférico (S⌀ na NBR 17068). Observação: a NBR 10126:1987 foi substituída pela ABNT NBR 17068:2022, que chama a linha de cota de linha de dimensão e a linha auxiliar de linha de extensão; os conceitos cobrados permanecem válidos.",
+  "fonte": "questão de concurso presente na apostila de Desenho Técnico do professor (lista de cotagem, 6)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "V – F – V"
+    },
+    {
+      "id": "b",
+      "texto": "V – F – F"
+    },
+    {
+      "id": "c",
+      "texto": "F – V – V"
+    },
+    {
+      "id": "d",
+      "texto": "V – V – F"
+    },
+    {
+      "id": "e",
+      "texto": "V – V – V"
+    }
+  ],
+  "correta": "a",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

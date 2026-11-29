@@ -1,0 +1,41 @@
+{
+  "id": "dt073",
+  "tipo": "me",
+  "enunciado": "Quatro municípios W, X, Y e Z, cada um com 25.000 habitantes, estão representados em mapas com as seguintes áreas e escalas: W = 440 cm² (1:100.000); X = 100 cm² (1:250.000); Y = 320 cm² (1:500.000); Z = 500 cm² (1:50.000). O município com a maior densidade demográfica é:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Escalas",
+  "nivel": "Difícil",
+  "linhas": 0,
+  "criterio": "Áreas reais: W = 440 km² (1 cm² = 1 km²); X = 625 km² (1 cm² = 6,25 km²); Y = 8.000 km² (1 cm² = 25 km²); Z = 125 km² (1 cm² = 0,25 km²). Mesma população → maior densidade na menor área: Z (200 hab/km²).",
+  "fonte": "adaptada de UNISC (2008), presente na apostila de Desenho Técnico do professor (exercício 21)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "W"
+    },
+    {
+      "id": "b",
+      "texto": "X"
+    },
+    {
+      "id": "c",
+      "texto": "Y"
+    },
+    {
+      "id": "d",
+      "texto": "Z"
+    },
+    {
+      "id": "e",
+      "texto": "todos têm a mesma densidade"
+    }
+  ],
+  "correta": "d",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}
