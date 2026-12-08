@@ -23,6 +23,9 @@ export function PainelSobre() {
       <p><b>Avaliações — Estúdio e Corretor</b><br />
         Autor: <b>{AUTOR_APP}</b> · <a href={URL_ORCID_APP} target="_blank" rel="noopener noreferrer">ORCID</a><br />
         {INSTITUICAO_APP}</p>
+      <p>Desenvolvido para <b>uso educacional, sem fins lucrativos</b>, para professores da UFT e de outras instituições,
+        gratuitamente. O desenvolvimento contou com o apoio primordial do <b>Claude</b>, assistente de inteligência artificial
+        da <b>Anthropic</b>.</p>
       <p>Copyright © {ANO_APP} {AUTOR_APP}. Este programa é software livre: você pode usá-lo, redistribuí-lo e modificá-lo
         nos termos da <a href={URL_LICENCA_APP} target="_blank" rel="noopener noreferrer">Licença Pública Geral Affero GNU, versão 3</a> (AGPL v3).
         Ele é distribuído sem nenhuma garantia.</p>
