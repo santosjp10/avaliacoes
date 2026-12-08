@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Se você usar este aplicativo em trabalhos acadêmicos, cite-o conforme os dados abaixo."
+title: "Avaliações — Estúdio e Corretor"
+abstract: >-
+  Aplicativo web (PWA) para elaborar avaliações no computador e corrigi-las pelo
+  celular com leitura óptica da folha de respostas, com banco aberto de questões
+  compartilhado entre professores. Desenvolvido para o Curso de Agronomia da
+  Universidade Federal do Tocantins, Câmpus de Gurupi.
+type: software
+authors:
+  - family-names: "Santos"
+    given-names: "Jacinto Pereira"
+    orcid: "https://orcid.org/0000-0002-2546-6398"
+    affiliation: "Universidade Federal do Tocantins (UFT), Câmpus de Gurupi"
+repository-code: "https://github.com/santosjp10/avaliacoes"
+url: "https://santosjp10.github.io/avaliacoes/"
+license: AGPL-3.0-only
+version: "0.1.0"
+date-released: "2026-12-08"
+keywords:
+  - avaliação educacional
+  - correção automática
+  - leitura óptica
+  - banco de questões
+  - agronomia
+  - ensino superior

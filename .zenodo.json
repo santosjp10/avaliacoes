@@ -1,0 +1,23 @@
+{
+  "title": "Avaliações — Estúdio e Corretor",
+  "description": "<p>Aplicativo web (PWA) para elaborar avaliações no computador e corrigi-las pelo celular com leitura óptica da folha de respostas, com banco aberto de questões compartilhado entre professores. Desenvolvido para o Curso de Agronomia da Universidade Federal do Tocantins (UFT), Câmpus de Gurupi.</p>",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Santos, Jacinto Pereira",
+      "affiliation": "Universidade Federal do Tocantins (UFT), Câmpus de Gurupi",
+      "orcid": "0000-0002-2546-6398"
+    }
+  ],
+  "license": "agpl-3.0-only",
+  "language": "por",
+  "keywords": [
+    "avaliação educacional",
+    "correção automática",
+    "leitura óptica",
+    "banco de questões",
+    "agronomia",
+    "ensino superior"
+  ],
+  "access_right": "open"
+}

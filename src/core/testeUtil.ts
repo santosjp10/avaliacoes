@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT), Câmpus de Gurupi
+// Avaliações — Estúdio e Corretor · https://github.com/santosjp10/avaliacoes
 import type { Questao } from './types';
 export function questaoNovaTeste(): Questao {
   const alternativas = ['Azul e verde', 'Verde e vermelho', 'Vermelho e infravermelho próximo', 'SWIR e termal'].map((t, i) => ({ id: 'x' + i, texto: t }));

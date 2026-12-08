@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT), Câmpus de Gurupi
+// Avaliações — Estúdio e Corretor · https://github.com/santosjp10/avaliacoes
 import { useEffect, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, chaveDoEstudio, gravarConfig, lerConfig } from '../data/db';
@@ -6,6 +9,7 @@ import { qrPareamento } from '../core/payload';
 import { aviso, escolherArquivo, useQr } from '../ui/base';
 import { backupProtegido, baixar, gerarBackup, restaurarBackup } from '../data/backup';
 import { fmtData } from '../core/util';
+import { PainelSobre } from '../ui/Sobre';
 
 export function Ajustes() {
   const [chave, setChave] = useState<Pareamento | null>(null);
@@ -98,6 +102,8 @@ export function Ajustes() {
         <h2 className="titulo-painel">Privacidade</h2>
         <p className="dica">Nenhum dado é enviado a servidores: questões, notas e nomes de alunos ficam no aparelho. A troca entre celular e PC é feita por arquivo cifrado com a sua chave. Apague correções antigas quando não forem mais necessárias e trate os arquivos exportados (CSV, backup) como documentos com dados pessoais.</p>
       </section>
+
+      <PainelSobre />
     </div>
   );
 }

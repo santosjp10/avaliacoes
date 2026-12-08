@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT), Câmpus de Gurupi
+// Avaliações — Estúdio e Corretor · https://github.com/santosjp10/avaliacoes
 import { useLiveQuery } from 'dexie-react-hooks';
 import type { ReactNode } from 'react';
 import { Avisos, useRota } from './ui/base';
@@ -11,6 +14,7 @@ import { Ajustes } from './studio/Ajustes';
 import { Corretor } from './corretor/Corretor';
 import { Compartilhado } from './studio/Compartilhado';
 import { AvisoAtualizacao, VERSAO } from './ui/Atualizacao';
+import { CreditoAutoria } from './ui/Sobre';
 
 export function App() {
   const { partes } = useRota();
@@ -46,6 +50,7 @@ export function App() {
         </nav>
         <LembreteBackup />
         <small className="versao-app">versão {VERSAO}</small>
+        <CreditoAutoria />
       </aside>
       <main className="principal">
         <AvisoAtualizacao />

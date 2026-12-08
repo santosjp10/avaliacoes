@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT), Câmpus de Gurupi
+// Avaliações — Estúdio e Corretor · https://github.com/santosjp10/avaliacoes
 // Envio pelo celular: pacote para o Estúdio, resumo das notas e resultado individual do aluno.
 // Arquivos vão pela folha de compartilhamento do sistema (WhatsApp, Gmail, Drive…);
 // textos podem ir direto por link do WhatsApp (wa.me) ou do e-mail (mailto).

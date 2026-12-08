@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT), Câmpus de Gurupi
+// Avaliações — Estúdio e Corretor · https://github.com/santosjp10/avaliacoes
 // Modelo de dados do sistema. Tudo o que é persistido passa por estes tipos.
 
 export type TipoQuestao = 'me' | 'vf' | 'disc';

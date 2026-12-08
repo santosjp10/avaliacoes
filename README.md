@@ -1,5 +1,12 @@
 # Avaliações — Estúdio e Corretor
 
+[![Licença: AGPL v3](https://img.shields.io/badge/licen%C3%A7a-AGPL%20v3-blue.svg)](LICENSE)
+[![Questões: CC BY 4.0](https://img.shields.io/badge/quest%C3%B5es-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/deed.pt_BR)
+
+**Autor:** Jacinto Pereira Santos ([ORCID 0000-0002-2546-6398](https://orcid.org/0000-0002-2546-6398)) — Universidade Federal do Tocantins (UFT), Câmpus de Gurupi, Curso de Agronomia.
+Desenvolvido para uso educacional, sem fins lucrativos, e oferecido gratuitamente a professores da UFT e de outras instituições.
+O desenvolvimento contou com o apoio primordial do Claude, assistente de inteligência artificial da Anthropic.
+
 Aplicativo para **elaborar** avaliações no computador e **corrigi-las** pelo celular. Funciona no navegador, pode ser instalado como app (PWA), roda sem internet e não envia dados a nenhum servidor.
 
 - **Estúdio (PC):** banco de questões, montagem de provas com várias versões embaralhadas, impressão da prova e da folha de respostas, resultados e análise das questões.
@@ -89,6 +96,26 @@ Decisões importantes:
   - calcula a homografia, que corrige a perspectiva;
   - mede o preenchimento de cada bolha em relação ao papel ao redor.
 - O QR da folha carrega só o código da prova, a versão e o gabarito compacto, cifrado (cerca de 115 caracteres). Por isso ele continua legível com a folha inteira no enquadramento.
+
+## Autoria e licença
+
+© 2026 Jacinto Pereira Santos. O aplicativo é **software livre**, distribuído sob a **[GNU Affero General Public License v3](LICENSE)** (AGPL v3), com os termos adicionais de autoria descritos em [NOTICE](NOTICE). Na prática:
+
+- **Pode:** usar gratuitamente, em qualquer instituição; estudar o código; modificar; redistribuir.
+- **Deve:** manter o crédito ao autor (no código e na interface do app: barra lateral, tela inicial do Corretor e *Ajustes → Sobre este aplicativo*); manter a mesma licença; publicar o código-fonte de qualquer versão modificada, inclusive quando ela for apenas oferecida on-line a outras pessoas; indicar o que foi alterado.
+- **Não pode:** apresentar o aplicativo, ou uma versão modificada dele, como obra própria, nem distribuí-lo como software fechado.
+
+O conteúdo do **Banco Aberto de Questões** (`public/banco/`) tem licença separada, **CC BY 4.0**, com crédito a cada autor(a).
+
+No Brasil, o programa é protegido pela Lei nº 9.609/1998 (Lei do Software) e pela Lei nº 9.610/1998 (Direitos Autorais).
+
+## Como citar
+
+Use os dados de [`CITATION.cff`](CITATION.cff) (o GitHub mostra o botão *Cite this repository*). Exemplo (ABNT):
+
+> SANTOS, Jacinto Pereira. **Avaliações — Estúdio e Corretor**. Versão 0.1.0. Gurupi: Universidade Federal do Tocantins, 2026. Software. Disponível em: https://github.com/santosjp10/avaliacoes.
+
+Depois que o repositório for ligado ao Zenodo, cada versão publicada (*release*) recebe um DOI, que pode ser usado na citação.
 
 ## Próximas etapas
 

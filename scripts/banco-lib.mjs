@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT), Câmpus de Gurupi
+// Avaliações — Estúdio e Corretor · https://github.com/santosjp10/avaliacoes
 // Regras do Banco Aberto de Questões — usadas pela automação do GitHub e pelos testes.
 // Uma questão publicada é um arquivo public/banco/questoes/<id>.json; o índice reúne todas.
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';

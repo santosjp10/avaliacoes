@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT), Câmpus de Gurupi
+// Avaliações — Estúdio e Corretor · https://github.com/santosjp10/avaliacoes
 // Geometria da folha de respostas, em milímetros, com origem no canto superior esquerdo da página A4.
 // A MESMA função é usada para imprimir a folha e para lê-la pela câmera: mudar aqui muda os dois.
 import type { ItemGabarito } from './types';

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT), Câmpus de Gurupi
+// Avaliações — Estúdio e Corretor · https://github.com/santosjp10/avaliacoes
 // Executado pela automação do GitHub quando uma issue de contribuição recebe o rótulo "aprovada".
 // Lê o formulário, valida, baixa as imagens anexadas, grava a questão e atualiza o índice.
 // Variáveis: ISSUE_BODY, ISSUE_NUMBER, ISSUE_USER, ISSUE_URL. Saída: id da questão (ou erro).
