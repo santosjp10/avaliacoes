@@ -3,7 +3,7 @@
 [![Licença: AGPL v3](https://img.shields.io/badge/licen%C3%A7a-AGPL%20v3-blue.svg)](LICENSE)
 [![Questões: CC BY 4.0](https://img.shields.io/badge/quest%C3%B5es-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/deed.pt_BR)
 
-**Autor:** Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT), Câmpus de Gurupi, Curso de Agronomia.
+**Autor:** Jacinto Pereira Santos ([ORCID 0000-0002-2546-6398](https://orcid.org/0000-0002-2546-6398)) — Universidade Federal do Tocantins (UFT), Câmpus de Gurupi, Curso de Agronomia.
 Uso gratuito por professores da UFT e de outras instituições.
 
 Aplicativo para **elaborar** avaliações no computador e **corrigi-las** pelo celular. Funciona no navegador, pode ser instalado como app (PWA), roda sem internet e não envia dados a nenhum servidor.

@@ -10,6 +10,7 @@ type: software
 authors:
   - family-names: "Santos"
     given-names: "Jacinto Pereira"
+    orcid: "https://orcid.org/0000-0002-2546-6398"
     affiliation: "Universidade Federal do Tocantins (UFT), Câmpus de Gurupi"
 repository-code: "https://github.com/santosjp10/avaliacoes"
 url: "https://santosjp10.github.io/avaliacoes/"
