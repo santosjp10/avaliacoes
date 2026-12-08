@@ -1,0 +1,43 @@
+Avaliações — Estúdio e Corretor
+Copyright (C) 2026 Jacinto Pereira Santos
+Universidade Federal do Tocantins (UFT), Câmpus de Gurupi — Curso de Agronomia
+https://github.com/santosjp10/avaliacoes
+
+Este programa é software livre: você pode redistribuí-lo e/ou modificá-lo nos
+termos da GNU Affero General Public License, versão 3, publicada pela Free
+Software Foundation (arquivo LICENSE). Ele é distribuído na esperança de que
+seja útil, mas SEM NENHUMA GARANTIA, nem mesmo a garantia implícita de
+COMERCIABILIDADE ou ADEQUAÇÃO A UM PROPÓSITO ESPECÍFICO.
+
+Proteção legal no Brasil: Lei nº 9.609/1998 (Lei do Software) e
+Lei nº 9.610/1998 (Lei de Direitos Autorais). O autor conserva o direito de
+reivindicar a paternidade do programa (Lei 9.609/1998, art. 2º, § 1º).
+
+
+TERMOS ADICIONAIS (AGPL v3, seção 7(b))
+---------------------------------------
+
+Nos termos da seção 7(b) da AGPL v3, exige-se a preservação dos seguintes
+avisos de autoria em toda cópia ou versão modificada deste programa:
+
+1. Os "Avisos Legais Apropriados" exibidos pela interface do programa devem
+   manter, de forma legível, o crédito
+       "© 2026 Jacinto Pereira Santos · UFT"
+   e o link para o código-fonte, incluindo o painel "Sobre este aplicativo"
+   (Estúdio → Ajustes) e o crédito na barra lateral e na tela inicial do
+   Corretor.
+
+2. Os cabeçalhos de autoria (SPDX-License-Identifier e Copyright) no início
+   dos arquivos de código-fonte e este arquivo NOTICE devem ser mantidos.
+
+3. Versões modificadas devem indicar de forma clara que foram alteradas, por
+   quem e quando (AGPL v3, seção 5(a)), e não podem ser apresentadas como
+   obra original de terceiros.
+
+
+CONTEÚDO DO BANCO ABERTO DE QUESTÕES
+------------------------------------
+
+As questões em public/banco/ NÃO estão sob a AGPL. Elas são licenciadas sob
+Creative Commons Atribuição 4.0 Internacional (CC BY 4.0), com crédito a cada
+autor(a) indicado no próprio arquivo da questão. Ver CONTRIBUTING.md.

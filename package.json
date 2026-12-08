@@ -2,6 +2,13 @@
   "name": "avaliacoes",
   "private": true,
   "version": "0.1.0",
+  "description": "Elaboração e correção de avaliações — Estúdio no PC, Corretor no celular.",
+  "author": "Jacinto Pereira Santos (Universidade Federal do Tocantins — UFT, Câmpus de Gurupi)",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/santosjp10/avaliacoes.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",

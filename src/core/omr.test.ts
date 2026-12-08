@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT), Câmpus de Gurupi
+// Avaliações — Estúdio e Corretor · https://github.com/santosjp10/avaliacoes
 import { describe, expect, it } from 'vitest';
 import { homografia, aplicar, lerFolhaOMR, decidir } from './omr';
 import { GRADE, MARCADOR, geometriaFolha, type VersaoLayout } from './folha';

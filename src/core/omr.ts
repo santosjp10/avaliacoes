@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT), Câmpus de Gurupi
+// Avaliações — Estúdio e Corretor · https://github.com/santosjp10/avaliacoes
 // Leitura óptica (OMR) da folha de respostas a partir de uma foto ou quadro da câmera.
 //
 // 1. Localiza os 4 quadrados pretos dos cantos (componentes escuros, sólidos e de tamanho parecido

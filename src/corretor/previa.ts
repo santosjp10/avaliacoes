@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT), Câmpus de Gurupi
+// Avaliações — Estúdio e Corretor · https://github.com/santosjp10/avaliacoes
 import type { LeituraOMR } from '../core/omr';
 
 /** Imagem reduzida da folha com a leitura desenhada por cima, para o professor conferir. */
