@@ -74,6 +74,9 @@ export interface Avaliacao {
   titulo: string;
   codigo: string;
   disciplina: string;
+  /** Cabeçalho institucional da 1ª página da prova (opcionais; avaliações antigas não têm). */
+  instituicao?: string;
+  curso?: string;
   turma: string;
   data: string;
   instrucoes: string;

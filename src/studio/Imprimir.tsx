@@ -107,7 +107,28 @@ function Campos({ aluno, turma }: { aluno?: Aluno; turma?: string }) {
   );
 }
 
-function Cabecalho({ av, v, qr, subtitulo, aluno }: { av: Avaliacao; v: Versao; qr?: string; subtitulo: string; aluno?: Aluno }) {
+/** Cabeçalho institucional da 1ª página da prova. Some quando os três campos estão vazios. */
+function CabecalhoInstitucional({ av }: { av: Avaliacao }) {
+  const inst = av.instituicao?.trim(), curso = av.curso?.trim(), disc = av.disciplina?.trim();
+  if (!inst && !curso && !disc) return null;
+  return (
+    <header className="cab-institucional">
+      {inst && <p className="cab-inst-nome">{inst}</p>}
+      {(curso || disc) && (
+        <div className="cab-inst-linha">
+          {curso && <span><small>Curso</small>{curso}</span>}
+          {disc && <span><small>Disciplina</small>{disc}</span>}
+        </div>
+      )}
+    </header>
+  );
+}
+
+function temCabecalhoInstitucional(av: Avaliacao) {
+  return !!(av.instituicao?.trim() || av.curso?.trim() || av.disciplina?.trim());
+}
+
+function Cabecalho({ av, v, qr, subtitulo, aluno, semDisciplina }: { av: Avaliacao; v: Versao; qr?: string; subtitulo: string; aluno?: Aluno; semDisciplina?: boolean }) {
   return (
     <header className="cab-impressao">
       {qr && <img className="qr" src={qr} alt="" />}
@@ -116,7 +137,7 @@ function Cabecalho({ av, v, qr, subtitulo, aluno }: { av: Avaliacao; v: Versao; 
           <h1>{av.titulo}</h1>
           <span className="versao-grande">{v.nome}</span>
         </div>
-        <p className="cab-meta">{av.codigo} · {subtitulo}{av.disciplina ? ` · ${av.disciplina}` : ''}</p>
+        <p className="cab-meta">{av.codigo} · {subtitulo}{av.disciplina && !semDisciplina ? ` · ${av.disciplina}` : ''}</p>
         <Campos aluno={aluno} turma={av.turma} />
       </div>
     </header>
@@ -133,7 +154,8 @@ function Prova({ av, v, qr, colunas, aluno }: { av: Avaliacao; v: Versao; qr?: s
   const uniforme = pesos.every(p => p === pesos[0]);
   return (
     <section className="pagina prova">
-      <Cabecalho av={av} v={v} qr={qr} aluno={aluno} subtitulo={`${v.ordem.length} questões · Valor: ${fmtNum(valorTotal(av), 2)} pontos${uniforme ? ` (${fmtNum(pesos[0], 2)} cada)` : ''}`} />
+      <CabecalhoInstitucional av={av} />
+      <Cabecalho av={av} v={v} qr={qr} aluno={aluno} semDisciplina={temCabecalhoInstitucional(av)} subtitulo={`${v.ordem.length} questões · Valor: ${fmtNum(valorTotal(av), 2)} pontos${uniforme ? ` (${fmtNum(pesos[0], 2)} cada)` : ''}`} />
       {av.instrucoes && <p className="instrucoes">{av.instrucoes}</p>}
       <p className="instrucoes">Marque suas respostas na <b>folha de respostas</b>. Questões discursivas devem ser respondidas no espaço indicado.</p>
       <div className={`questoes cols-${colunas}`}>

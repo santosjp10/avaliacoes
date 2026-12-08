@@ -3,7 +3,7 @@
 // Avaliações — Estúdio e Corretor · https://github.com/santosjp10/avaliacoes
 import { useLiveQuery } from 'dexie-react-hooks';
 import type { Avaliacao } from '../core/types';
-import { db } from '../data/db';
+import { db, lerConfig } from '../data/db';
 import { Vazio, aviso, ir } from '../ui/base';
 import { novoId, fmtNum } from '../core/util';
 import { valorTotal } from '../core/gabarito';
@@ -17,10 +17,14 @@ export function avaliacaoNova(): Avaliacao {
   };
 }
 
+/** Instituição e curso usados por último: preenchem o cabeçalho das novas avaliações. */
+export interface CabecalhoPadrao { instituicao: string; curso: string }
+export const CHAVE_CABECALHO = 'cabecalhoPadrao';
+
 export async function duplicarComoRascunho(av: Avaliacao): Promise<string> {
   const agora = Date.now();
   const nova: Avaliacao = {
-    ...avaliacaoNova(), titulo: av.titulo + ' (cópia)', codigo: av.codigo ? av.codigo + '-2' : '', disciplina: av.disciplina, turma: av.turma,
+    ...avaliacaoNova(), titulo: av.titulo + ' (cópia)', codigo: av.codigo ? av.codigo + '-2' : '', disciplina: av.disciplina, instituicao: av.instituicao, curso: av.curso, turma: av.turma,
     instrucoes: av.instrucoes, itens: av.itens.map(i => ({ ...i })), nVersoes: av.nVersoes,
     embaralharQuestoes: av.embaralharQuestoes, embaralharAlternativas: av.embaralharAlternativas, criadaEm: agora, atualizadaEm: agora,
   };
@@ -37,7 +41,8 @@ export function Avaliacoes() {
   }, []);
 
   async function nova() {
-    const av = avaliacaoNova();
+    const cab = await lerConfig<CabecalhoPadrao>(CHAVE_CABECALHO);
+    const av: Avaliacao = { ...avaliacaoNova(), instituicao: cab?.instituicao ?? '', curso: cab?.curso ?? '' };
     await db.avaliacoes.put(av);
     ir(`avaliacoes/${av.id}`);
   }

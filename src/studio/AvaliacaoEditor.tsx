@@ -5,13 +5,13 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import type { Aluno, Avaliacao, Questao } from '../core/types';
 import { lerListaAlunos, ordenarAlunos } from '../core/alunos';
-import { db } from '../data/db';
+import { db, gravarConfig } from '../data/db';
 import { Modal, aviso, ir, Vazio } from '../ui/base';
 import { gerarVersoes, itensDaVersao, validarParaPublicar, valorTotal } from '../core/gabarito';
 import { fmtNum, NOMES_VERSAO } from '../core/util';
 import { CartaoQuestao, Filtros, filtrarQuestoes, ROTULO_TIPO } from './Banco';
 import { QuestaoEditor, questaoNova } from './QuestaoEditor';
-import { duplicarComoRascunho } from './Avaliacoes';
+import { CHAVE_CABECALHO, duplicarComoRascunho } from './Avaliacoes';
 
 export function AvaliacaoEditor({ id }: { id: string }) {
   const av = useLiveQuery(() => db.avaliacoes.get(id), [id]);
@@ -72,13 +72,10 @@ function Rascunho({ inicial }: { inicial: Avaliacao }) {
         <label className="rotulo">Título<input className="campo" value={av.titulo} onChange={e => set({ titulo: e.target.value })} placeholder="Ex.: 1ª Avaliação — Sensoriamento Remoto" autoFocus={!av.titulo} /></label>
         <div className="grade-2">
           <label className="rotulo">Código<input className="campo" value={av.codigo} onChange={e => set({ codigo: e.target.value.toUpperCase() })} placeholder="SR-2026-1" /></label>
-          <label className="rotulo">Disciplina
-            <input className="campo" list="disc-av" value={av.disciplina} onChange={e => set({ disciplina: e.target.value })} />
-            <datalist id="disc-av">{disciplinas.map(d => <option key={d} value={d} />)}</datalist>
-          </label>
           <label className="rotulo">Turma<input className="campo" value={av.turma} onChange={e => set({ turma: e.target.value })} placeholder="Agronomia 2026.1" /></label>
           <label className="rotulo">Data<input className="campo" type="date" value={av.data} onChange={e => set({ data: e.target.value })} /></label>
         </div>
+        <CamposCabecalho av={av} disciplinas={disciplinas} set={set} />
         <label className="rotulo">Instruções aos alunos
           <textarea className="campo" rows={2} value={av.instrucoes} onChange={e => set({ instrucoes: e.target.value })} placeholder="Ex.: Use caneta azul ou preta. Não é permitido o uso de calculadora." />
         </label>
@@ -174,6 +171,10 @@ function Publicada({ av }: { av: Avaliacao }) {
       <Turma av={av} abrir={abrir} />
 
       <section className="painel">
+        <CabecalhoPublicada av={av} />
+      </section>
+
+      <section className="painel">
         <h2 className="titulo-painel">Imprimir folhas sem nome</h2>
         <p className="dica">Folhas em branco para o aluno preencher nome e matrícula. Gera, num só documento, a prova e a folha de cada aluno, alternando as versões (A, B, C, A, B…) para entregar na ordem da fila.</p>
         <div className="linha-imprimir">
@@ -252,5 +253,47 @@ function ColarLista({ inicial, aoFechar, aoSalvar }: { inicial: Aluno[]; aoFecha
         <ol className="previa-turma">{lista.map((a, i) => <li key={i}>{a.nome} {a.matricula && <small>· {a.matricula}</small>}</li>)}</ol>
       </div>
     </Modal>
+  );
+}
+
+/** Na avaliação publicada: edita uma cópia local e grava com atraso curto (evita o cursor pular enquanto digita). */
+function CabecalhoPublicada({ av }: { av: Avaliacao }) {
+  const [loc, setLoc] = useState(av);
+  const mudou = useRef(false);
+  useEffect(() => {
+    if (!mudou.current) return;
+    const t = setTimeout(() => db.avaliacoes.update(av.id, { instituicao: loc.instituicao, curso: loc.curso, disciplina: loc.disciplina, atualizadaEm: Date.now() }), 400);
+    return () => clearTimeout(t);
+  }, [loc.instituicao, loc.curso, loc.disciplina, av.id]);
+  return <CamposCabecalho solto av={loc} set={p => { mudou.current = true; setLoc(x => ({ ...x, ...p })); }} />;
+}
+
+/**
+ * Instituição, curso e disciplina: aparecem no cabeçalho da 1ª página de cada prova impressa.
+ * Só afetam a apresentação, por isso podem ser editados mesmo depois de publicar (as folhas já impressas continuam válidas).
+ */
+function CamposCabecalho({ av, set, disciplinas = [], solto }: { av: Avaliacao; set: (p: Partial<Avaliacao>) => void; disciplinas?: string[]; solto?: boolean }) {
+  // instituição e curso viram o padrão das próximas avaliações
+  const lembrar = (p: { instituicao?: string; curso?: string }) => {
+    set(p);
+    void gravarConfig(CHAVE_CABECALHO, { instituicao: p.instituicao ?? av.instituicao ?? '', curso: p.curso ?? av.curso ?? '' });
+  };
+  return (
+    <fieldset className={`grupo-cabecalho${solto ? ' solto' : ''}`}>
+      <legend>Cabeçalho institucional</legend>
+      <label className="rotulo">Instituição de ensino
+        <input className="campo" value={av.instituicao ?? ''} onChange={e => lembrar({ instituicao: e.target.value })} placeholder="Ex.: Universidade Federal do Tocantins — Câmpus de Gurupi" />
+      </label>
+      <div className="grade-2">
+        <label className="rotulo">Curso
+          <input className="campo" value={av.curso ?? ''} onChange={e => lembrar({ curso: e.target.value })} placeholder="Ex.: Agronomia" />
+        </label>
+        <label className="rotulo">Disciplina
+          <input className="campo" list="disc-av" value={av.disciplina} onChange={e => set({ disciplina: e.target.value })} placeholder="Ex.: Sensoriamento Remoto" />
+          <datalist id="disc-av">{disciplinas.map(d => <option key={d} value={d} />)}</datalist>
+        </label>
+      </div>
+      <p className="dica">Aparece no topo da 1ª página de cada prova, antes das questões. Instituição e curso ficam guardados e já vêm preenchidos nas próximas avaliações. Deixe os três em branco para imprimir sem o cabeçalho.</p>
+    </fieldset>
   );
 }
