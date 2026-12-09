@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT), Câmpus de Gurupi
 // Avaliações — Estúdio e Corretor · https://github.com/santosjp10/avaliacoes
+import { marcaInvisivel } from './Origem';
 import { ANO_APP, AUTOR_APP, INSTITUICAO_APP, LICENCA_APP, LICENCA_BANCO, URL_CODIGO_APP, URL_LICENCA_APP, URL_ORCID_APP } from '../config';
 
 /**
@@ -10,7 +11,7 @@ import { ANO_APP, AUTOR_APP, INSTITUICAO_APP, LICENCA_APP, LICENCA_BANCO, URL_CO
 export function CreditoAutoria({ escura = false }: { escura?: boolean }) {
   return (
     <small className={`credito-app${escura ? ' escura' : ''}`}>
-      © {ANO_APP} {AUTOR_APP} · UFT<br />
+      © {ANO_APP} {AUTOR_APP}{marcaInvisivel()} · UFT<br />
       Software livre ({LICENCA_APP}) · <a href={URL_CODIGO_APP} target="_blank" rel="noopener noreferrer">código-fonte</a>
     </small>
   );
@@ -21,7 +22,7 @@ export function PainelSobre() {
     <section className="painel" id="sobre">
       <h2 className="titulo-painel">Sobre este aplicativo</h2>
       <p><b>Avaliações — Estúdio e Corretor</b><br />
-        Autor: <b>{AUTOR_APP}</b> · <a href={URL_ORCID_APP} target="_blank" rel="noopener noreferrer">ORCID</a><br />
+        Autor: <b>{AUTOR_APP}{marcaInvisivel()}</b> · <a href={URL_ORCID_APP} target="_blank" rel="noopener noreferrer">ORCID</a><br />
         {INSTITUICAO_APP}</p>
       <p>Desenvolvido para <b>uso educacional, sem fins lucrativos</b>, para professores da UFT e de outras instituições,
         gratuitamente. O desenvolvimento contou com o apoio primordial do <b>Claude</b>, assistente de inteligência artificial
