@@ -27,10 +27,14 @@ avisos de autoria em toda cópia ou versão modificada deste programa:
    (Estúdio → Ajustes) e o crédito na barra lateral e na tela inicial do
    Corretor.
 
-2. Os cabeçalhos de autoria (SPDX-License-Identifier e Copyright) no início
+2. O identificador da obra original ("jps-uft-aval-9c41e7") e os avisos de
+   autoria incluídos nos arquivos publicados (JavaScript, CSS, ícone e
+   página inicial) devem ser mantidos.
+
+3. Os cabeçalhos de autoria (SPDX-License-Identifier e Copyright) no início
    dos arquivos de código-fonte e este arquivo NOTICE devem ser mantidos.
 
-3. Versões modificadas devem indicar de forma clara que foram alteradas, por
+4. Versões modificadas devem indicar de forma clara que foram alteradas, por
    quem e quando (AGPL v3, seção 5(a)), e não podem ser apresentadas como
    obra original de terceiros.
 

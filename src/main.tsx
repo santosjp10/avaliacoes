@@ -6,8 +6,10 @@ import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import './styles.css';
 import { iniciarAtualizacoes } from './ui/Atualizacao';
+import { marcarOrigem } from './ui/Origem';
 
 iniciarAtualizacoes();
+marcarOrigem();
 
 // No celular, abre direto no Corretor na primeira visita sem rota.
 if (!location.hash || location.hash === '#' || location.hash === '#/') {

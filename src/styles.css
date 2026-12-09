@@ -143,6 +143,8 @@ textarea.campo { resize: vertical; line-height: 1.5; }
 .credito-app { color: #7a7a7a; font-size: .66rem; line-height: 1.45; padding: 0 8px; margin-top: -12px; }
 .credito-app a { color: inherit; }
 .credito-app.escura { display: block; text-align: center; margin-top: 4px; padding: 0; color: var(--tinta3); }
+.faixa-origem { position: sticky; top: 0; z-index: 61; display: flex; gap: 10px; align-items: center; justify-content: center; background: #fff4cc; color: var(--tinta); border-bottom: 1px solid #e0c766; padding: 6px 12px; font-size: .82rem; }
+.faixa-origem a { color: inherit; font-weight: 700; }
 .faixa-atualizacao { position: sticky; top: 0; z-index: 60; display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; background: var(--amarelo); color: var(--tinta); padding: 8px 14px; font-weight: 700; font-size: .9rem; }
 .topo { padding: 22px 32px 6px; }
 .topo h1 { font-size: 1.5rem; letter-spacing: -.02em; }

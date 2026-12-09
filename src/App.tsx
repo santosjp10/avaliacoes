@@ -15,13 +15,14 @@ import { Corretor } from './corretor/Corretor';
 import { Compartilhado } from './studio/Compartilhado';
 import { AvisoAtualizacao, VERSAO } from './ui/Atualizacao';
 import { CreditoAutoria } from './ui/Sobre';
+import { AvisoOrigem } from './ui/Origem';
 
 export function App() {
   const { partes } = useRota();
   const [p0, p1, p2] = partes;
 
   if (p0 === 'imprimir' && p1) return <><Imprimir id={p1} /><Avisos /></>;
-  if (p0 === 'corretor') return <><AvisoAtualizacao /><Corretor /><Avisos /></>;
+  if (p0 === 'corretor') return <><AvisoOrigem /><AvisoAtualizacao /><Corretor /><Avisos /></>;
 
   let pagina: ReactNode;
   let titulo = 'Avaliações';
@@ -53,6 +54,7 @@ export function App() {
         <CreditoAutoria />
       </aside>
       <main className="principal">
+        <AvisoOrigem />
         <AvisoAtualizacao />
         <header className="topo"><h1>{titulo}</h1></header>
         <div className="conteudo">{pagina}</div>
