@@ -90,12 +90,13 @@ export function Ajustes() {
           <button className="btn btn-primario" onClick={fazerBackup}>⬇ Baixar backup completo</button>
           <button className="btn" onClick={restaurar}>⬆ Restaurar backup</button>
         </div>
+        <p className="dica">Quer só levar suas <b>questões</b> para outro computador ou trocar com colegas? Use <a href="#/questoes">Banco de questões → Exportar / Importar</a>: a importação junta as questões às que já existem, sem apagar nada. A restauração do backup, ao contrário, substitui todos os dados.</p>
         <p className="dica">O backup inclui a chave de professor; sem ela, folhas já impressas não podem ser lidas por um novo aparelho. Por isso, prefira proteger o arquivo com senha — e não esqueça a senha.</p>
       </section>
 
       <section className="painel">
         <h2 className="titulo-painel">Dados do sistema antigo</h2>
-        <p>Para trazer as questões do ProvaSystem: no sistema antigo, vá em <i>Exportar → Exportar JSON</i>; depois, aqui, em <a href="#/questoes">Banco de questões → Importar do ProvaSystem</a>. Questões V/F e discursivas são convertidas com a resposta correta preservada.</p>
+        <p>Para trazer as questões do ProvaSystem: no sistema antigo, vá em <i>Exportar → Exportar JSON</i>; depois, aqui, em <a href="#/questoes">Banco de questões → Importar</a>. Questões V/F e discursivas são convertidas com a resposta correta preservada.</p>
       </section>
 
       <section className="painel">
