@@ -16,8 +16,8 @@ import { useRota } from '../ui/base';
 type Tipo = 'prova' | 'folha' | 'completo' | 'lote' | 'gabarito';
 
 /** Preferências de impressão, lembradas entre avaliações. */
-interface PrefImpressao { colunas: 1 | 2; cartao: boolean; creditos: boolean }
-const PREF_PADRAO: PrefImpressao = { colunas: 2, cartao: false, creditos: true };
+interface PrefImpressao { colunas: 1 | 2; cartao: boolean; creditos: boolean; dividir: boolean }
+const PREF_PADRAO: PrefImpressao = { colunas: 2, cartao: false, creditos: true, dividir: true };
 const CHAVE_PREF = 'preferenciasImpressao';
 
 export function Imprimir({ id }: { id: string }) {
@@ -75,11 +75,11 @@ export function Imprimir({ id }: { id: string }) {
   const umaVersao = versoes.find(v => v.nome === versaoParam) ?? versoes[0];
 
   const turma = ordenarAlunos(av.alunos ?? []);
-  const { colunas, creditos } = pref;
+  const { colunas, creditos, dividir } = pref;
   const cabe = cabeNoCartao(av.snapshot!.map(q => ({ tipo: q.tipo, nAlt: q.tipo === 'me' ? q.alternativas.length : q.tipo === 'vf' ? 2 : 0 })));
   const cartao = pref.cartao && cabe;
   const prova = (key: string, v: Versao, chaveQr: string, aluno?: Aluno) => (
-    <Prova key={key} av={av} v={v} qr={qrs[chaveQr]} colunas={colunas} aluno={aluno} creditos={creditos} qrCartao={cartao ? qrs[`c:${chaveQr}`] : undefined} />
+    <Prova key={key} av={av} v={v} qr={qrs[chaveQr]} colunas={colunas} aluno={aluno} creditos={creditos} dividir={dividir} qrCartao={cartao ? qrs[`c:${chaveQr}`] : undefined} />
   );
   if (tipo === 'gabarito') paginas.push(<GabaritoProfessor key="g" av={av} />);
   else if (tipo === 'lote' && personalizado) {
@@ -117,6 +117,9 @@ export function Imprimir({ id }: { id: string }) {
               <button className={!cartao ? 'ativo' : ''} onClick={() => mudar({ cartao: false })}>Folha de respostas separada</button>
               <button className={cartao ? 'ativo' : ''} disabled={!cabe} onClick={() => mudar({ cartao: true })}>Cartão na prova</button>
             </div>
+            <label className="chk-barra" title="Uma questão que não cabe no espaço restante continua na coluna ou página seguinte, em vez de pular inteira (economiza papel). O enunciado nunca fica sozinho, e cada alternativa e imagem fica inteira.">
+              <input type="checkbox" checked={dividir} onChange={e => mudar({ dividir: e.target.checked })} /> Dividir questões
+            </label>
             <label className="chk-barra" title="Autoria e licença das questões do Banco Aberto. Desmarcado, os créditos ficam só no gabarito do professor e nos metadados.">
               <input type="checkbox" checked={creditos} onChange={e => mudar({ creditos: e.target.checked })} /> Créditos na prova
             </label>
@@ -189,7 +192,7 @@ function ImagensQuestao({ q, pos }: { q: Questao; pos: 'acima' | 'abaixo' }) {
   return <>{imgs.map((i, k) => <img key={k} className="img-questao" src={i.src} alt="" />)}</>;
 }
 
-function Prova({ av, v, qr, colunas, aluno, creditos, qrCartao }: { av: Avaliacao; v: Versao; qr?: string; colunas: 1 | 2; aluno?: Aluno; creditos: boolean; qrCartao?: string }) {
+function Prova({ av, v, qr, colunas, aluno, creditos, dividir, qrCartao }: { av: Avaliacao; v: Versao; qr?: string; colunas: 1 | 2; aluno?: Aluno; creditos: boolean; dividir: boolean; qrCartao?: string }) {
   const pesos = av.pesos!;
   const uniforme = pesos.every(p => p === pesos[0]);
   return (
@@ -200,7 +203,7 @@ function Prova({ av, v, qr, colunas, aluno, creditos, qrCartao }: { av: Avaliaca
       <p className="instrucoes">{qrCartao
         ? <>Marque suas respostas no <b>cartão-resposta</b>, no final da prova, preenchendo completamente uma bolha por questão. Questões discursivas devem ser respondidas no espaço indicado.</>
         : <>Marque suas respostas na <b>folha de respostas</b>. Questões discursivas devem ser respondidas no espaço indicado.</>}</p>
-      <div className={`questoes cols-${colunas}`}>
+      <div className={`questoes cols-${colunas}${dividir ? ' dividir' : ''}`}>
         {v.ordem.map((idx, pos) => {
           const q = av.snapshot![idx];
           const direita = q.imagens.filter(i => i.pos === 'direita');
@@ -222,9 +225,10 @@ function Prova({ av, v, qr, colunas, aluno, creditos, qrCartao }: { av: Avaliaca
           );
         })}
         {qrCartao && <CartaoResposta av={av} v={v} qr={qrCartao} />}
+        {/* créditos e rodapé dentro do fluxo das colunas: nunca vão sozinhos para uma página nova */}
+        {creditos && atribuicao(av.snapshot!) && <p className="atribuicao">{atribuicao(av.snapshot!)}</p>}
+        <footer className="rodape-imp rodape-fluxo">{av.codigo} · Versão {v.nome}</footer>
       </div>
-      {creditos && atribuicao(av.snapshot!) && <p className="atribuicao">{atribuicao(av.snapshot!)}</p>}
-      <footer className="rodape-imp">{av.codigo} · Versão {v.nome}</footer>
     </section>
   );
 }

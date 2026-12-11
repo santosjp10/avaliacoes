@@ -451,6 +451,15 @@ small.ruim { color: var(--vermelho); font-weight: 700; }
 .questoes.cols-2 { column-count: 2; column-gap: 7mm; column-rule: 0.5px solid #ccc; }
 .questao { break-inside: avoid; margin-bottom: 4.5mm; }
 .enunciado-imp { margin: 0 0 1.5mm; white-space: pre-wrap; }
+/* Dividir questões: a questão pode continuar na coluna/página seguinte. Mantém juntos o enunciado e a
+   1ª alternativa, e nunca quebra uma alternativa, uma imagem ou o bloco enunciado + imagem lateral. */
+.pagina .rodape-imp.rodape-fluxo, .pagina.prova .rodape-imp.rodape-fluxo { position: static; text-align: right; margin-top: 3mm; break-before: avoid; break-inside: avoid; }
+.questoes.dividir .questao { break-inside: auto; page-break-inside: auto; }
+.questoes.dividir .enunciado-imp { orphans: 2; widows: 2; break-after: avoid; page-break-after: avoid; }
+.questoes.dividir .alts-imp { display: block; break-before: avoid; }
+.questoes.dividir .alts-imp li { margin-bottom: 1mm; break-inside: avoid; page-break-inside: avoid; }
+.questoes.dividir .img-questao, .questoes.dividir .com-lateral { break-inside: avoid; page-break-inside: avoid; }
+.questoes.dividir .img-questao { break-after: avoid; }
 .valor-q { font-family: var(--fonte); font-size: 8pt; color: #555; }
 .com-lateral { display: flex; gap: 4mm; align-items: flex-start; }
 .com-lateral .enunciado-imp { flex: 1; }
