@@ -1,0 +1,48 @@
+{
+  "id": "sr089",
+  "tipo": "me",
+  "enunciado": "A figura mostra um perfil altimétrico de pontos LiDAR sobre uma vegetação. Com dados LiDAR, é possível estimar diretamente:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "LiDAR",
+  "nivel": "Fácil",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "O LiDAR mede distâncias por tempo de retorno do pulso laser; a diferença entre os primeiros retornos (topo) e o terreno fornece a altura do dossel.",
+  "fonte": "adaptada de simulado de concursos enviado pelo professor (banca não identificada)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "a altura do dossel."
+    },
+    {
+      "id": "b",
+      "texto": "o NDVI da vegetação."
+    },
+    {
+      "id": "c",
+      "texto": "o teor de clorofila."
+    },
+    {
+      "id": "d",
+      "texto": "a temperatura da superfície."
+    },
+    {
+      "id": "e",
+      "texto": "a umidade do solo."
+    }
+  ],
+  "correta": "a",
+  "imagens": [
+    {
+      "src": "img/sr089.png",
+      "pos": "abaixo"
+    }
+  ],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28"
+}

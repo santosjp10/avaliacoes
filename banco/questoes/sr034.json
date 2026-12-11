@@ -1,0 +1,49 @@
+{
+  "id": "sr034",
+  "tipo": "me",
+  "enunciado": "A figura mostra um mapa de NDVI de uma área agrícola, com a respectiva escala de valores. Com base no NDVI, a área central em tons alaranjados (NDVI aproximadamente entre 0,0 e 0,4) indica, provavelmente:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Índices de vegetação",
+  "nivel": "Fácil",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "NDVI baixo (próximo de zero até cerca de 0,3) é típico de solo exposto ou palhada após a colheita. Vegetação densa tem NDVI acima de 0,6 (verde) e a água tem NDVI negativo (vermelho na legenda, ausente na área central). A forma em talhões regulares torna improvável a hipótese de área urbana.",
+  "fonte": "adaptada de INPE/FGV, 2024; banca e ano conforme a figura-resumo enviada pelo professor, não conferidos na prova original",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "Vegetação densa e saudável."
+    },
+    {
+      "id": "b",
+      "texto": "Solo exposto ou área recém-colhida."
+    },
+    {
+      "id": "c",
+      "texto": "Corpo d'água com alta turbidez."
+    },
+    {
+      "id": "d",
+      "texto": "Vegetação em estágio avançado de desenvolvimento."
+    },
+    {
+      "id": "e",
+      "texto": "Área urbana."
+    }
+  ],
+  "correta": "b",
+  "imagens": [
+    {
+      "src": "img/sr034.png",
+      "pos": "abaixo"
+    }
+  ],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
+}

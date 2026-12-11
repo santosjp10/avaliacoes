@@ -1,0 +1,22 @@
+{
+  "id": "dt047",
+  "tipo": "vf",
+  "enunciado": "Para facilitar a leitura, recomenda-se repetir a mesma cota em todas as vistas em que o elemento aparece.",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Cotagem",
+  "nivel": "Fácil",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "Errado. Cada dimensão deve ser indicada uma única vez, na vista que melhor mostra o elemento; cotas repetidas geram ambiguidade e erros de revisão.",
+  "fonte": "elaborada com base na ABNT NBR 17068:2022",
+  "alternativas": [],
+  "correta": "F",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

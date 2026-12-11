@@ -29,6 +29,10 @@ export interface Questao {
   disciplina: string;
   assunto: string;
   nivel: Nivel;
+  /** Ano/série (ver ANOS em core/compartilhado.ts); vazio = não informado. */
+  ano?: string;
+  /** Códigos de habilidade da BNCC (ex.: EF06MA03). */
+  bncc?: string[];
   imagens: Imagem[];
   /** Linhas de resposta (discursiva). */
   linhas: number;

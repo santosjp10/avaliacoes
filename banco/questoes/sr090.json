@@ -1,0 +1,48 @@
+{
+  "id": "sr090",
+  "tipo": "me",
+  "enunciado": "A figura ilustra o deslocamento (paralaxe) de feições devido ao relevo e a sua correção: A – não ortorretificada; B – ortorretificada. A ortorretificação utiliza, principalmente:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Correções",
+  "nivel": "Fácil",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "A ortorretificação remove o deslocamento devido ao relevo usando o MDE e o modelo geométrico do sensor (ou RPC), além de pontos de controle.",
+  "fonte": "adaptada de simulado de concursos enviado pelo professor (banca não identificada)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "apenas pontos de controle."
+    },
+    {
+      "id": "b",
+      "texto": "filtros espaciais."
+    },
+    {
+      "id": "c",
+      "texto": "modelo digital de elevação (MDE) e parâmetros do sensor."
+    },
+    {
+      "id": "d",
+      "texto": "transformação linear simples."
+    },
+    {
+      "id": "e",
+      "texto": "correção atmosférica."
+    }
+  ],
+  "correta": "c",
+  "imagens": [
+    {
+      "src": "img/sr090.png",
+      "pos": "abaixo"
+    }
+  ],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28"
+}

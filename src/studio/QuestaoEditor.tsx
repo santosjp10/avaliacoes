@@ -6,6 +6,7 @@ import type { Nivel, Questao, TipoQuestao } from '../core/types';
 import { LETRAS, novoId } from '../core/util';
 import { Modal, aviso, escolherArquivo, prepararImagem } from '../ui/base';
 import { db } from '../data/db';
+import { ANOS, lerBncc } from '../core/compartilhado';
 
 export function questaoNova(disciplina = ''): Questao {
   const agora = Date.now();
@@ -23,6 +24,7 @@ const TIPOS: { v: TipoQuestao; r: string }[] = [
 export function QuestaoEditor({ inicial, disciplinas, aoFechar }: { inicial: Questao; disciplinas: string[]; aoFechar: (salva?: Questao) => void }) {
   const [q, setQ] = useState<Questao>(inicial);
   const set = (p: Partial<Questao>) => setQ(x => ({ ...x, ...p }));
+  const [bnccTxt, setBnccTxt] = useState((inicial.bncc ?? []).join(', '));
 
   function mudarTipo(tipo: TipoQuestao) {
     if (tipo === q.tipo) return;
@@ -43,7 +45,9 @@ export function QuestaoEditor({ inicial, disciplinas, aoFechar }: { inicial: Que
     const erros: string[] = [];
     if (!q.enunciado.trim()) erros.push('Escreva o enunciado.');
     if (!q.disciplina.trim()) erros.push('Informe a disciplina.');
-    let final = { ...q, enunciado: q.enunciado.trim(), disciplina: q.disciplina.trim(), assunto: q.assunto.trim(), atualizadaEm: Date.now() };
+    const bncc = lerBncc(bnccTxt);
+    if (bncc.invalidos.length) erros.push(`Código BNCC inválido: ${bncc.invalidos.join(', ')} (formato: EF06MA03, EM13MAT101).`);
+    let final = { ...q, enunciado: q.enunciado.trim(), disciplina: q.disciplina.trim(), assunto: q.assunto.trim(), bncc: bncc.codigos, atualizadaEm: Date.now() };
     if (q.tipo === 'me') {
       const alts = q.alternativas.filter(a => a.texto.trim());
       if (alts.length < 2) erros.push('Preencha ao menos 2 alternativas.');
@@ -75,6 +79,16 @@ export function QuestaoEditor({ inicial, disciplinas, aoFechar }: { inicial: Que
           <select className="campo" value={q.nivel} onChange={e => set({ nivel: e.target.value as Nivel })}>
             <option>Fácil</option><option>Médio</option><option>Difícil</option>
           </select>
+        </label>
+      </div>
+      <div className="grade-2">
+        <label className="rotulo">Ano / série
+          <select className="campo" value={q.ano ?? ''} onChange={e => set({ ano: e.target.value })}>
+            <option value="">Não informado</option>{ANOS.map(a => <option key={a}>{a}</option>)}
+          </select>
+        </label>
+        <label className="rotulo">Habilidades da BNCC <span className="dica">(opcional, separadas por vírgula)</span>
+          <input className="campo" value={bnccTxt} onChange={e => setBnccTxt(e.target.value)} placeholder="Ex.: EF06CI01, EM13CNT101" />
         </label>
       </div>
 

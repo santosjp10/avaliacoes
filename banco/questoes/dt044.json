@@ -1,0 +1,43 @@
+{
+  "id": "dt044",
+  "tipo": "me",
+  "enunciado": "O método de cotagem em que todas as dimensões de uma mesma direção partem de um único elemento de referência, evitando o acúmulo de tolerâncias, é a cotagem:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Cotagem",
+  "nivel": "Médio",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "Na cotagem em cadeia, cada cota parte da anterior e os erros se somam. Na cotagem em paralelo (e na aditiva), todas partem da mesma referência.",
+  "fonte": "adaptada de questão de concurso (métodos de cotagem); norma: ABNT NBR 17068:2022",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "em cadeia (série)."
+    },
+    {
+      "id": "b",
+      "texto": "em paralelo."
+    },
+    {
+      "id": "c",
+      "texto": "por coordenadas polares."
+    },
+    {
+      "id": "d",
+      "texto": "combinada com cotas duplicadas."
+    },
+    {
+      "id": "e",
+      "texto": "por elementos não visíveis."
+    }
+  ],
+  "correta": "b",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

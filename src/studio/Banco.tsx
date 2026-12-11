@@ -10,23 +10,40 @@ import { QuestaoEditor, questaoNova } from './QuestaoEditor';
 import { Contribuir } from './Contribuir';
 import { importarLegado } from '../core/legado';
 import { LETRAS, novoId } from '../core/util';
+import { ANOS } from '../core/compartilhado';
 
 export const ROTULO_TIPO = { me: 'ME', vf: 'V/F', disc: 'DISC' } as const;
 
-export function filtrarQuestoes(qs: Questao[], f: { busca: string; disciplina: string; tipo: string; nivel: string }) {
+export interface Filtro { busca: string; disciplina: string; tipo: string; nivel: string; ano?: string }
+
+/** Filtra por disciplina, tipo, nível e ano; a busca procura no enunciado, assunto, disciplina e códigos BNCC. */
+export function filtrarQuestoes<Q extends Pick<Questao, 'enunciado' | 'assunto' | 'disciplina' | 'tipo' | 'nivel' | 'ano' | 'bncc'>>(qs: Q[], f: Filtro): Q[] {
   const b = f.busca.trim().toLowerCase();
   return qs.filter(q =>
-    (!f.disciplina || q.disciplina === f.disciplina) && (!f.tipo || q.tipo === f.tipo) && (!f.nivel || q.nivel === f.nivel) &&
-    (!b || q.enunciado.toLowerCase().includes(b) || q.assunto.toLowerCase().includes(b) || q.disciplina.toLowerCase().includes(b)));
+    (!f.disciplina || q.disciplina === f.disciplina) && (!f.tipo || q.tipo === f.tipo) && (!f.nivel || q.nivel === f.nivel) && (!f.ano || q.ano === f.ano) &&
+    (!b || q.enunciado.toLowerCase().includes(b) || q.assunto.toLowerCase().includes(b) || q.disciplina.toLowerCase().includes(b) || (q.bncc ?? []).some(c => c.toLowerCase().includes(b))));
 }
 
-export function Filtros({ f, setF, disciplinas }: { f: { busca: string; disciplina: string; tipo: string; nivel: string }; setF: (f: { busca: string; disciplina: string; tipo: string; nivel: string }) => void; disciplinas: string[] }) {
+/** Anos/séries presentes numa lista de questões, na ordem da lista ANOS. */
+export function anosPresentes(qs: { ano?: string }[]): string[] {
+  const s = new Set(qs.map(q => q.ano).filter(Boolean) as string[]);
+  return ANOS.filter(a => s.has(a));
+}
+
+export function Filtros({ f, setF, disciplinas, anos = [], semDisciplina }: { f: Filtro; setF: (f: Filtro) => void; disciplinas: string[]; anos?: string[]; semDisciplina?: boolean }) {
   return (
     <div className="filtros">
-      <input className="campo" type="search" placeholder="Buscar no enunciado, assunto…" value={f.busca} onChange={e => setF({ ...f, busca: e.target.value })} />
-      <select className="campo" value={f.disciplina} onChange={e => setF({ ...f, disciplina: e.target.value })} aria-label="Disciplina">
-        <option value="">Todas as disciplinas</option>{disciplinas.map(d => <option key={d}>{d}</option>)}
-      </select>
+      <input className="campo" type="search" placeholder="Buscar no enunciado, assunto, código BNCC…" value={f.busca} onChange={e => setF({ ...f, busca: e.target.value })} />
+      {!semDisciplina && (
+        <select className="campo" value={f.disciplina} onChange={e => setF({ ...f, disciplina: e.target.value })} aria-label="Disciplina">
+          <option value="">Todas as disciplinas</option>{disciplinas.map(d => <option key={d}>{d}</option>)}
+        </select>
+      )}
+      {anos.length > 0 && (
+        <select className="campo" value={f.ano ?? ''} onChange={e => setF({ ...f, ano: e.target.value })} aria-label="Ano/série">
+          <option value="">Todos os anos/séries</option>{anos.map(a => <option key={a}>{a}</option>)}
+        </select>
+      )}
       <select className="campo" value={f.tipo} onChange={e => setF({ ...f, tipo: e.target.value })} aria-label="Tipo">
         <option value="">Todos os tipos</option><option value="me">Múltipla escolha</option><option value="vf">V/F</option><option value="disc">Discursiva</option>
       </select>
@@ -39,7 +56,7 @@ export function Filtros({ f, setF, disciplinas }: { f: { busca: string; discipli
 
 export function Banco() {
   const questoes = useLiveQuery(() => db.questoes.orderBy('atualizadaEm').reverse().toArray(), []);
-  const [f, setF] = useState({ busca: '', disciplina: '', tipo: '', nivel: '' });
+  const [f, setF] = useState<Filtro>({ busca: '', disciplina: '', tipo: '', nivel: '', ano: '' });
   const [editando, setEditando] = useState<Questao | null>(null);
   const [contribuindo, setContribuindo] = useState<Questao | null>(null);
   const disciplinas = useMemo(() => [...new Set((questoes ?? []).map(q => q.disciplina))].sort(), [questoes]);
@@ -78,7 +95,7 @@ export function Banco() {
         <a className="btn" href="#/compartilhado">🌐 Banco compartilhado</a>
         <span className="contador">{lista.length} de {questoes.length} questões</span>
       </div>
-      <Filtros f={f} setF={setF} disciplinas={disciplinas} />
+      <Filtros f={f} setF={setF} disciplinas={disciplinas} anos={anosPresentes(questoes ?? [])} />
       {questoes.length === 0 ? (
         <Vazio icone="📚" titulo="Seu banco de questões está vazio">
           <p>Crie a primeira questão ou importe o arquivo <code>banco_questoes.json</code> exportado pelo ProvaSystem antigo (menu Exportar → Exportar JSON).</p>
@@ -106,6 +123,8 @@ export function CartaoQuestao({ q, acoes, compacto }: { q: Questao; acoes?: Reac
         <span className={`tag tag-${q.tipo}`}>{ROTULO_TIPO[q.tipo]}</span>
         <span className={`tag nivel-${q.nivel === 'Fácil' ? 'f' : q.nivel === 'Médio' ? 'm' : 'd'}`}>{q.nivel}</span>
         <span className="tag">{q.disciplina}</span>
+        {q.ano && <span className="tag">{q.ano}</span>}
+        {q.bncc?.map(c => <span key={c} className="tag tag-bncc">{c}</span>)}
         {q.assunto && <span className="tag-texto">{q.assunto}</span>}
         {q.imagens.length > 0 && <span className="tag-texto">🖼 {q.imagens.length}</span>}
         {q.origem && <span className="tag tag-aberto" title={`Banco Aberto · ${q.origem.licenca}`}>🌐 {q.origem.autor}</span>}

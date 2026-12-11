@@ -1,0 +1,43 @@
+{
+  "id": "dt009",
+  "tipo": "me",
+  "enunciado": "Em desenho técnico, a escala é definida como a relação entre:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Escalas",
+  "nivel": "Fácil",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "Escala = dimensão no desenho / dimensão real. Ela e o tamanho do objeto são parâmetros para escolher o formato da folha.",
+  "fonte": "adaptada de questão de concurso (definição de escala); norma: ABNT NBR 16752:2020",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "a dimensão real de um elemento e a dimensão do papel utilizado."
+    },
+    {
+      "id": "b",
+      "texto": "a área do desenho e a área do objeto."
+    },
+    {
+      "id": "c",
+      "texto": "a medida da cota e a medida do papel."
+    },
+    {
+      "id": "d",
+      "texto": "o tamanho da legenda e o tamanho do formato."
+    },
+    {
+      "id": "e",
+      "texto": "a dimensão linear de um elemento no desenho e a dimensão linear real desse elemento."
+    }
+  ],
+  "correta": "e",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

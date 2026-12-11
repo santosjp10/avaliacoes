@@ -51,7 +51,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/banco
+          git add banco
           git commit -m "Banco aberto: publica questão $ID (#$NUM)"
           git push
       - name: Responder e fechar
@@ -60,4 +60,5 @@ jobs:
         run: |
           gh issue comment "$NUM" --body "✅ Questão publicada no Banco Aberto como **$ID**. Ela aparece no app (Banco compartilhado) em alguns minutos. Obrigado pela contribuição!"
           gh issue close "$NUM" --reason completed
-          gh workflow run deploy.yml
+      - name: Atualizar a cópia do banco no CDN
+        run: bash scripts/limpar-cdn.sh

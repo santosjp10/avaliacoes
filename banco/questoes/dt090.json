@@ -1,0 +1,43 @@
+{
+  "id": "dt090",
+  "tipo": "me",
+  "enunciado": "A respeito da cotagem em desenho técnico, é correto afirmar que:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Cotagem",
+  "nivel": "Médio",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "Linhas de centro e de contorno podem servir como linha auxiliar, nunca como linha de cota. No segundo método, a linha de cota é interrompida para inscrever o valor. Chanfros exigem duas medidas (ou medida e ângulo). Observação: a NBR 10126:1987 foi substituída pela ABNT NBR 17068:2022, que chama a linha de cota de linha de dimensão e a linha auxiliar de linha de extensão; os conceitos cobrados permanecem válidos.",
+  "fonte": "questão de concurso presente na apostila de Desenho Técnico do professor (lista de cotagem, 13)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "as linhas de centro e de contorno podem ser usadas como linha de cota, mas não como linha auxiliar."
+    },
+    {
+      "id": "b",
+      "texto": "as cotas devem ser escritas de modo que possam ser lidas da base e/ou do lado direito do desenho."
+    },
+    {
+      "id": "c",
+      "texto": "na cotagem angular, o número deve ser escrito abaixo da linha de cota, próximo à extremidade direita."
+    },
+    {
+      "id": "d",
+      "texto": "as linhas de cota nunca podem ser interrompidas para a inscrição da cota."
+    },
+    {
+      "id": "e",
+      "texto": "na cotagem de chanfros, deve ser cotada apenas a sua profundidade."
+    }
+  ],
+  "correta": "b",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

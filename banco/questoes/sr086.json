@@ -1,0 +1,48 @@
+{
+  "id": "sr086",
+  "tipo": "me",
+  "enunciado": "A figura mostra um modelo de sombreamento do relevo e a reflectância antes (A) e após (B) a correção topográfica. A correção busca:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Correções",
+  "nivel": "Médio",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "A correção topográfica (ex.: cosseno, C-correction, Minnaert) compensa as diferenças de iluminação entre encostas voltadas para o Sol e encostas sombreadas.",
+  "fonte": "adaptada de simulado de concursos enviado pelo professor (banca não identificada)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "eliminar a influência da altitude."
+    },
+    {
+      "id": "b",
+      "texto": "aumentar a resolução espacial."
+    },
+    {
+      "id": "c",
+      "texto": "reduzir o efeito da iluminação do relevo."
+    },
+    {
+      "id": "d",
+      "texto": "gerar o modelo digital de terreno."
+    },
+    {
+      "id": "e",
+      "texto": "realçar feições lineares."
+    }
+  ],
+  "correta": "c",
+  "imagens": [
+    {
+      "src": "img/sr086.png",
+      "pos": "abaixo"
+    }
+  ],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28"
+}

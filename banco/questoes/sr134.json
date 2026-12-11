@@ -1,0 +1,44 @@
+{
+  "id": "sr134",
+  "tipo": "me",
+  "enunciado": "Para monitorar queimadas e focos de calor em tempo quase real em escala continental, o INPE utiliza principalmente dados de sensores:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Aplicações",
+  "nivel": "Médio",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "O Programa Queimadas do INPE usa sensores de moderada resolução espacial e alta frequência de observação (MODIS, VIIRS e o geoestacionário GOES), com bandas no infravermelho médio e termal.",
+  "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "ópticos de alta resolução espacial (ex.: WorldView)."
+    },
+    {
+      "id": "b",
+      "texto": "radar de abertura sintética."
+    },
+    {
+      "id": "c",
+      "texto": "LiDAR orbital."
+    },
+    {
+      "id": "d",
+      "texto": "câmeras RGB de VANTs."
+    },
+    {
+      "id": "e",
+      "texto": "moderada resolução espacial e alta temporal, com bandas no infravermelho termal (ex.: MODIS, VIIRS)."
+    }
+  ],
+  "correta": "e",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
+}

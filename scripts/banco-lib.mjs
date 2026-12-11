@@ -2,13 +2,29 @@
 // Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT), Câmpus de Gurupi
 // Avaliações — Estúdio e Corretor · https://github.com/santosjp10/avaliacoes
 // Regras do Banco Aberto de Questões — usadas pela automação do GitHub e pelos testes.
-// Uma questão publicada é um arquivo public/banco/questoes/<id>.json; o índice reúne todas.
-import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
+// Uma questão publicada é um arquivo banco/questoes/<id>.json. O app lê banco/catalogo.json e,
+// sob demanda, um índice por componente curricular (banco/indice/<chave>.json).
+import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const LICENCA = 'CC BY 4.0';
 const LETRAS = ['a', 'b', 'c', 'd', 'e'];
 const NIVEIS = ['Fácil', 'Médio', 'Difícil'];
+/** Ano/série (ordem de exibição). Valor vazio = não informado. */
+export const ANOS = ['Educação Infantil', '1º ano EF', '2º ano EF', '3º ano EF', '4º ano EF', '5º ano EF', '6º ano EF', '7º ano EF', '8º ano EF', '9º ano EF',
+  '1ª série EM', '2ª série EM', '3ª série EM', 'EJA', 'Educação Profissional', 'Ensino Superior'];
+/** Códigos de habilidade da BNCC: EI03EF01, EF06MA03, EF67LP01, EM13MAT101, EM13LGG101… */
+export const RE_BNCC = /^(EI\d{2}[A-Z]{2}\d{2}|EF\d{2}[A-Z]{2}\d{2}|EM13[A-Z]{3}\d{3})$/;
+export function normalizarBncc(v) {
+  const lista = (Array.isArray(v) ? v : String(v ?? '').split(/[\s,;]+/)).map(x => String(x).trim().toUpperCase()).filter(Boolean);
+  const invalidos = lista.filter(x => !RE_BNCC.test(x));
+  if (invalidos.length) throw new Error(`Código BNCC inválido: ${invalidos.join(', ')}.`);
+  return [...new Set(lista)].slice(0, 6);
+}
+/** Chave de arquivo de um componente: "Língua Portuguesa" → "lingua-portuguesa". */
+export function chaveComponente(nome) {
+  return String(nome).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'geral';
+}
 
 /** Lê o corpo de uma issue criada por formulário: "### Rótulo\n\nvalor". */
 export function lerFormulario(corpo) {
@@ -43,6 +59,8 @@ export function validarContribuicao(d) {
     linhas: tipo === 'disc' ? Math.max(0, Math.min(30, Number(d.linhas) || 8)) : 0,
     criterio: texto(d.criterio, 3000),
     fonte: texto(d.fonte, 400),
+    ano: ANOS.includes(d.ano) ? d.ano : '',
+    bncc: normalizarBncc(d.bncc),
     alternativas: [],
     correta: null,
   };
@@ -93,24 +111,43 @@ export function questaoDaIssue({ corpo, numero, usuario, url, data }) {
     autor,
     instituicao: texto(f['Instituição'], 160),
     licenca: LICENCA,
-    contribuidor: usuario ?? '',
+    contribuidor: f['Enviado por'] ? 'app' : (usuario ?? ''),
     issue: url ?? '',
     publicadaEm: (data ?? new Date().toISOString()).slice(0, 10),
     _imagensAnexas: extrairImagens(f['Imagens (opcional)']),
   };
 }
 
-/** Lê todas as questões e grava o índice único consumido pelo app. */
+/**
+ * Lê todas as questões e grava:
+ *  - catalogo.json: totais por componente (pequeno; é o que o app baixa primeiro);
+ *  - indice/<chave>.json: as questões de cada componente (baixado só quando o professor abre o componente).
+ */
 export function gerarIndice(dirBanco) {
   const dir = join(dirBanco, 'questoes');
   const arquivos = existsSync(dir) ? readdirSync(dir).filter(a => a.endsWith('.json')).sort() : [];
   const questoes = arquivos.map(a => {
     const q = JSON.parse(readFileSync(join(dir, a), 'utf8'));
-    validarContribuicao({ ...q, alternativas: q.alternativas?.map(x => x.texto), correta: q.tipo === 'me' ? LETRAS.indexOf(q.correta) : q.correta });
+    const v = validarContribuicao({ ...q, alternativas: q.alternativas?.map(x => x.texto), correta: q.tipo === 'me' ? LETRAS.indexOf(q.correta) : q.correta });
     if (!q.id || !q.autor || !q.licenca) throw new Error(`${a}: faltam id, autor ou licença.`);
-    return q;
+    return { ...q, ano: v.ano, bncc: v.bncc };
   });
-  const indice = { versao: 1, atualizadoEm: new Date().toISOString(), total: questoes.length, questoes };
-  writeFileSync(join(dirBanco, 'indice.json'), JSON.stringify(indice));
-  return indice;
+  const atualizadoEm = new Date().toISOString();
+  const grupos = new Map();
+  for (const q of questoes) {
+    const chave = chaveComponente(q.disciplina);
+    if (!grupos.has(chave)) grupos.set(chave, { chave, componente: q.disciplina, questoes: [] });
+    grupos.get(chave).questoes.push(q);
+  }
+  const dirIndice = join(dirBanco, 'indice');
+  rmSync(dirIndice, { recursive: true, force: true });
+  mkdirSync(dirIndice, { recursive: true });
+  const componentes = [...grupos.values()].sort((a, b) => a.componente.localeCompare(b.componente, 'pt-BR')).map(g => {
+    writeFileSync(join(dirIndice, `${g.chave}.json`), JSON.stringify({ versao: 2, componente: g.componente, atualizadoEm, questoes: g.questoes }));
+    const anos = [...new Set(g.questoes.map(q => q.ano).filter(Boolean))].sort((a, b) => ANOS.indexOf(a) - ANOS.indexOf(b));
+    return { chave: g.chave, componente: g.componente, total: g.questoes.length, anos, autores: new Set(g.questoes.map(q => q.autor)).size };
+  });
+  const catalogo = { versao: 2, atualizadoEm, total: questoes.length, autores: new Set(questoes.map(q => q.autor)).size, componentes };
+  writeFileSync(join(dirBanco, 'catalogo.json'), JSON.stringify(catalogo, null, 1));
+  return catalogo;
 }

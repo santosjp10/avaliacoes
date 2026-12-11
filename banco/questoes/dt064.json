@@ -1,0 +1,43 @@
+{
+  "id": "dt064",
+  "tipo": "me",
+  "enunciado": "Julgue as afirmativas como verdadeiras (V) ou falsas (F) e assinale a sequência correta.\n\n( ) A escala é uma relação entre o tamanho do objeto ou espaço representado e sua representação.\n( ) A cartografia trabalha tanto com escalas de redução quanto com escalas de ampliação.\n( ) Na escala numérica em forma de fração, o numerador representa a medida no mapa e o denominador, a medida real.\n( ) Se a distância entre dois pontos em uma planta na escala 1:250 é de 80 cm, a distância no terreno é de 200 m.",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Escalas",
+  "nivel": "Médio",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "Mapas representam áreas maiores que o papel, então a cartografia usa escalas de redução (a ampliação é usada em desenho de peças pequenas). 80 cm × 250 = 20.000 cm = 200 m.",
+  "fonte": "apostila de Desenho Técnico do professor (exercício 13)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "V – V – V – V"
+    },
+    {
+      "id": "b",
+      "texto": "V – F – F – V"
+    },
+    {
+      "id": "c",
+      "texto": "F – F – V – V"
+    },
+    {
+      "id": "d",
+      "texto": "V – F – V – V"
+    },
+    {
+      "id": "e",
+      "texto": "V – V – V – F"
+    }
+  ],
+  "correta": "d",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "sr011",
+  "tipo": "vf",
+  "enunciado": "Os satélites NOAA-20 e NOAA-21 (série JPSS), cujos dados do sensor VIIRS são usados pelo INPE no monitoramento de focos de calor, são geoestacionários e, por isso, observam o Brasil continuamente ao longo do dia.",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Plataformas e órbitas",
+  "nivel": "Médio",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "Errado. Os satélites da série JPSS estão em órbita polar heliossíncrona e passam sobre cada região poucas vezes ao dia. A observação contínua é característica dos satélites geoestacionários, como os da série GOES.",
+  "fonte": "adaptada de FGV – INPE, prova objetiva TG28 (Monitoramento de Queimadas), questão 6",
+  "alternativas": [],
+  "correta": "F",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-22",
+  "revisadaEm": "2026-11-28"
+}

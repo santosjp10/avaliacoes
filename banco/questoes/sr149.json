@@ -1,0 +1,23 @@
+{
+  "id": "sr149",
+  "tipo": "vf",
+  "enunciado": "A reflectância de uma superfície é a razão entre a radiação refletida e a radiação incidente, sendo expressa em porcentagem ou valores entre 0 e 1.",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Princípios físicos",
+  "nivel": "Fácil",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "Certo. Reflectância = fluxo refletido / fluxo incidente, grandeza adimensional (0–1 ou 0–100%).",
+  "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
+  "alternativas": [],
+  "correta": "V",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
+}

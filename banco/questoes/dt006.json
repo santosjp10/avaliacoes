@@ -1,0 +1,43 @@
+{
+  "id": "dt006",
+  "tipo": "me",
+  "enunciado": "Quantas folhas de formato A4 podem ser obtidas, sem sobras, de uma folha de formato A1?",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Formatos de folha",
+  "nivel": "Fácil",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "A1 → 2 × A2 → 4 × A3 → 8 × A4.",
+  "fonte": "elaborada com base na ABNT NBR 16752:2020",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "2"
+    },
+    {
+      "id": "b",
+      "texto": "4"
+    },
+    {
+      "id": "c",
+      "texto": "6"
+    },
+    {
+      "id": "d",
+      "texto": "8"
+    },
+    {
+      "id": "e",
+      "texto": "16"
+    }
+  ],
+  "correta": "d",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

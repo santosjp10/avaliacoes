@@ -1,0 +1,48 @@
+{
+  "id": "sr081",
+  "tipo": "me",
+  "enunciado": "A figura ilustra o método Spectral Angle Mapper (SAM), em que θ é o ângulo entre o vetor do pixel (P) e o vetor de referência (R). No SAM, quanto menor o ângulo θ,",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Classificação",
+  "nivel": "Médio",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "O SAM mede o ângulo entre os vetores espectrais. Ângulo pequeno indica espectros semelhantes e, portanto, maior chance de mesma classe. O método é pouco sensível ao brilho (módulo do vetor).",
+  "fonte": "adaptada de simulado de concursos enviado pelo professor (banca não identificada)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "maior a diferença espectral."
+    },
+    {
+      "id": "b",
+      "texto": "maior a influência atmosférica."
+    },
+    {
+      "id": "c",
+      "texto": "menor a similaridade espectral."
+    },
+    {
+      "id": "d",
+      "texto": "maior a mistura espectral."
+    },
+    {
+      "id": "e",
+      "texto": "maior a probabilidade de pixel e referência pertencerem à mesma classe."
+    }
+  ],
+  "correta": "e",
+  "imagens": [
+    {
+      "src": "img/sr081.png",
+      "pos": "abaixo"
+    }
+  ],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28"
+}

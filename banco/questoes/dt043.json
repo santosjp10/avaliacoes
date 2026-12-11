@@ -1,0 +1,43 @@
+{
+  "id": "dt043",
+  "tipo": "me",
+  "enunciado": "Segundo a ABNT NBR 17068:2022, as linhas de extensão devem ultrapassar a linha de dimensão em, aproximadamente:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Cotagem",
+  "nivel": "Médio",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "A norma pede prolongamento de cerca de 8 vezes a largura da linha (≈ 2 mm para linha de 0,25 mm) e afastamento semelhante entre a peça e o início da linha de extensão.",
+  "fonte": "elaborada com base na ABNT NBR 17068:2022 (item 5.5)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "oito vezes a largura da linha de extensão."
+    },
+    {
+      "id": "b",
+      "texto": "o dobro da altura do valor da cota."
+    },
+    {
+      "id": "c",
+      "texto": "10 mm."
+    },
+    {
+      "id": "d",
+      "texto": "metade do comprimento da seta."
+    },
+    {
+      "id": "e",
+      "texto": "nada, devendo terminar exatamente na linha de dimensão."
+    }
+  ],
+  "correta": "a",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

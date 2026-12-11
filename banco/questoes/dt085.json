@@ -1,0 +1,43 @@
+{
+  "id": "dt085",
+  "tipo": "me",
+  "enunciado": "Sobre o que a NBR 10126:1987 estabelece em relação às linhas auxiliares, assinale a alternativa INCORRETA.",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Cotagem",
+  "nivel": "Médio",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "A norma recomenda evitar cruzamentos, mas não prevê a interrupção das linhas auxiliares no ponto de cruzamento. Observação: a NBR 10126:1987 foi substituída pela ABNT NBR 17068:2022, que chama a linha de cota de linha de dimensão e a linha auxiliar de linha de extensão; os conceitos cobrados permanecem válidos.",
+  "fonte": "questão de concurso presente na apostila de Desenho Técnico do professor (lista de cotagem, 8)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "A linha auxiliar deve ser prolongada ligeiramente além da respectiva linha de cota, e um pequeno espaço deve ser deixado entre a linha de contorno e a linha auxiliar."
+    },
+    {
+      "id": "b",
+      "texto": "Linhas auxiliares devem ser perpendiculares ao elemento dimensionado; se necessário, podem ser oblíquas a ele (aproximadamente 60°), porém paralelas entre si."
+    },
+    {
+      "id": "c",
+      "texto": "A construção da interseção de linhas auxiliares deve ser feita com o seu prolongamento além do ponto de interseção."
+    },
+    {
+      "id": "d",
+      "texto": "As linhas auxiliares são traçadas com linha contínua estreita."
+    },
+    {
+      "id": "e",
+      "texto": "Linhas auxiliares, sempre que possível, não devem cruzar outras linhas; no caso de cruzamento, devem ser interrompidas no ponto de cruzamento."
+    }
+  ],
+  "correta": "e",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

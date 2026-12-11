@@ -1,0 +1,44 @@
+{
+  "id": "sr129",
+  "tipo": "me",
+  "enunciado": "Em uma matriz de confusão, a exatidão do usuário (ou precisão) de uma classe mede:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Classificação e validação",
+  "nivel": "Médio",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "Exatidão do usuário = acertos da classe / total classificado como a classe no mapa; é o complemento do erro de comissão. A proporção de pixels de referência corretamente mapeados é a exatidão do produtor.",
+  "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "a proporção de pixels de referência da classe que foram corretamente mapeados."
+    },
+    {
+      "id": "b",
+      "texto": "a proporção de pixels da classe no mapa que realmente pertencem a ela na referência."
+    },
+    {
+      "id": "c",
+      "texto": "a concordância esperada ao acaso."
+    },
+    {
+      "id": "d",
+      "texto": "a exatidão global."
+    },
+    {
+      "id": "e",
+      "texto": "o erro de omissão."
+    }
+  ],
+  "correta": "b",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
+}

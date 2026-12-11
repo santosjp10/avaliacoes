@@ -1,0 +1,48 @@
+{
+  "id": "dt097",
+  "tipo": "me",
+  "enunciado": "A figura representa uma cota em posição inclinada. Segundo a NBR 10126:1987:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Cotagem",
+  "nivel": "Fácil",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "No primeiro método, o valor é escrito paralelo à linha de cota, acima dela; na figura, o valor 0.85 está em direção diferente da linha. Além disso, no Brasil o separador decimal é a vírgula (0,85). Observação: a NBR 10126:1987 foi substituída pela ABNT NBR 17068:2022, que chama a linha de cota de linha de dimensão e a linha auxiliar de linha de extensão; os conceitos cobrados permanecem válidos.",
+  "fonte": "questão de concurso presente na apostila de Desenho Técnico do professor (lista de cotagem, 21)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "o texto deveria estar mais afastado da linha de cota."
+    },
+    {
+      "id": "b",
+      "texto": "o texto deveria estar menos afastado da linha de cota."
+    },
+    {
+      "id": "c",
+      "texto": "a cota ilustrada está de acordo com a norma."
+    },
+    {
+      "id": "d",
+      "texto": "o valor da cota deveria ser escrito paralelamente à linha de cota."
+    },
+    {
+      "id": "e",
+      "texto": "o valor deveria estar situado abaixo da linha de cota."
+    }
+  ],
+  "correta": "d",
+  "imagens": [
+    {
+      "src": "img/dt097.png",
+      "pos": "abaixo"
+    }
+  ],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

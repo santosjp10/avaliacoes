@@ -1,0 +1,26 @@
+{
+ "versao": 2,
+ "atualizadoEm": "2026-12-11T02:32:08.127Z",
+ "total": 257,
+ "autores": 1,
+ "componentes": [
+  {
+   "chave": "desenho-tecnico",
+   "componente": "Desenho Técnico",
+   "total": 101,
+   "anos": [
+    "Ensino Superior"
+   ],
+   "autores": 1
+  },
+  {
+   "chave": "sensoriamento-remoto",
+   "componente": "Sensoriamento Remoto",
+   "total": 156,
+   "anos": [
+    "Ensino Superior"
+   ],
+   "autores": 1
+  }
+ ]
+}

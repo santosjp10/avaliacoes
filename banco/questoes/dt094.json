@@ -1,0 +1,48 @@
+{
+  "id": "dt094",
+  "tipo": "me",
+  "enunciado": "Analise a figura e assinale a identificação correta dos elementos de cotagem indicados por I, II, III e IV, conforme a NBR 10126:1987.",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Cotagem",
+  "nivel": "Fácil",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "I aponta a linha de cota; II, o valor numérico (cota); III, a seta (limite da linha de cota); IV, a linha auxiliar (de extensão). Observação: no Brasil o separador decimal é a vírgula (4,70). Observação: a NBR 10126:1987 foi substituída pela ABNT NBR 17068:2022, que chama a linha de cota de linha de dimensão e a linha auxiliar de linha de extensão; os conceitos cobrados permanecem válidos.",
+  "fonte": "questão de concurso presente na apostila de Desenho Técnico do professor (lista de cotagem, 17)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "I – linha de cota; II – cota; III – limite da linha de cota; IV – linha auxiliar."
+    },
+    {
+      "id": "b",
+      "texto": "I – linha; II – cota; III – símbolo; IV – limite da linha de cota."
+    },
+    {
+      "id": "c",
+      "texto": "I – cota; II – número; III – seta; IV – extremidade."
+    },
+    {
+      "id": "d",
+      "texto": "I – linha de cota; II – cota; III – limite da linha de cota; IV – extremidade."
+    },
+    {
+      "id": "e",
+      "texto": "I – linha auxiliar; II – cota; III – limite da linha de cota; IV – extremidade."
+    }
+  ],
+  "correta": "a",
+  "imagens": [
+    {
+      "src": "img/dt094.png",
+      "pos": "abaixo"
+    }
+  ],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

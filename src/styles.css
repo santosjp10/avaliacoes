@@ -102,6 +102,14 @@ textarea.campo { resize: vertical; line-height: 1.5; }
 .nivel-f { background: var(--verde-claro); color: var(--verde); }
 .nivel-m { background: var(--ambar-claro); color: var(--ambar); }
 .nivel-d { background: var(--vermelho-claro); color: var(--vermelho); }
+.tag-bncc { background: #e6f0ff; color: #1d4ed8; font-family: ui-monospace, monospace; }
+.chk-termo { display: flex; gap: 10px; align-items: flex-start; background: var(--papel2); border-radius: 10px; padding: 10px 12px; margin: 10px 0; font-size: .88rem; cursor: pointer; }
+.chk-termo input { margin-top: 3px; }
+.componentes-banco { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
+.chip-comp { border: 1.5px solid var(--borda); background: var(--papel); border-radius: 999px; padding: 6px 14px; font: inherit; font-weight: 700; font-size: .85rem; cursor: pointer; color: var(--tinta); }
+.chip-comp small { font-weight: 600; color: var(--tinta3); margin-left: 4px; }
+.chip-comp.ativo { background: var(--tinta); color: #fff; border-color: var(--tinta); }
+.chip-comp.ativo small { color: #ccc; }
 .tag-texto { font-size: .75rem; color: var(--tinta3); }
 
 .aviso { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 1000; background: var(--tinta); color: #fff; padding: 11px 18px; border-radius: 12px; font-size: .9rem; font-weight: 600; box-shadow: 0 8px 30px rgba(0,0,0,.25); max-width: min(92vw, 560px); animation: sobe .2s ease-out; }

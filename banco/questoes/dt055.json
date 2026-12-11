@@ -1,0 +1,43 @@
+{
+  "id": "dt055",
+  "tipo": "me",
+  "enunciado": "Em um projeto desenhado na escala 1:50, a altura de um prédio mede 20 cm no papel. A altura real (verdadeira grandeza) é:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Escalas",
+  "nivel": "Fácil",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "20 cm × 50 = 1.000 cm = 10 m.",
+  "fonte": "apostila de Desenho Técnico do professor (exercício 5)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "0,4 m"
+    },
+    {
+      "id": "b",
+      "texto": "2,5 m"
+    },
+    {
+      "id": "c",
+      "texto": "4 m"
+    },
+    {
+      "id": "d",
+      "texto": "10 m"
+    },
+    {
+      "id": "e",
+      "texto": "100 m"
+    }
+  ],
+  "correta": "d",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

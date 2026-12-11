@@ -1,0 +1,43 @@
+{
+  "id": "dt061",
+  "tipo": "me",
+  "enunciado": "Considere três mapas — América do Sul, Brasil e Região Metropolitana de São Paulo (RMSP) — representados, cada um, ocupando toda uma folha de 20 cm × 30 cm. Em relação a essas representações, pode-se afirmar que:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Escalas",
+  "nivel": "Médio",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "Na mesma folha, a área menor (RMSP) precisa de uma escala maior (menor denominador); a América do Sul, a maior área, exige a menor escala.",
+  "fonte": "apostila de Desenho Técnico do professor (exercício 11)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "todas as escalas podem ser iguais, desde que os mapas ocupem toda a folha."
+    },
+    {
+      "id": "b",
+      "texto": "somente as escalas da América do Sul e do Brasil podem ser iguais."
+    },
+    {
+      "id": "c",
+      "texto": "a escala do mapa da América do Sul é MAIOR que as da RMSP e do Brasil."
+    },
+    {
+      "id": "d",
+      "texto": "a escala do mapa do Brasil é MAIOR que a da RMSP."
+    },
+    {
+      "id": "e",
+      "texto": "a escala do mapa da RMSP é MAIOR do que as dos mapas do Brasil e da América do Sul."
+    }
+  ],
+  "correta": "e",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

@@ -1,0 +1,43 @@
+{
+  "id": "dt100",
+  "tipo": "me",
+  "enunciado": "Ainda sobre a NBR 10126:1987, é INCORRETO afirmar que:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Cotagem",
+  "nivel": "Médio",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "A simplificação de elementos repetidos é permitida, mas não \"em todos os casos\": só quando não há ambiguidade. Observação: a NBR 10126:1987 foi substituída pela ABNT NBR 17068:2022, que chama a linha de cota de linha de dimensão e a linha auxiliar de linha de extensão; os conceitos cobrados permanecem válidos.",
+  "fonte": "questão de concurso presente na apostila de Desenho Técnico do professor (lista de cotagem, 24)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "se deve evitar a cotagem de linhas tracejadas (arestas não visíveis)."
+    },
+    {
+      "id": "b",
+      "texto": "furos e elementos circulares devem ser cotados por diâmetros, e não por raios."
+    },
+    {
+      "id": "c",
+      "texto": "quando um furo e um arco têm centro comum, não é necessária a cotagem de posição do furo, que fica definida pelo raio do arco."
+    },
+    {
+      "id": "d",
+      "texto": "a linha de centro, quando usada como linha auxiliar, deve continuar como linha de centro até a linha de contorno do objeto."
+    },
+    {
+      "id": "e",
+      "texto": "em todos os casos, na cotagem de elementos repetidos, apenas um deles é cotado, indicando-se a quantidade antes da cota."
+    }
+  ],
+  "correta": "e",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

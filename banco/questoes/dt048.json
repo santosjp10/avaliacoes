@@ -1,0 +1,43 @@
+{
+  "id": "dt048",
+  "tipo": "me",
+  "enunciado": "Segundo as normas brasileiras de desenho técnico, o separador decimal nos valores das cotas é:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Cotagem",
+  "nivel": "Fácil",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "No Brasil usa-se a vírgula como marcador decimal (ex.: 12,5); o ponto é o padrão em normas em inglês.",
+  "fonte": "elaborada com base na ABNT NBR 17068:2022",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "o ponto (ex.: 12.5)."
+    },
+    {
+      "id": "b",
+      "texto": "o ponto ou a vírgula, indistintamente na mesma folha."
+    },
+    {
+      "id": "c",
+      "texto": "o apóstrofo (ex.: 12'5)."
+    },
+    {
+      "id": "d",
+      "texto": "a vírgula (ex.: 12,5)."
+    },
+    {
+      "id": "e",
+      "texto": "dispensável, pois só se usam números inteiros."
+    }
+  ],
+  "correta": "d",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

@@ -1,0 +1,43 @@
+{
+  "id": "dt032",
+  "tipo": "me",
+  "enunciado": "A margem esquerda da folha de desenho é maior que as demais porque:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Layout da folha",
+  "nivel": "Fácil",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "A NBR 16752 justifica os 20 mm da margem esquerda pela perfuração e pelo arquivamento.",
+  "fonte": "elaborada com base na ABNT NBR 16752:2020",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "permite a perfuração da folha para arquivamento."
+    },
+    {
+      "id": "b",
+      "texto": "abriga a legenda."
+    },
+    {
+      "id": "c",
+      "texto": "é reservada às notas gerais."
+    },
+    {
+      "id": "d",
+      "texto": "serve para indicar a escala gráfica."
+    },
+    {
+      "id": "e",
+      "texto": "compensa a distorção da impressão."
+    }
+  ],
+  "correta": "a",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

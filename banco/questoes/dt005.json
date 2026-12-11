@@ -1,0 +1,43 @@
+{
+  "id": "dt005",
+  "tipo": "me",
+  "enunciado": "Na série A, cada formato é obtido a partir do formato imediatamente maior por meio de:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Formatos de folha",
+  "nivel": "Fácil",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "Exemplo: A1 (594 × 841) cortado ao meio pelo lado maior gera dois A2 (420 × 594).",
+  "fonte": "adaptada de questão de concurso (tema: obtenção dos formatos a partir do A0); norma: ABNT NBR 16752:2020",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "divisão ao meio do lado menor."
+    },
+    {
+      "id": "b",
+      "texto": "redução de 25% em ambos os lados."
+    },
+    {
+      "id": "c",
+      "texto": "subtração das margens do formato anterior."
+    },
+    {
+      "id": "d",
+      "texto": "divisão da folha em quatro partes iguais."
+    },
+    {
+      "id": "e",
+      "texto": "divisão ao meio do lado maior (bipartição)."
+    }
+  ],
+  "correta": "e",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

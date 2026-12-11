@@ -1,0 +1,44 @@
+{
+  "id": "sr150",
+  "tipo": "me",
+  "enunciado": "Satélites de órbita polar baixa, como os da série Landsat, possuem período orbital tipicamente em torno de:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Plataformas e órbitas",
+  "nivel": "Médio",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "O Landsat 8 completa uma órbita em cerca de 99 minutos (~14,5 órbitas por dia). Períodos de 24 h são de órbitas geoestacionárias.",
+  "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "24 horas."
+    },
+    {
+      "id": "b",
+      "texto": "1 semana."
+    },
+    {
+      "id": "c",
+      "texto": "30 minutos."
+    },
+    {
+      "id": "d",
+      "texto": "12 horas."
+    },
+    {
+      "id": "e",
+      "texto": "90 a 100 minutos."
+    }
+  ],
+  "correta": "e",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
+}

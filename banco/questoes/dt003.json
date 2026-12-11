@@ -1,0 +1,43 @@
+{
+  "id": "dt003",
+  "tipo": "me",
+  "enunciado": "As dimensões, em milímetros, da folha de formato A0 são:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Formatos de folha",
+  "nivel": "Fácil",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "A0 = 841 × 1.189 mm, com área de 0,999949 m² ≈ 1 m².",
+  "fonte": "elaborada com base na ABNT NBR 16752:2020",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "594 × 841."
+    },
+    {
+      "id": "b",
+      "texto": "700 × 1.000."
+    },
+    {
+      "id": "c",
+      "texto": "841 × 1.189."
+    },
+    {
+      "id": "d",
+      "texto": "1.000 × 1.414."
+    },
+    {
+      "id": "e",
+      "texto": "1.189 × 1.682."
+    }
+  ],
+  "correta": "c",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

@@ -1,0 +1,44 @@
+{
+  "id": "sr152",
+  "tipo": "me",
+  "enunciado": "A técnica de fusão (pan-sharpening) em imagens de satélite tem como objetivo:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Processamento digital de imagens",
+  "nivel": "Médio",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "O pan-sharpening (IHS, Brovey, Gram-Schmidt etc.) une o detalhe espacial da banda pancromática à informação espectral das bandas multiespectrais.",
+  "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "combinar a alta resolução espacial da banda pancromática com a informação espectral das bandas multiespectrais."
+    },
+    {
+      "id": "b",
+      "texto": "remover nuvens."
+    },
+    {
+      "id": "c",
+      "texto": "classificar imagens."
+    },
+    {
+      "id": "d",
+      "texto": "corrigir a atmosfera."
+    },
+    {
+      "id": "e",
+      "texto": "calcular índices de vegetação."
+    }
+  ],
+  "correta": "a",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
+}

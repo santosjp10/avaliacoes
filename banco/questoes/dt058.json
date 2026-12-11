@@ -1,0 +1,43 @@
+{
+  "id": "dt058",
+  "tipo": "me",
+  "enunciado": "Relacione as escalas às equivalências e assinale a sequência correta, de cima para baixo.\n\n(a) 1:250.000   (b) 1:25.000.000   (c) 1:250.000.000   (d) 1:2.500.000\n\n( ) 1 cm = 250 km\n( ) 1 cm = 2,5 km\n( ) 1 cm = 25 km\n( ) 1 cm = 2.500 km",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Escalas",
+  "nivel": "Médio",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "1 cm em 1:250.000 = 250.000 cm = 2,5 km (a); 1:2.500.000 → 25 km (d); 1:25.000.000 → 250 km (b); 1:250.000.000 → 2.500 km (c).",
+  "fonte": "apostila de Desenho Técnico do professor (exercício 8)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "a – b – c – d"
+    },
+    {
+      "id": "b",
+      "texto": "b – a – d – c"
+    },
+    {
+      "id": "c",
+      "texto": "b – d – a – c"
+    },
+    {
+      "id": "d",
+      "texto": "c – a – d – b"
+    },
+    {
+      "id": "e",
+      "texto": "d – a – b – c"
+    }
+  ],
+  "correta": "b",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}
