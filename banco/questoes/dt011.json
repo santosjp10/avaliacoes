@@ -1,0 +1,43 @@
+{
+  "id": "dt011",
+  "tipo": "me",
+  "enunciado": "Uma parede com 6 m de comprimento será representada em uma planta na escala 1:100. Seu comprimento no desenho será:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Escalas",
+  "nivel": "Fácil",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "600 cm / 100 = 6 cm (60 mm).",
+  "fonte": "elaborada pelo professor (tema recorrente em concursos)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "0,6 cm"
+    },
+    {
+      "id": "b",
+      "texto": "6 cm"
+    },
+    {
+      "id": "c",
+      "texto": "12 cm"
+    },
+    {
+      "id": "d",
+      "texto": "60 cm"
+    },
+    {
+      "id": "e",
+      "texto": "600 cm"
+    }
+  ],
+  "correta": "b",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "sr040",
+  "tipo": "me",
+  "enunciado": "O mapa abaixo mostra o uso e cobertura da terra de uma área, obtido por classificação de imagem de satélite. Com base no mapa, é correto afirmar que, na área, predominam:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Uso e cobertura da terra",
+  "nivel": "Fácil",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "Medindo os pixels do mapa: floresta ≈ 43% e vegetação secundária ≈ 31% (juntas ≈ 74%), agricultura ≈ 21%, corpo d'água ≈ 3% e área urbana ≈ 2%. A pergunta original (classe de maior extensão) era ambígua à vista, porque floresta e vegetação secundária têm áreas próximas.",
+  "fonte": "adaptada de UFCG, 2025; banca e ano conforme a figura-resumo enviada pelo professor, não conferidos na prova original",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "áreas agrícolas."
+    },
+    {
+      "id": "b",
+      "texto": "áreas urbanas."
+    },
+    {
+      "id": "c",
+      "texto": "corpos d'água."
+    },
+    {
+      "id": "d",
+      "texto": "áreas agrícolas e urbanas, em proporções semelhantes."
+    },
+    {
+      "id": "e",
+      "texto": "coberturas vegetais (floresta e vegetação secundária)."
+    }
+  ],
+  "correta": "e",
+  "imagens": [
+    {
+      "src": "img/sr040.png",
+      "pos": "abaixo"
+    }
+  ],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
+}

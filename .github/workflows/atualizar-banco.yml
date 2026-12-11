@@ -1,0 +1,37 @@
+name: Atualizar índices do Banco Aberto
+
+# Quando a curadoria corrige ou apaga uma questão direto no repositório (banco/questoes/),
+# refaz o catálogo e os índices por componente e atualiza a cópia no CDN.
+on:
+  push:
+    branches: [main]
+    paths: ['banco/questoes/**', 'banco/img/**', 'scripts/banco-lib.mjs']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: banco-aberto
+  cancel-in-progress: false
+
+jobs:
+  indices:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validar questões e gerar índices
+        run: node scripts/gerar-indice.mjs
+      - name: Publicar índices
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add banco/catalogo.json banco/indice
+          if git diff --cached --quiet; then echo "Índices já estavam em dia."; exit 0; fi
+          git commit -m "Banco aberto: atualiza índices"
+          git push
+      - name: Atualizar a cópia do banco no CDN
+        run: bash scripts/limpar-cdn.sh

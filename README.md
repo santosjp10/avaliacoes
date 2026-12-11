@@ -73,7 +73,8 @@ src/data/      banco local (IndexedDB via Dexie) e backup
 src/studio/    interface do PC
 src/corretor/  interface do celular
 src/ui/        componentes compartilhados (grade de bolhas, modal, avisos)
-public/banco/  Banco Aberto: uma questão por arquivo em questoes/, índice gerado (indice.json), imagens em img/
+banco/        Banco Aberto (fora do app publicado; lido via CDN): questoes/ (uma por arquivo), catalogo.json e indice/<componente>.json gerados, img/
+servicos/     envio-questoes/: serviço opcional para enviar questões sem conta no GitHub
 scripts/       geração do índice e publicação automática de contribuições aprovadas
 ```
 
@@ -105,7 +106,7 @@ Decisões importantes:
 - **Deve:** manter o crédito ao autor (no código e na interface do app: barra lateral, tela inicial do Corretor e *Ajustes → Sobre este aplicativo*); manter a mesma licença; publicar o código-fonte de qualquer versão modificada, inclusive quando ela for apenas oferecida on-line a outras pessoas; indicar o que foi alterado.
 - **Não pode:** apresentar o aplicativo, ou uma versão modificada dele, como obra própria, nem distribuí-lo como software fechado.
 
-O conteúdo do **Banco Aberto de Questões** (`public/banco/`) tem licença separada, **CC BY 4.0**, com crédito a cada autor(a).
+O conteúdo do **Banco Aberto de Questões** (`banco/`) tem licença separada, **CC BY 4.0**, com crédito a cada autor(a).
 
 No Brasil, o programa é protegido pela Lei nº 9.609/1998 (Lei do Software) e pela Lei nº 9.610/1998 (Direitos Autorais).
 

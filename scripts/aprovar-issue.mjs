@@ -8,7 +8,7 @@ import { writeFileSync, mkdirSync, appendFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { questaoDaIssue, gerarIndice } from './banco-lib.mjs';
 
-const dirBanco = new URL('../public/banco', import.meta.url).pathname;
+const dirBanco = new URL('../banco', import.meta.url).pathname;
 const saida = (k, v) => process.env.GITHUB_OUTPUT && appendFileSync(process.env.GITHUB_OUTPUT, `${k}<<FIM\n${v}\nFIM\n`);
 
 try {

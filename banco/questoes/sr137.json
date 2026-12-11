@@ -1,0 +1,44 @@
+{
+  "id": "sr137",
+  "tipo": "me",
+  "enunciado": "Uma câmera RGB embarcada em VANT é mais adequada para:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Agricultura e VANTs",
+  "nivel": "Médio",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "Câmeras RGB de alta resolução mostram falhas e desuniformidades visíveis. Estresse hídrico e temperatura exigem sensor termal, NDVI exige banda NIR e a detecção pré-sintomática exige sensores multi ou hiperespectrais.",
+  "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "estimar estresse hídrico com precisão."
+    },
+    {
+      "id": "b",
+      "texto": "medir temperatura do dossel."
+    },
+    {
+      "id": "c",
+      "texto": "identificar falhas de plantio e desuniformidades visíveis."
+    },
+    {
+      "id": "d",
+      "texto": "calcular NDVI sem bandas NIR."
+    },
+    {
+      "id": "e",
+      "texto": "detectar doenças antes dos sintomas visíveis."
+    }
+  ],
+  "correta": "c",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
+}

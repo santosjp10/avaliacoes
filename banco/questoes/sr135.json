@@ -1,0 +1,23 @@
+{
+  "id": "sr135",
+  "tipo": "vf",
+  "enunciado": "Imagens de radar são particularmente adequadas para o monitoramento de derramamento de óleo no mar, pois o óleo altera a rugosidade da superfície e reduz o retroespalhamento.",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Aplicações",
+  "nivel": "Médio",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "Certo. O óleo amortece as pequenas ondas, deixa a superfície mais lisa e reduz o retroespalhamento: as manchas aparecem escuras no SAR.",
+  "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
+  "alternativas": [],
+  "correta": "V",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "dt087",
+  "tipo": "me",
+  "enunciado": "A figura mostra uma peça cotada com todas as dimensões horizontais (30, 50, 70 e 90) partindo de um mesmo elemento de referência, cada uma com sua própria linha de cota. Segundo a NBR 10126:1987, foi adotada a cotagem:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Cotagem",
+  "nivel": "Fácil",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "Na cotagem em paralelo, várias linhas de cota partem da mesma referência. Na aditiva, usa-se uma única linha de cota com símbolo de origem; na cadeia, cada cota parte da anterior. Observação: a NBR 10126:1987 foi substituída pela ABNT NBR 17068:2022, que chama a linha de cota de linha de dimensão e a linha auxiliar de linha de extensão; os conceitos cobrados permanecem válidos.",
+  "fonte": "questão de concurso presente na apostila de Desenho Técnico do professor (lista de cotagem, 10)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "aditiva."
+    },
+    {
+      "id": "b",
+      "texto": "em cadeia."
+    },
+    {
+      "id": "c",
+      "texto": "por coordenadas."
+    },
+    {
+      "id": "d",
+      "texto": "em paralelo."
+    },
+    {
+      "id": "e",
+      "texto": "por justaposição."
+    }
+  ],
+  "correta": "d",
+  "imagens": [
+    {
+      "src": "img/dt087.png",
+      "pos": "abaixo"
+    }
+  ],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

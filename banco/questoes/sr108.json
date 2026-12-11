@@ -1,0 +1,23 @@
+{
+  "id": "sr108",
+  "tipo": "vf",
+  "enunciado": "A emissividade de um corpo cinza é constante e menor que 1 ao longo de todo o espectro, enquanto a de um corpo negro é igual a 1 em todos os comprimentos de onda.",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Princípios físicos",
+  "nivel": "Fácil",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "Certo. Corpo negro: ε = 1 em todos os comprimentos de onda. Corpo cinza: ε constante e menor que 1. Corpos reais (radiadores seletivos) têm ε variável com o comprimento de onda.",
+  "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
+  "alternativas": [],
+  "correta": "V",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
+}

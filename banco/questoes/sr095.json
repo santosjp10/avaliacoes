@@ -1,0 +1,48 @@
+{
+  "id": "sr095",
+  "tipo": "me",
+  "enunciado": "A figura mostra três máscaras de convolução (3 × 3) aplicadas em processamento de imagens: (I) média, (II) realce e (III) detecção de borda. A máscara (III) é utilizada para:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Processamento digital",
+  "nivel": "Fácil",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "A máscara (III) é um laplaciano (centro 8, vizinhos −1, soma zero): filtro passa-alta que destaca bordas e transições abruptas.",
+  "fonte": "adaptada de simulado de concursos enviado pelo professor (banca não identificada)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "suavização da imagem."
+    },
+    {
+      "id": "b",
+      "texto": "aumento do brilho."
+    },
+    {
+      "id": "c",
+      "texto": "filtragem passa-baixa."
+    },
+    {
+      "id": "d",
+      "texto": "redução da resolução."
+    },
+    {
+      "id": "e",
+      "texto": "realce de bordas."
+    }
+  ],
+  "correta": "e",
+  "imagens": [
+    {
+      "src": "img/sr095.png",
+      "pos": "abaixo"
+    }
+  ],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28"
+}

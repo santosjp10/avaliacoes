@@ -1,0 +1,43 @@
+{
+  "id": "dt079",
+  "tipo": "me",
+  "enunciado": "Classifique as afirmações sobre cotagem como verdadeiras (V) ou falsas (F) e assinale a sequência correta.\n\n( ) Cotagem é a representação gráfica, no desenho, da característica do elemento, por meio de linhas, símbolos, notas e valor numérico em uma unidade de medida.\n( ) Deve-se cotar somente o necessário para descrever o objeto ou produto acabado.\n( ) Os elementos de cotagem são apenas as linhas de cota e as linhas auxiliares.\n( ) A linha de cota deve ser interrompida sempre que o elemento for interrompido.\n( ) Linhas auxiliares e de cota, sempre que possível, devem cruzar outras linhas.\n( ) Um pequeno espaço deve ser deixado entre a linha de contorno e a linha auxiliar.",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Cotagem",
+  "nivel": "Médio",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "Os elementos de cotagem incluem também o limite da linha de cota e a cota. A linha de cota não é interrompida mesmo que o elemento seja, e as linhas de cotagem devem evitar cruzar outras linhas. Observação: a NBR 10126:1987 foi substituída pela ABNT NBR 17068:2022, que chama a linha de cota de linha de dimensão e a linha auxiliar de linha de extensão; os conceitos cobrados permanecem válidos.",
+  "fonte": "questão de concurso presente na apostila de Desenho Técnico do professor (lista de cotagem, 2)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "F, V, F, F, V, F"
+    },
+    {
+      "id": "b",
+      "texto": "V, V, F, F, F, V"
+    },
+    {
+      "id": "c",
+      "texto": "V, V, F, F, V, V"
+    },
+    {
+      "id": "d",
+      "texto": "F, V, V, F, V, F"
+    },
+    {
+      "id": "e",
+      "texto": "V, F, F, V, V, V"
+    }
+  ],
+  "correta": "b",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

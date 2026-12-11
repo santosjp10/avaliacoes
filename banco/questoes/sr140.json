@@ -1,0 +1,23 @@
+{
+  "id": "sr140",
+  "tipo": "vf",
+  "enunciado": "O satélite Landsat 9 opera com resolução radiométrica de 14 bits, superior aos 8 bits típicos de imagens antigas.",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Sensores e resoluções",
+  "nivel": "Médio",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "Certo. O OLI-2 do Landsat 9 quantiza em 14 bits (16.384 níveis); o OLI do Landsat 8 usa 12 bits e o TM do Landsat 5 usava 8 bits.",
+  "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
+  "alternativas": [],
+  "correta": "V",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
+}

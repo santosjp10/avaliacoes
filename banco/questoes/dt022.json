@@ -1,0 +1,43 @@
+{
+  "id": "dt022",
+  "tipo": "me",
+  "enunciado": "Linhas de centro, eixos de simetria e trajetórias são representados por linha:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Tipos de linhas",
+  "nivel": "Fácil",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "Traço longo e ponto estreita: linhas de centro, simetria, eixos e trajetórias. A versão larga indica superfícies com requisitos especiais.",
+  "fonte": "elaborada com base na ABNT NBR 16861:2020",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "tracejada larga."
+    },
+    {
+      "id": "b",
+      "texto": "contínua larga."
+    },
+    {
+      "id": "c",
+      "texto": "contínua estreita em zigue-zague."
+    },
+    {
+      "id": "d",
+      "texto": "traço longo e ponto larga."
+    },
+    {
+      "id": "e",
+      "texto": "traço longo e ponto estreita."
+    }
+  ],
+  "correta": "e",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

@@ -1,0 +1,43 @@
+{
+  "id": "dt089",
+  "tipo": "me",
+  "enunciado": "Com relação à indicação de cotas em desenho técnico mecânico, segundo a NBR 10126:1987, é correto afirmar que:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Cotagem",
+  "nivel": "Médio",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "Os símbolos podem ser omitidos quando a forma é evidente. A cotagem em cadeia acumula tolerâncias, e cotas redundantes devem ser evitadas. O símbolo de diâmetro é ⌀. Observação: a NBR 10126:1987 foi substituída pela ABNT NBR 17068:2022, que chama a linha de cota de linha de dimensão e a linha auxiliar de linha de extensão; os conceitos cobrados permanecem válidos.",
+  "fonte": "questão de concurso presente na apostila de Desenho Técnico do professor (lista de cotagem, 12)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "os símbolos de diâmetro e de quadrado não podem ser omitidos, mesmo quando a forma estiver claramente indicada."
+    },
+    {
+      "id": "b",
+      "texto": "para indicar a medida de um raio usa-se o símbolo R, e para um raio esférico, R ESF."
+    },
+    {
+      "id": "c",
+      "texto": "deve-se priorizar a cotagem em cadeia, para evitar acúmulo de tolerâncias."
+    },
+    {
+      "id": "d",
+      "texto": "deve-se usar a máxima quantidade de cotas, pois a redundância facilita a leitura."
+    },
+    {
+      "id": "e",
+      "texto": "para indicar um diâmetro, basta usar o caractere D."
+    }
+  ],
+  "correta": "b",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

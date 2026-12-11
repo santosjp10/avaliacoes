@@ -9,7 +9,7 @@ import { db, gravarConfig } from '../data/db';
 import { Modal, aviso, ir, Vazio } from '../ui/base';
 import { gerarVersoes, itensDaVersao, validarParaPublicar, valorTotal } from '../core/gabarito';
 import { fmtNum, NOMES_VERSAO } from '../core/util';
-import { CartaoQuestao, Filtros, filtrarQuestoes, ROTULO_TIPO } from './Banco';
+import { CartaoQuestao, Filtros, filtrarQuestoes, ROTULO_TIPO, type Filtro, anosPresentes } from './Banco';
 import { QuestaoEditor, questaoNova } from './QuestaoEditor';
 import { CHAVE_CABECALHO, duplicarComoRascunho } from './Avaliacoes';
 
@@ -23,7 +23,7 @@ function Rascunho({ inicial }: { inicial: Avaliacao }) {
   const [av, setAv] = useState(inicial);
   const questoes = useLiveQuery(() => db.questoes.orderBy('atualizadaEm').reverse().toArray(), []);
   const mapa = useMemo(() => new Map((questoes ?? []).map(q => [q.id, q])), [questoes]);
-  const [f, setF] = useState({ busca: '', disciplina: inicial.disciplina, tipo: '', nivel: '' });
+  const [f, setF] = useState<Filtro>({ busca: '', disciplina: inicial.disciplina, tipo: '', nivel: '', ano: '' });
   const [erros, setErros] = useState<string[]>([]);
   const [nova, setNova] = useState<Questao | null>(null);
   const primeira = useRef(true);
@@ -125,7 +125,7 @@ function Rascunho({ inicial }: { inicial: Avaliacao }) {
 
       <section className="painel painel-banco">
         <h2 className="titulo-painel">Banco de questões <button className="btn btn-sm" onClick={() => setNova(questaoNova(av.disciplina))}>+ Criar questão</button></h2>
-        <Filtros f={f} setF={setF} disciplinas={disciplinas} />
+        <Filtros f={f} setF={setF} disciplinas={disciplinas} anos={anosPresentes(questoes ?? [])} />
         <div className="lista-questoes rolavel">
           {disponiveis.length === 0 && <p className="dica">{questoes?.length ? 'Nenhuma questão com esses filtros.' : 'O banco está vazio.'}</p>}
           {disponiveis.map(q => (

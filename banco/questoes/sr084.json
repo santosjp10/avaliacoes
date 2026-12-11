@@ -1,0 +1,48 @@
+{
+  "id": "sr084",
+  "tipo": "me",
+  "enunciado": "A figura mostra as três componentes do Tasseled Cap (TC) para uma mesma área: brilho (brightness), verdor (greenness) e umidade (wetness). A componente verdor (greenness) está mais associada a:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Transformações espectrais",
+  "nivel": "Fácil",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "O verdor contrasta o infravermelho próximo com o visível e responde à quantidade e ao vigor da vegetação. O brilho se associa ao solo e a albedo; a umidade, ao teor de água.",
+  "fonte": "adaptada de simulado de concursos enviado pelo professor (banca não identificada)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "vigor da vegetação."
+    },
+    {
+      "id": "b",
+      "texto": "solo exposto."
+    },
+    {
+      "id": "c",
+      "texto": "teor de umidade do solo."
+    },
+    {
+      "id": "d",
+      "texto": "áreas urbanas."
+    },
+    {
+      "id": "e",
+      "texto": "temperatura da superfície."
+    }
+  ],
+  "correta": "a",
+  "imagens": [
+    {
+      "src": "img/sr084.png",
+      "pos": "abaixo"
+    }
+  ],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28"
+}

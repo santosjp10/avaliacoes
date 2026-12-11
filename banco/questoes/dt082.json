@@ -1,0 +1,27 @@
+{
+  "id": "dt082",
+  "tipo": "disc",
+  "enunciado": "A figura apresenta duas vistas de uma peça desenhadas na escala 1:5. Faça a cotagem completa (dimensionamento) da peça, de acordo com a norma de cotagem, medindo o desenho e convertendo as medidas para o tamanho real.",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Cotagem",
+  "nivel": "Difícil",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 12,
+  "criterio": "Espera-se: medidas reais = medidas no desenho × 5, em milímetros e sem o símbolo da unidade; cotas totais (largura, altura e espessura); diâmetros dos dois furos com o símbolo ⌀ e suas posições a partir das bordas ou de uma referência; raio do canto arredondado com R; cada medida indicada uma só vez, na vista mais clara; linhas de cota e de extensão estreitas, afastadas do contorno, sem cruzamentos desnecessários; cotas de furos não feitas sobre linhas tracejadas.",
+  "fonte": "apostila de Desenho Técnico do professor (lista de cotagem, 5)",
+  "alternativas": [],
+  "correta": null,
+  "imagens": [
+    {
+      "src": "img/dt082.png",
+      "pos": "abaixo"
+    }
+  ],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

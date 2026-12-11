@@ -1,0 +1,22 @@
+{
+  "id": "dt030",
+  "tipo": "vf",
+  "enunciado": "A ABNT NBR 8403:1984 (Aplicação de linhas em desenhos) continua sendo a norma vigente para tipos e larguras de linhas em desenho técnico.",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Tipos de linhas",
+  "nivel": "Médio",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "Errado. A NBR 8403 (e a NBR 8402, de escrita) foram canceladas e substituídas pela ABNT NBR 16861:2020 – Requisitos para representação de linhas e escrita.",
+  "fonte": "elaborada com base na ABNT NBR 16861:2020",
+  "alternativas": [],
+  "correta": "F",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

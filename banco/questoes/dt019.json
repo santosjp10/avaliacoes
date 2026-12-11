@@ -1,0 +1,43 @@
+{
+  "id": "dt019",
+  "tipo": "me",
+  "enunciado": "A cota indicada em um desenho técnico feito na escala 1:20 informa:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Escalas",
+  "nivel": "Fácil",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "As cotas sempre expressam a dimensão real (de projeto); a escala só altera o tamanho do traçado.",
+  "fonte": "adaptada de questão de concurso (significado da cota); norma: ABNT NBR 17068:2022",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "a medida do elemento no papel."
+    },
+    {
+      "id": "b",
+      "texto": "a medida real dividida por 20."
+    },
+    {
+      "id": "c",
+      "texto": "a medida do papel multiplicada por 20, em centímetros."
+    },
+    {
+      "id": "d",
+      "texto": "a medida real do elemento, independentemente da escala do desenho."
+    },
+    {
+      "id": "e",
+      "texto": "a medida ampliada do elemento."
+    }
+  ],
+  "correta": "d",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "sr142",
+  "tipo": "vf",
+  "enunciado": "A absorção da radiação pelo vapor d'água atmosférico é mais intensa no infravermelho termal do que no visível, onde é praticamente desprezível.",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Interação com a atmosfera",
+  "nivel": "Médio",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "Certo. O vapor d'água tem fortes bandas de absorção no infravermelho (por exemplo, em torno de 6,3 µm) e atenua também a janela de 8–14 µm; no visível, sua absorção é mínima.",
+  "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
+  "alternativas": [],
+  "correta": "V",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
+}

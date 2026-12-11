@@ -1,0 +1,27 @@
+{
+  "id": "dt099",
+  "tipo": "vf",
+  "enunciado": "Com base nas figuras A e B, a indicação dos limites da linha de cota pode ser representada corretamente tanto como no desenho A (traços oblíquos) quanto como no desenho B (setas).",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Cotagem",
+  "nivel": "Fácil",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "Certo. A norma admite setas ou traços oblíquos como limites da linha de cota (usando-se uma só forma em cada desenho). Programas de CAD oferecem as duas opções. Observação: a NBR 10126:1987 foi substituída pela ABNT NBR 17068:2022, que chama a linha de cota de linha de dimensão e a linha auxiliar de linha de extensão; os conceitos cobrados permanecem válidos.",
+  "fonte": "questão de concurso (CESPE/Cebraspe) presente na apostila de Desenho Técnico do professor (lista de cotagem, 23)",
+  "alternativas": [],
+  "correta": "V",
+  "imagens": [
+    {
+      "src": "img/dt099.png",
+      "pos": "abaixo"
+    }
+  ],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

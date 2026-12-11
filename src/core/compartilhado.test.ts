@@ -2,12 +2,12 @@
 // Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT), Câmpus de Gurupi
 // Avaliações — Estúdio e Corretor · https://github.com/santosjp10/avaliacoes
 import { describe, expect, it } from 'vitest';
-import { readFileSync, mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { paraLocal, urlContribuicao, atribuicao, type QuestaoCompartilhada } from './compartilhado';
 // @ts-expect-error módulo JS dos scripts do GitHub
-import { questaoDaIssue, gerarIndice, lerFormulario } from '../../scripts/banco-lib.mjs';
+import { questaoDaIssue, gerarIndice, lerFormulario, normalizarBncc, chaveComponente } from '../../scripts/banco-lib.mjs';
 import { questaoNovaTeste } from './testeUtil';
 
 const REPO = 'fulano/avaliacoes';
@@ -57,11 +57,31 @@ describe('banco aberto', () => {
   it('as questões semente formam um índice válido', () => {
     const dir = mkdtempSync(join(tmpdir(), 'banco-'));
     mkdirSync(join(dir, 'questoes'));
-    const orig = JSON.parse(readFileSync(new URL('../../public/banco/indice.json', import.meta.url), 'utf8'));
-    for (const q of orig.questoes) writeFileSync(join(dir, 'questoes', q.id + '.json'), JSON.stringify(q));
-    const ind = gerarIndice(dir);
-    expect(ind.total).toBe(orig.questoes.length);
-    expect(ind.total).toBeGreaterThanOrEqual(30);
-    for (const q of ind.questoes) if (q.tipo === 'me') expect(q.alternativas.some((a: { id: string }) => a.id === q.correta)).toBe(true);
+    const origDir = new URL('../../banco/questoes/', import.meta.url);
+    const arquivos = readdirSync(origDir).filter(a => a.endsWith('.json'));
+    for (const a of arquivos) writeFileSync(join(dir, 'questoes', a), readFileSync(new URL(a, origDir)));
+    const cat = gerarIndice(dir);
+    expect(cat.total).toBe(arquivos.length);
+    expect(cat.total).toBeGreaterThanOrEqual(30);
+    expect(cat.componentes.reduce((s: number, c: { total: number }) => s + c.total, 0)).toBe(cat.total);
+    for (const c of cat.componentes) {
+      const ind = JSON.parse(readFileSync(join(dir, 'indice', `${c.chave}.json`), 'utf8'));
+      expect(ind.questoes).toHaveLength(c.total);
+      for (const q of ind.questoes) {
+        expect(q.disciplina).toBe(c.componente);
+        if (q.tipo === 'me') expect(q.alternativas.some((a: { id: string }) => a.id === q.correta)).toBe(true);
+      }
+    }
+  });
+
+  it('ano/série e habilidades BNCC: aceita códigos válidos e recusa inválidos', () => {
+    expect(normalizarBncc('ef06ma03, EM13MAT101;EI03EF01 EF67LP01')).toEqual(['EF06MA03', 'EM13MAT101', 'EI03EF01', 'EF67LP01']);
+    expect(() => normalizarBncc('EF6MA03')).toThrow(/BNCC/);
+    expect(chaveComponente('Língua Portuguesa')).toBe('lingua-portuguesa');
+    const local = { ...questaoNovaTeste(), ano: '6º ano EF', bncc: ['EF06CI01'] };
+    const { url } = urlContribuicao(REPO, local, { autor: 'A', instituicao: '', fonte: '' });
+    const pub = questaoDaIssue({ corpo: corpoIssue(url), numero: 3 });
+    expect(pub).toMatchObject({ ano: '6º ano EF', bncc: ['EF06CI01'] });
+    expect(paraLocal(pub as QuestaoCompartilhada)).toMatchObject({ ano: '6º ano EF', bncc: ['EF06CI01'] });
   });
 });

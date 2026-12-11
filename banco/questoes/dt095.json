@@ -1,0 +1,43 @@
+{
+  "id": "dt095",
+  "tipo": "me",
+  "enunciado": "A respeito das definições da NBR 10126:1987, assinale a afirmativa correta.",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Cotagem",
+  "nivel": "Médio",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "A norma admite simplificar elementos equidistantes (ex.: 10 × 20 = 200) e usar tabelas de coordenadas, e não prevê interrupção no cruzamento. Observação: a NBR 10126:1987 foi substituída pela ABNT NBR 17068:2022, que chama a linha de cota de linha de dimensão e a linha auxiliar de linha de extensão; os conceitos cobrados permanecem válidos.",
+  "fonte": "questão de concurso presente na apostila de Desenho Técnico do professor (lista de cotagem, 18)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "Elementos equidistantes, como os degraus de uma escada, devem ser cotados individualmente, sem possibilidade de simplificação."
+    },
+    {
+      "id": "b",
+      "texto": "Os valores das cotas podem ser escritos paralelos à linha de cota ou paralelos à base da folha, desde que todos sigam a mesma direção no desenho."
+    },
+    {
+      "id": "c",
+      "texto": "Caso haja cruzamento de linhas de cota, uma delas deve ser interrompida para que não se toquem."
+    },
+    {
+      "id": "d",
+      "texto": "Para a posição de pontos arbitrários, é vedado o uso de tabela de coordenadas em relação a uma origem comum."
+    },
+    {
+      "id": "e",
+      "texto": "A cota deve ser repetida em todas as vistas em que o elemento aparecer."
+    }
+  ],
+  "correta": "b",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

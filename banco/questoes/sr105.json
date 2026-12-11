@@ -1,0 +1,48 @@
+{
+  "id": "sr105",
+  "tipo": "me",
+  "enunciado": "A figura mostra uma pirâmide de imagens (multiescala) de uma mesma cena, com níveis 0 (original), 1 (1/2) e 2 (1/4). A pirâmide de imagens é empregada, principalmente, para:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Processamento digital",
+  "nivel": "Fácil",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "As pirâmides guardam versões reduzidas da imagem; o SIG exibe o nível adequado ao zoom, o que torna a visualização rápida.",
+  "fonte": "adaptada de simulado de concursos enviado pelo professor (banca não identificada)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "correção atmosférica."
+    },
+    {
+      "id": "b",
+      "texto": "classificação supervisionada."
+    },
+    {
+      "id": "c",
+      "texto": "armazenamento eficiente e visualização em múltiplas escalas."
+    },
+    {
+      "id": "d",
+      "texto": "estimativa de emissividade."
+    },
+    {
+      "id": "e",
+      "texto": "aplicação de filtro de Fourier."
+    }
+  ],
+  "correta": "c",
+  "imagens": [
+    {
+      "src": "img/sr105.png",
+      "pos": "abaixo"
+    }
+  ],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28"
+}

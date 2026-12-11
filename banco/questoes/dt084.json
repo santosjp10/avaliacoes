@@ -1,0 +1,43 @@
+{
+  "id": "dt084",
+  "tipo": "me",
+  "enunciado": "Quanto à direção dos valores numéricos das cotas, a NBR 10126:1987 admite dois métodos: no primeiro, o valor é escrito paralelo à linha de cota e lido a partir da base ou do lado direito do desenho; no segundo, o valor é escrito sempre na horizontal, interrompendo a linha de cota. Sobre esses métodos, é correto afirmar que:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Cotagem",
+  "nivel": "Médio",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "Os dois métodos são válidos (o primeiro é o preferencial em desenho mecânico), mas não devem ser misturados em um mesmo desenho. A questão original da apostila usava duas figuras; foi reescrita em texto para evitar ambiguidade na leitura das figuras. Observação: a NBR 10126:1987 foi substituída pela ABNT NBR 17068:2022, que chama a linha de cota de linha de dimensão e a linha auxiliar de linha de extensão; os conceitos cobrados permanecem válidos.",
+  "fonte": "adaptada de questão de concurso presente na apostila de Desenho Técnico do professor (lista de cotagem, 7)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "apenas o primeiro é permitido; textos horizontais em linhas inclinadas são proibidos."
+    },
+    {
+      "id": "b",
+      "texto": "apenas o segundo é permitido para linhas de cota inclinadas."
+    },
+    {
+      "id": "c",
+      "texto": "os dois métodos devem ser combinados no mesmo desenho, conforme a direção de cada cota."
+    },
+    {
+      "id": "d",
+      "texto": "nenhum dos dois é aceito: o valor da cota deve sempre ser escrito abaixo da linha de cota."
+    },
+    {
+      "id": "e",
+      "texto": "ambos são permitidos, à escolha do desenhista, mas apenas um deles deve ser usado em um mesmo desenho."
+    }
+  ],
+  "correta": "e",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

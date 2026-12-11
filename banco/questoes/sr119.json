@@ -1,0 +1,44 @@
+{
+  "id": "sr119",
+  "tipo": "me",
+  "enunciado": "A presença de água líquida em uma folha afeta sua curva de reflectância principalmente na faixa do:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Comportamento espectral",
+  "nivel": "Médio",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "A água das folhas tem bandas de absorção em torno de 1,45 e 1,94 µm (SWIR): quanto mais úmida a folha, menor a reflectância nessa faixa. O visível é dominado pelos pigmentos.",
+  "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "azul."
+    },
+    {
+      "id": "b",
+      "texto": "verde."
+    },
+    {
+      "id": "c",
+      "texto": "vermelho."
+    },
+    {
+      "id": "d",
+      "texto": "infravermelho de ondas curtas (SWIR)."
+    },
+    {
+      "id": "e",
+      "texto": "ultravioleta."
+    }
+  ],
+  "correta": "d",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
+}

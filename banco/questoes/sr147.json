@@ -1,0 +1,44 @@
+{
+  "id": "sr147",
+  "tipo": "me",
+  "enunciado": "O satélite CBERS-4A, fruto da cooperação Brasil-China, possui câmera WPM com resolução espacial de:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Aplicações",
+  "nivel": "Médio",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "A câmera WPM do CBERS-4A tem banda pancromática de 2 m e bandas multiespectrais de 8 m, com faixa imageada de cerca de 92 km.",
+  "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "10 m e 20 m."
+    },
+    {
+      "id": "b",
+      "texto": "250 m e 500 m."
+    },
+    {
+      "id": "c",
+      "texto": "2 m (pan) e 8 m (multiespectral)."
+    },
+    {
+      "id": "d",
+      "texto": "1 km."
+    },
+    {
+      "id": "e",
+      "texto": "30 m."
+    }
+  ],
+  "correta": "c",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
+}

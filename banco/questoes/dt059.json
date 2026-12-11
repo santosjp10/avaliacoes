@@ -1,0 +1,43 @@
+{
+  "id": "dt059",
+  "tipo": "me",
+  "enunciado": "Entre as escalas 1:200, 1:100, 1:2.000 e 1:5.000, a maior é:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Escalas",
+  "nivel": "Fácil",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "Quanto menor o denominador, maior a escala (1:100 = 0,01 > 1:5.000 = 0,0002) e maior o nível de detalhe.",
+  "fonte": "apostila de Desenho Técnico do professor (exercício 9)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "1:5.000, porque tem o maior denominador."
+    },
+    {
+      "id": "b",
+      "texto": "1:100, porque tem o menor denominador e, portanto, representa os objetos com mais detalhe."
+    },
+    {
+      "id": "c",
+      "texto": "1:2.000, porque é a intermediária."
+    },
+    {
+      "id": "d",
+      "texto": "1:200, porque é a mais usada em plantas."
+    },
+    {
+      "id": "e",
+      "texto": "todas são iguais, pois apenas mudam as unidades."
+    }
+  ],
+  "correta": "b",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

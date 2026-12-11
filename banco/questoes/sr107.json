@@ -1,0 +1,44 @@
+{
+  "id": "sr107",
+  "tipo": "me",
+  "enunciado": "Considere dois corpos negros: um a 300 K (superfície terrestre) e outro a 6000 K (Sol). De acordo com a Lei de Wien, o comprimento de onda de pico de emissão do corpo mais frio é:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Princípios físicos",
+  "nivel": "Médio",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "Lei de Wien: λmáx = 2.898 µm·K / T. Para 300 K, λmáx ≈ 9,7 µm (termal); para 6.000 K, λmáx ≈ 0,48 µm (visível). Razão: 6.000/300 = 20.",
+  "fonte": "elaborada/compilada pelo professor (lista \"50 Questões\" de Sensoriamento Remoto)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "igual ao do corpo mais quente."
+    },
+    {
+      "id": "b",
+      "texto": "20 vezes menor que o do corpo mais quente."
+    },
+    {
+      "id": "c",
+      "texto": "2 vezes maior que o do corpo mais quente."
+    },
+    {
+      "id": "d",
+      "texto": "20 vezes maior que o do corpo mais quente."
+    },
+    {
+      "id": "e",
+      "texto": "independente da temperatura."
+    }
+  ],
+  "correta": "d",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
+}

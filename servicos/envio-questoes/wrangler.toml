@@ -1,0 +1,9 @@
+# Configuração para publicar com a ferramenta "wrangler" da Cloudflare (opcional; dá para colar o worker.js no painel).
+name = "envio-questoes"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+REPO = "santosjp10/avaliacoes"
+ORIGENS = "https://santosjp10.github.io"
+# GITHUB_TOKEN é segredo: defina com  npx wrangler secret put GITHUB_TOKEN

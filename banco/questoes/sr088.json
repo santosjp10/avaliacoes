@@ -1,0 +1,48 @@
+{
+  "id": "sr088",
+  "tipo": "me",
+  "enunciado": "A figura mostra parte do espectro de um sensor hiperespectral (bandas estreitas e contíguas). O uso de dados hiperespectrais é especialmente vantajoso para:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Sensores hiperespectrais",
+  "nivel": "Fácil",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "Bandas estreitas e contíguas registram feições de absorção finas, o que permite discriminar minerais e alterações sutis na vegetação, como estresse e teor de pigmentos.",
+  "fonte": "adaptada de simulado de concursos enviado pelo professor (banca não identificada)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "mapear classes gerais."
+    },
+    {
+      "id": "b",
+      "texto": "identificar minerais e estresse da vegetação."
+    },
+    {
+      "id": "c",
+      "texto": "reduzir a resolução espacial."
+    },
+    {
+      "id": "d",
+      "texto": "monitorar nuvens."
+    },
+    {
+      "id": "e",
+      "texto": "substituir o radar."
+    }
+  ],
+  "correta": "b",
+  "imagens": [
+    {
+      "src": "img/sr088.png",
+      "pos": "abaixo"
+    }
+  ],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28"
+}

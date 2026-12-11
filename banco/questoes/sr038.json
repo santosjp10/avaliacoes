@@ -1,0 +1,49 @@
+{
+  "id": "sr038",
+  "tipo": "me",
+  "enunciado": "A figura mostra a combinação das bandas B4 (infravermelho próximo), B3 (vermelho) e B2 (verde) dos sensores TM/ETM+ (Landsat 5 e 7) nos canais R, G e B. A composição colorida RGB 4-3-2 é utilizada com o objetivo principal de:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Composições coloridas",
+  "nivel": "Médio",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "Com o infravermelho próximo no canal vermelho, a vegetação sadia aparece em tons de vermelho intenso (falsa-cor infravermelha clássica), o que realça a vegetação. Cores naturais exigiriam R = vermelho, G = verde e B = azul (3-2-1 no TM). No Landsat 8 e 9 a composição equivalente é 5-4-3.",
+  "fonte": "adaptada de ANM/CEBRASPE, 2025; banca e ano conforme a figura-resumo enviada pelo professor, não conferidos na prova original",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "Representar a cena em cores naturais."
+    },
+    {
+      "id": "b",
+      "texto": "Realçar a vegetação."
+    },
+    {
+      "id": "c",
+      "texto": "Eliminar a influência da atmosfera."
+    },
+    {
+      "id": "d",
+      "texto": "Aumentar a resolução espacial."
+    },
+    {
+      "id": "e",
+      "texto": "Gerar um modelo digital de terreno."
+    }
+  ],
+  "correta": "b",
+  "imagens": [
+    {
+      "src": "img/sr038.png",
+      "pos": "abaixo"
+    }
+  ],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28",
+  "revisadaEm": "2026-11-28"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "sr091",
+  "tipo": "me",
+  "enunciado": "A figura mostra as janelas atmosféricas mais utilizadas em sensoriamento remoto (VIS, NIR, SWIR e TIR). Essas janelas correspondem a faixas de:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Espectro eletromagnético",
+  "nivel": "Fácil",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "Janelas atmosféricas são faixas em que gases como vapor d'água, CO₂ e O₃ absorvem pouco, permitindo que a radiação atravesse a atmosfera.",
+  "fonte": "adaptada de simulado de concursos enviado pelo professor (banca não identificada)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "alta absorção atmosférica."
+    },
+    {
+      "id": "b",
+      "texto": "baixa transmitância atmosférica."
+    },
+    {
+      "id": "c",
+      "texto": "emissão de radiação solar."
+    },
+    {
+      "id": "d",
+      "texto": "reflexões múltiplas da atmosfera."
+    },
+    {
+      "id": "e",
+      "texto": "maior transmitância atmosférica."
+    }
+  ],
+  "correta": "e",
+  "imagens": [
+    {
+      "src": "img/sr091.png",
+      "pos": "abaixo"
+    }
+  ],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28"
+}

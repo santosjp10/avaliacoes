@@ -1,0 +1,43 @@
+{
+  "id": "dt060",
+  "tipo": "me",
+  "enunciado": "Compare as escalas e indique se a primeira é maior (>) ou menor (<) que a segunda. A sequência correta é:\n\n(a) 1:500 ( ) 1:100\n(b) 1:100 ( ) 1:1.000\n(c) 1:1.000 ( ) 1:5.000\n(d) 1:5.000 ( ) 1:500",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Escalas",
+  "nivel": "Médio",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "Escala maior = denominador menor: 1:500 < 1:100; 1:100 > 1:1.000; 1:1.000 > 1:5.000; 1:5.000 < 1:500.",
+  "fonte": "apostila de Desenho Técnico do professor (exercício 10)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": ">, <, <, >"
+    },
+    {
+      "id": "b",
+      "texto": "<, <, >, >"
+    },
+    {
+      "id": "c",
+      "texto": ">, >, <, <"
+    },
+    {
+      "id": "d",
+      "texto": "<, >, <, >"
+    },
+    {
+      "id": "e",
+      "texto": "<, >, >, <"
+    }
+  ],
+  "correta": "e",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

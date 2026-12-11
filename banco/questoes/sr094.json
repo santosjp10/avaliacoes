@@ -1,0 +1,43 @@
+{
+  "id": "sr094",
+  "tipo": "me",
+  "enunciado": "A reflectância de superfície (ρ) pode ser obtida a partir da radiância (Lλ) pela expressão ρ = (π · Lλ · d²) / (E0λ · cos θs), em que d é a distância Terra–Sol (UA), E0λ é a irradiância solar exoatmosférica e θs é o ângulo zenital solar. Essa conversão tem como principal finalidade:",
+  "disciplina": "Sensoriamento Remoto",
+  "assunto": "Correções",
+  "nivel": "Médio",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "A expressão normaliza a radiância pela irradiância solar, pela distância Terra–Sol e pelo ângulo solar, o que permite comparar imagens de datas e horários diferentes.",
+  "fonte": "adaptada de simulado de concursos enviado pelo professor (banca não identificada)",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "aumentar o contraste da imagem."
+    },
+    {
+      "id": "b",
+      "texto": "corrigir distorções geométricas."
+    },
+    {
+      "id": "c",
+      "texto": "reduzir o ruído do sensor."
+    },
+    {
+      "id": "d",
+      "texto": "remover o efeito da iluminação solar."
+    },
+    {
+      "id": "e",
+      "texto": "ajustar a resolução espacial."
+    }
+  ],
+  "correta": "d",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-28"
+}

@@ -1,0 +1,43 @@
+{
+  "id": "dt021",
+  "tipo": "me",
+  "enunciado": "Contornos e arestas não visíveis (ocultos) de uma peça são representados, em desenho técnico, por linha:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Tipos de linhas",
+  "nivel": "Fácil",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "A NBR 16861 admite tracejada larga ou estreita, mantendo o mesmo tipo em todo o desenho.",
+  "fonte": "elaborada com base na ABNT NBR 16861:2020",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "contínua larga."
+    },
+    {
+      "id": "b",
+      "texto": "traço longo e ponto estreita."
+    },
+    {
+      "id": "c",
+      "texto": "tracejada."
+    },
+    {
+      "id": "d",
+      "texto": "contínua estreita à mão livre."
+    },
+    {
+      "id": "e",
+      "texto": "traço longo e dois pontos."
+    }
+  ],
+  "correta": "c",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}

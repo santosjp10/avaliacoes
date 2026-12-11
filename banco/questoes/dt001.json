@@ -1,0 +1,43 @@
+{
+  "id": "dt001",
+  "tipo": "me",
+  "enunciado": "Os formatos de papel da série A, adotados em desenho técnico, são todos derivados de um formato básico com área de aproximadamente 1 m². Esse formato é o:",
+  "disciplina": "Desenho Técnico",
+  "assunto": "Formatos de folha",
+  "nivel": "Fácil",
+  "ano": "Ensino Superior",
+  "bncc": [],
+  "linhas": 0,
+  "criterio": "O A0 (841 × 1.189 mm) tem área ≈ 1 m²; os demais são obtidos por bipartições sucessivas.",
+  "fonte": "adaptada de questão de concurso (tema: formatos da série A); norma: ABNT NBR 16752:2020",
+  "alternativas": [
+    {
+      "id": "a",
+      "texto": "A0."
+    },
+    {
+      "id": "b",
+      "texto": "A1."
+    },
+    {
+      "id": "c",
+      "texto": "A2."
+    },
+    {
+      "id": "d",
+      "texto": "A3."
+    },
+    {
+      "id": "e",
+      "texto": "A4."
+    }
+  ],
+  "correta": "a",
+  "imagens": [],
+  "autor": "Jacinto Pereira Santos",
+  "instituicao": "",
+  "licenca": "CC BY 4.0",
+  "contribuidor": "santosjp10",
+  "issue": "",
+  "publicadaEm": "2026-11-29"
+}
