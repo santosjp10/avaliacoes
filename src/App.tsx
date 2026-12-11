@@ -43,12 +43,12 @@ export function App() {
           <span><strong>Avaliações</strong><small>Estúdio</small></span>
         </a>
         <nav className="menu">
-          <a className={secao === 'avaliacoes' ? 'ativo' : ''} href="#/"><span aria-hidden>📝</span> Avaliações</a>
-          <a className={secao === 'questoes' ? 'ativo' : ''} href="#/questoes"><span aria-hidden>📚</span> Banco de questões</a>
-          <a className={secao === 'compartilhado' ? 'ativo' : ''} href="#/compartilhado"><span aria-hidden>🌐</span> Banco compartilhado</a>
-          <a className={secao === 'ajustes' ? 'ativo' : ''} href="#/ajustes"><span aria-hidden>⚙️</span> Ajustes e backup</a>
+          <a className={secao === 'avaliacoes' ? 'ativo' : ''} href="#/" aria-current={secao === 'avaliacoes' ? 'page' : undefined}><span aria-hidden>📝</span> <span className="r-longo">Avaliações</span><span className="r-curto" aria-hidden>Provas</span></a>
+          <a className={secao === 'questoes' ? 'ativo' : ''} href="#/questoes" aria-current={secao === 'questoes' ? 'page' : undefined}><span aria-hidden>📚</span> <span className="r-longo">Banco de questões</span><span className="r-curto" aria-hidden>Questões</span></a>
+          <a className={secao === 'compartilhado' ? 'ativo' : ''} href="#/compartilhado" aria-current={secao === 'compartilhado' ? 'page' : undefined}><span aria-hidden>🌐</span> <span className="r-longo">Banco compartilhado</span><span className="r-curto" aria-hidden>Compartilhado</span></a>
+          <a className={secao === 'ajustes' ? 'ativo' : ''} href="#/ajustes" aria-current={secao === 'ajustes' ? 'page' : undefined}><span aria-hidden>⚙️</span> <span className="r-longo">Ajustes e backup</span><span className="r-curto" aria-hidden>Ajustes</span></a>
           <div className="menu-sep" />
-          <a href="#/corretor"><span aria-hidden>📷</span> Abrir Corretor</a>
+          <a href="#/corretor" className="menu-corretor"><span aria-hidden>📷</span> <span className="r-longo">Abrir Corretor</span><span className="r-curto" aria-hidden>Corretor</span></a>
         </nav>
         <LembreteBackup />
         <small className="versao-app">versão {VERSAO}</small>
@@ -60,6 +60,7 @@ export function App() {
         <ConviteInstalar />
         <header className="topo"><h1>{titulo}</h1></header>
         <div className="conteudo">{pagina}</div>
+        <footer className="credito-celular"><CreditoAutoria /></footer>
       </main>
       <Avisos />
     </div>

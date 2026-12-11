@@ -13,7 +13,7 @@
   --verde-claro: #e3f3ea;
   --vermelho: #b83226;
   --vermelho-claro: #fbe9e6;
-  --ambar: #a86b00;
+  --ambar: #855400;
   --ambar-claro: #fdf3dc;
   --azul: #1f4e8c;
   --azul-claro: #e6eef9;
@@ -113,6 +113,20 @@ textarea.campo { resize: vertical; line-height: 1.5; }
 .ico-texto { display: inline-block; padding: 0 5px; border: 1px solid var(--borda); border-radius: 6px; line-height: 1.2; }
 .btn-link { background: none; border: 0; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; padding: 6px; }
 .instalar-corretor { text-align: center; margin-top: 14px; }
+.primeiros-passos { border: 2px solid var(--amarelo); }
+.pp-topo { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.pp-topo h2 { font-size: 1.15rem; margin-bottom: 4px; }
+.pp-topo h2 small { font-size: .78rem; font-weight: 700; color: var(--tinta3); margin-left: 6px; }
+.pp-topo p { color: var(--tinta2); max-width: 760px; }
+.pp-passos { list-style: none; padding: 0; margin: 14px 0 4px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.pp-passos li { display: flex; gap: 10px; background: var(--papel); border-radius: 10px; padding: 12px; }
+.pp-passos li p { font-size: .86rem; color: var(--tinta2); margin-top: 2px; }
+.pp-passos li.feito { background: var(--verde-claro); }
+.pp-num { width: 26px; height: 26px; border-radius: 50%; background: var(--tinta); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: .85rem; flex-shrink: 0; }
+.pp-passos li.feito .pp-num { background: var(--verde); }
+.pp-exemplo { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.r-curto, .credito-celular { display: none; }
 .chk-termo { display: flex; gap: 10px; align-items: flex-start; background: var(--papel2); border-radius: 10px; padding: 10px 12px; margin: 10px 0; font-size: .88rem; cursor: pointer; }
 .chk-termo input { margin-top: 3px; }
 .componentes-banco { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
@@ -156,9 +170,9 @@ textarea.campo { resize: vertical; line-height: 1.5; }
 .lembrete { margin-top: auto; font-size: .78rem; color: #f3d77a; background: #2a2412; border-radius: 9px; padding: 10px 12px; text-decoration: none; line-height: 1.4; }
 .lembrete.ok { color: #7fcfa2; background: #14261c; }
 .principal { min-width: 0; }
-.versao-app { color: #6a6a6a; font-size: .68rem; padding: 0 8px; font-family: var(--mono); }
+.versao-app { color: #9c9c9c; font-size: .68rem; padding: 0 8px; font-family: var(--mono); }
 .versao-app.escura { display: block; text-align: center; margin-top: 18px; color: var(--tinta3); }
-.credito-app { color: #7a7a7a; font-size: .66rem; line-height: 1.45; padding: 0 8px; margin-top: -12px; }
+.credito-app { color: #a8a8a8; font-size: .66rem; line-height: 1.45; padding: 0 8px; margin-top: -12px; }
 .credito-app a { color: inherit; }
 .credito-app.escura { display: block; text-align: center; margin-top: 4px; padding: 0; color: var(--tinta3); }
 .faixa-origem { position: sticky; top: 0; z-index: 61; display: flex; gap: 10px; align-items: center; justify-content: center; background: #fff4cc; color: var(--tinta); border-bottom: 1px solid #e0c766; padding: 6px 12px; font-size: .82rem; }
@@ -428,11 +442,20 @@ small.ruim { color: var(--vermelho); font-weight: 700; }
 }
 @media (max-width: 760px) {
   .estudio { grid-template-columns: 1fr; }
-  .lateral { position: sticky; z-index: 50; height: auto; flex-direction: row; align-items: center; padding: 8px 10px; gap: 8px; overflow-x: auto; }
-  .marca small, .lembrete { display: none; }
-  .menu { flex-direction: row; }
-  .menu a { padding: 8px 10px; white-space: nowrap; font-size: .82rem; }
+  /* celular: barra superior fina + menu fixo embaixo, ao alcance do polegar */
+  .lateral { position: sticky; z-index: 50; height: auto; flex-direction: row; align-items: center; justify-content: space-between; padding: 8px 12px; gap: 8px; }
+  .marca small, .lembrete, .lateral > .versao-app, .lateral > .credito-app { display: none; }
+  .marca-icone { width: 28px; height: 28px; }
+  .menu { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; flex-direction: row; justify-content: space-around; gap: 0; background: var(--tinta); border-top: 1px solid #2a2a2a; padding: 4px 2px calc(4px + env(safe-area-inset-bottom)); }
+  .menu a { flex: 1; flex-direction: column; gap: 2px; padding: 6px 2px; font-size: .68rem; text-align: center; border-radius: 8px; min-width: 0; }
+  .menu a > span[aria-hidden]:first-child { font-size: 1.2rem; }
+  .r-longo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .r-curto { display: inline; }
   .menu-sep { display: none; }
+  .credito-celular { display: block; text-align: center; padding: 0 14px 90px; }
+  .credito-celular .credito-app { color: var(--tinta3); display: block; margin: 0; }
+  .pp-passos { grid-template-columns: 1fr; }
+  .aviso { bottom: calc(84px + env(safe-area-inset-bottom)); }
   .topo { padding: 16px 16px 4px; }
   .conteudo { padding: 10px 14px 40px; }
   .filtros, .grade-2, .grade-3 { grid-template-columns: 1fr; }
