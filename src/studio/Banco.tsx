@@ -13,6 +13,7 @@ import { LETRAS, novoId } from '../core/util';
 import { ANOS } from '../core/compartilhado';
 import { ehArquivoBanco, juntarBanco, montarArquivoBanco, nomeArquivoBanco } from '../core/bancoArquivo';
 import { baixar } from '../data/backup';
+import { Texto } from '../ui/Texto';
 
 export const ROTULO_TIPO = { me: 'ME', vf: 'V/F', disc: 'DISC' } as const;
 
@@ -155,10 +156,10 @@ export function CartaoQuestao({ q, acoes, compacto }: { q: Questao; acoes?: Reac
         {q.imagens.length > 0 && <span className="tag-texto">🖼 {q.imagens.length}</span>}
         {q.origem && <span className="tag tag-aberto" title={`Banco Aberto · ${q.origem.licenca}`}>🌐 {q.origem.autor}</span>}
       </div>
-      <p className="enunciado">{compacto && q.enunciado.length > 160 ? q.enunciado.slice(0, 160) + '…' : q.enunciado}</p>
+      <p className="enunciado"><Texto texto={q.enunciado} max={compacto ? 160 : undefined} /></p>
       {!compacto && q.tipo === 'me' && (
         <ol className="alts-resumo">
-          {q.alternativas.map((a, i) => <li key={a.id} className={a.id === q.correta ? 'correta' : ''}><b>{LETRAS[i]}</b> {a.texto}</li>)}
+          {q.alternativas.map((a, i) => <li key={a.id} className={a.id === q.correta ? 'correta' : ''}><b>{LETRAS[i]}</b> <Texto texto={a.texto} /></li>)}
         </ol>
       )}
       {!compacto && q.tipo === 'vf' && <p className="resp-vf">Resposta: <b>{q.correta === 'V' ? 'Verdadeira' : 'Falsa'}</b></p>}

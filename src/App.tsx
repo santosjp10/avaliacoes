@@ -17,11 +17,17 @@ import { AvisoAtualizacao, VERSAO } from './ui/Atualizacao';
 import { CreditoAutoria } from './ui/Sobre';
 import { AvisoOrigem } from './ui/Origem';
 import { ConviteInstalar } from './ui/Instalar';
+import { AvisoBackupAuto } from './ui/BackupAuto';
+import { EscolherPerfil, PerfilLateral, TelaBloqueio, useBloqueio } from './ui/Perfis';
 
 export function App() {
   const { partes } = useRota();
+  const [trava, abrir] = useBloqueio();
   const [p0, p1, p2] = partes;
 
+  // perfil com senha: nada aparece antes da senha (inclusive impressão e Corretor)
+  if (trava) return <><TelaBloqueio aoAbrir={abrir} /><Avisos /></>;
+  if (p0 === 'perfis') return <><EscolherPerfil aoVoltar={() => history.back()} /><Avisos /></>;
   if (p0 === 'imprimir' && p1) return <><Imprimir id={p1} /><Avisos /></>;
   if (p0 === 'corretor') return <><AvisoOrigem /><AvisoAtualizacao /><Corretor /><ConviteInstalar /><Avisos /></>;
 
@@ -50,6 +56,7 @@ export function App() {
           <div className="menu-sep" />
           <a href="#/corretor" className="menu-corretor"><span aria-hidden>📷</span> <span className="r-longo">Abrir Corretor</span><span className="r-curto" aria-hidden>Corretor</span></a>
         </nav>
+        <PerfilLateral />
         <LembreteBackup />
         <small className="versao-app">versão {VERSAO}</small>
         <CreditoAutoria />
@@ -58,6 +65,7 @@ export function App() {
         <AvisoOrigem />
         <AvisoAtualizacao />
         <ConviteInstalar />
+        <AvisoBackupAuto />
         <header className="topo"><h1>{titulo}</h1></header>
         <div className="conteudo">{pagina}</div>
         <footer className="credito-celular"><CreditoAutoria /></footer>

@@ -9,6 +9,7 @@ import { paraLocal, urlRelatarErro, type CatalogoBanco, type IndiceBanco, type Q
 import { LETRAS } from '../core/util';
 import { REPO_BANCO, URLS_BANCO } from '../config';
 import { Filtros, ROTULO_TIPO, anosPresentes, filtrarQuestoes, type Filtro } from './Banco';
+import { Texto } from '../ui/Texto';
 
 /** Acima disso, o banco é aberto por componente (não baixa tudo de uma vez). */
 const LIMITE_TODOS = 1500;
@@ -150,9 +151,9 @@ export function Compartilhado() {
                   <code className="id-q">{q.id}</code>
                 </div>
                 {q.imagens.filter(i => i.pos === 'acima').map(i => <img key={i.src} className="img-compartilhada" src={`${base}/${i.src}`} alt="" loading="lazy" />)}
-                <p className="enunciado">{q.enunciado}</p>
+                <p className="enunciado"><Texto texto={q.enunciado} /></p>
                 {q.imagens.filter(i => i.pos !== 'acima').map(i => <img key={i.src} className="img-compartilhada" src={`${base}/${i.src}`} alt="" loading="lazy" />)}
-                {q.tipo === 'me' && <ol className="alts-resumo">{q.alternativas.map((a, i) => <li key={a.id} className={a.id === q.correta ? 'correta' : ''}><b>{LETRAS[i]}</b> {a.texto}</li>)}</ol>}
+                {q.tipo === 'me' && <ol className="alts-resumo">{q.alternativas.map((a, i) => <li key={a.id} className={a.id === q.correta ? 'correta' : ''}><b>{LETRAS[i]}</b> <Texto texto={a.texto} /></li>)}</ol>}
                 {q.tipo === 'vf' && <p className="resp-vf">Resposta: <b>{q.correta === 'V' ? 'Verdadeira' : 'Falsa'}</b></p>}
                 <p className="credito">✍️ <b>{q.autor}</b>{q.instituicao && ` · ${q.instituicao}`}{q.fonte && <> · <span title="Fonte">{q.fonte}</span></>} · {q.licenca}</p>
                 <div className="acoes">

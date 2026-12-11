@@ -16,6 +16,7 @@ import { paraCSV } from '../core/csv';
 import { LETRAS, fmtData, fmtNum, novoId } from '../core/util';
 import { baixar } from '../data/backup';
 import { ROTULO_TIPO } from './Banco';
+import { Texto } from '../ui/Texto';
 
 export function Resultados({ id }: { id: string }) {
   const av = useLiveQuery(() => db.avaliacoes.get(id), [id]);
@@ -233,7 +234,7 @@ function AnaliseQuestoes({ av, correcoes }: { av: Avaliacao; correcoes: Correcao
                 <tr key={it.idx} className={anulada ? 'linha-anulada' : ''}>
                   <td>{it.idx + 1}</td>
                   <td className="col-enunciado">
-                    <span className={`tag tag-${q.tipo}`}>{ROTULO_TIPO[q.tipo]}</span>{anulada && <span className="tag tag-anulada">ANULADA</span>}{alterada && <span className="tag tag-alterada">GABARITO ALTERADO</span>} {q.enunciado.slice(0, 110)}{q.enunciado.length > 110 ? '…' : ''}
+                    <span className={`tag tag-${q.tipo}`}>{ROTULO_TIPO[q.tipo]}</span>{anulada && <span className="tag tag-anulada">ANULADA</span>}{alterada && <span className="tag tag-alterada">GABARITO ALTERADO</span>} <Texto texto={q.enunciado} max={110} />
                   </td>
                   <td className="n">{it.n ? `${fmtNum(it.facilidade * 100, 0)}%` : '—'}<br /><small>{it.n ? rotuloFacilidade(it.facilidade) : ''}</small></td>
                   <td className="n">{it.discriminacao === null ? '—' : fmtNum(it.discriminacao, 2)}<br /><small className={it.discriminacao !== null && it.discriminacao < 0.2 ? 'ruim' : ''}>{rotuloDiscriminacao(it.discriminacao)}</small></td>

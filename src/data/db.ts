@@ -2,9 +2,10 @@
 // Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT), Câmpus de Gurupi
 // Avaliações — Estúdio e Corretor · https://github.com/santosjp10/avaliacoes
 import Dexie, { type Table } from 'dexie';
-import type { Avaliacao, Correcao, Questao } from '../core/types';
+import type { Avaliacao, Correcao, Questao, Turma } from '../core/types';
 import { gerarChave, idDaChave } from '../core/cripto';
 import type { Pareamento } from '../core/payload';
+import { nomeBanco } from './perfis';
 
 export interface Config { chave: string; valor: unknown }
 
@@ -13,18 +14,21 @@ class BancoLocal extends Dexie {
   avaliacoes!: Table<Avaliacao, string>;
   correcoes!: Table<Correcao, string>;
   config!: Table<Config, string>;
-  constructor() {
-    super('avaliacoes');
+  turmas!: Table<Turma, string>;
+  constructor(nome = 'avaliacoes') {
+    super(nome);
     this.version(1).stores({
       questoes: 'id, disciplina, tipo, nivel, atualizadaEm',
       avaliacoes: 'id, codigo, status, atualizadaEm',
       correcoes: 'id, avaliacaoId, [avaliacaoId+versao], criadaEm, enviadaEm',
       config: 'chave',
     });
+    this.version(2).stores({ turmas: 'id, nome, atualizadaEm' });
   }
 }
 
-export const db = new BancoLocal();
+/** Banco do perfil de professor ativo (ver perfis.ts). */
+export const db = new BancoLocal(typeof localStorage === 'undefined' ? 'avaliacoes' : nomeBanco());
 
 export async function lerConfig<T>(chave: string): Promise<T | undefined> {
   return (await db.config.get(chave))?.valor as T | undefined;

@@ -1,12 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (C) 2026 Jacinto Pereira Santos — Universidade Federal do Tocantins (UFT), Câmpus de Gurupi
 // Avaliações — Estúdio e Corretor · https://github.com/santosjp10/avaliacoes
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { Nivel, Questao, TipoQuestao } from '../core/types';
 import { LETRAS, novoId } from '../core/util';
 import { Modal, aviso, escolherArquivo, prepararImagem } from '../ui/base';
 import { db } from '../data/db';
 import { ANOS, lerBncc } from '../core/compartilhado';
+import { MODELOS_FORMULA, SIMBOLOS, temFormula } from '../core/formula';
+import { Texto } from '../ui/Texto';
 
 export function questaoNova(disciplina = ''): Questao {
   const agora = Date.now();
@@ -25,6 +27,30 @@ export function QuestaoEditor({ inicial, disciplinas, aoFechar }: { inicial: Que
   const [q, setQ] = useState<Questao>(inicial);
   const set = (p: Partial<Questao>) => setQ(x => ({ ...x, ...p }));
   const [bnccTxt, setBnccTxt] = useState((inicial.bncc ?? []).join(', '));
+  // campo de texto em foco: a barra de fórmulas insere nele (padrão: o enunciado)
+  type Alvo = { el: HTMLInputElement | HTMLTextAreaElement; aplicar: (v: string) => void };
+  const alvo = useRef<Alvo | null>(null);
+  const refEnunciado = useRef<HTMLTextAreaElement>(null);
+  const foco = (aplicar: (v: string) => void) => (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => { alvo.current = { el: e.currentTarget, aplicar }; };
+  const [ajudaFormula, setAjudaFormula] = useState(false);
+
+  function inserir(trecho: string) {
+    const a = alvo.current ?? (refEnunciado.current ? { el: refEnunciado.current, aplicar: (v: string) => set({ enunciado: v }) } : null);
+    if (!a) return;
+    const { el } = a;
+    const ini = el.selectionStart ?? el.value.length, fim = el.selectionEnd ?? ini;
+    const sel = el.value.slice(ini, fim);
+    // texto selecionado vira o conteúdo do 1º campo do modelo (ex.: selecionar "x" e clicar em √ → $\sqrt{x}$)
+    const chave = trecho.indexOf('{');
+    const tr = sel && chave >= 0 ? trecho.replace(/\{[^{}]*\}/, `{${sel}}`) : trecho;
+    a.aplicar(el.value.slice(0, ini) + tr + el.value.slice(fim));
+    requestAnimationFrame(() => {
+      el.focus();
+      const a1 = tr.indexOf('{'), a2 = a1 >= 0 ? tr.indexOf('}', a1) : -1;
+      if (a1 >= 0 && a2 > a1 && !sel) el.setSelectionRange(ini + a1 + 1, ini + a2); // seleciona o "a" de \frac{a}{b} para digitar por cima
+      else el.setSelectionRange(ini + tr.length, ini + tr.length);
+    });
+  }
 
   function mudarTipo(tipo: TipoQuestao) {
     if (tipo === q.tipo) return;
@@ -92,9 +118,24 @@ export function QuestaoEditor({ inicial, disciplinas, aoFechar }: { inicial: Que
         </label>
       </div>
 
+      <div className="barra-formula" role="toolbar" aria-label="Fórmulas e símbolos">
+        <span className="rotulo-barra">Fórmulas:</span>
+        {MODELOS_FORMULA.map(([r, tr, t]) => <button key={r} type="button" className="btn-formula" title={t} aria-label={t} onMouseDown={e => e.preventDefault()} onClick={() => inserir(tr)}>{r}</button>)}
+        <span className="sep-barra" />
+        {SIMBOLOS.map(s => <button key={s} type="button" className="btn-formula simbolo" title={`Inserir ${s}`} onMouseDown={e => e.preventDefault()} onClick={() => inserir(s)}>{s}</button>)}
+        <button type="button" className="btn-link" onClick={() => setAjudaFormula(x => !x)}>{ajudaFormula ? 'ocultar ajuda' : 'como funciona?'}</button>
+      </div>
+      {ajudaFormula && (
+        <div className="ajuda-formula">
+          Clique no campo (enunciado, alternativa ou critério) e depois no botão: a fórmula entra onde está o cursor. Tudo entre cifrões vira fórmula,
+          por exemplo <code>{'$\\frac{3}{4}$'}</code> → <Texto texto={'$\\frac{3}{4}$'} />, <code>{'$x^{2}$'}</code> → <Texto texto={'$x^{2}$'} />, <code>{'$\\sqrt{16}$'}</code> → <Texto texto={'$\\sqrt{16}$'} />.
+          Entre cifrões duplos (<code>{'$$…$$'}</code>) a fórmula fica centralizada, numa linha própria. Valores em dinheiro como “R$ 10,00” continuam como texto.
+        </div>
+      )}
       <label className="rotulo">{q.tipo === 'vf' ? 'Afirmação' : 'Enunciado'}
-        <textarea className="campo" rows={4} value={q.enunciado} onChange={e => set({ enunciado: e.target.value })} autoFocus />
+        <textarea ref={refEnunciado} className="campo" rows={4} value={q.enunciado} onFocus={foco(v => set({ enunciado: v }))} onChange={e => set({ enunciado: e.target.value })} autoFocus />
       </label>
+      {temFormula(q.enunciado) && <div className="previa-formula"><small>Como vai aparecer:</small> <Texto texto={q.enunciado} /></div>}
 
       <div className="imagens-editor">
         {q.imagens.map((img, i) => (
@@ -118,8 +159,12 @@ export function QuestaoEditor({ inicial, disciplinas, aoFechar }: { inicial: Que
           {q.alternativas.map((a, i) => (
             <div key={a.id} className="alt-editor">
               <button type="button" className={`bolha ${q.correta === a.id ? 'marcada certa-bolha' : ''}`} aria-label={`Marcar ${LETRAS[i]} como correta`} aria-pressed={q.correta === a.id} onClick={() => set({ correta: a.id })}>{LETRAS[i]}</button>
-              <input className="campo" value={a.texto} placeholder={`Alternativa ${LETRAS[i]}`}
-                onChange={e => set({ alternativas: q.alternativas.map(x => x.id === a.id ? { ...x, texto: e.target.value } : x) })} />
+              <div className="alt-campo">
+                <input className="campo" value={a.texto} placeholder={`Alternativa ${LETRAS[i]}`}
+                  onFocus={foco(v => setQ(x => ({ ...x, alternativas: x.alternativas.map(y => y.id === a.id ? { ...y, texto: v } : y) })))}
+                  onChange={e => set({ alternativas: q.alternativas.map(x => x.id === a.id ? { ...x, texto: e.target.value } : x) })} />
+                {temFormula(a.texto) && <div className="previa-formula alt"><Texto texto={a.texto} /></div>}
+              </div>
               {q.alternativas.length > 2 && (
                 <button className="btn-icone" aria-label="Remover alternativa" onClick={() => {
                   const alternativas = q.alternativas.filter(x => x.id !== a.id);
@@ -151,7 +196,7 @@ export function QuestaoEditor({ inicial, disciplinas, aoFechar }: { inicial: Que
       )}
 
       <label className="rotulo">{q.tipo === 'disc' ? 'Critérios de correção / resposta esperada' : 'Comentário ou fonte (opcional)'}
-        <textarea className="campo" rows={2} value={q.criterio} onChange={e => set({ criterio: e.target.value })} />
+        <textarea className="campo" rows={2} value={q.criterio} onFocus={foco(v => set({ criterio: v }))} onChange={e => set({ criterio: e.target.value })} />
       </label>
     </Modal>
   );
