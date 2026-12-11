@@ -6,7 +6,7 @@ import type { Avaliacao, Questao } from './types';
 import { gerarVersoes, itensDaVersao, validarParaPublicar, alternativasNaVersao } from './gabarito';
 import { corrigir } from './correcao';
 import { gerarChave, idDaChave, cifrarComSenha, decifrarComSenha } from './cripto';
-import { qrFolha, lerQrFolha, montarPacote, abrirPacote, qrPareamento, lerQrPareamento } from './payload';
+import { qrFolha, lerQrFolha, idChaveDaFolha, montarPacote, abrirPacote, qrPareamento, lerQrPareamento } from './payload';
 import { analiseItens, avaliarTodas, descritivas } from './estatistica';
 import { importarLegado } from './legado';
 import { paraCSV } from './csv';
@@ -235,6 +235,17 @@ describe('folha personalizada', () => {
 });
 
 describe('compatibilidade com folhas já impressas', () => {
+  it('QR AV4 (cartão-resposta no fim da prova) é lido com o layout 3', async () => {
+    const chave = gerarChave(); const id = await idDaChave(chave);
+    const itens = [{ tipo: 'me' as const, nAlt: 5, correta: 'C', peso: 1 }, { tipo: 'vf' as const, nAlt: 2, correta: 'F', peso: 1 }];
+    const qr = await qrFolha(chave, id, { avaliacaoId: 'x', titulo: 't', codigo: 'SR-1', versao: 'A', itens, layout: 3 });
+    expect(qr.startsWith('AV4|')).toBe(true);
+    expect(idChaveDaFolha(qr)).toBe(id);
+    const r = await lerQrFolha(qr, chave, id);
+    expect(r.ok && r.dados.layout).toBe(3);
+    expect(r.ok && r.dados.itens.map(i => i.correta)).toEqual(['C', 'F']);
+  });
+
   it('QR AV2 (marcadores nos cantos da página) é lido com o layout antigo', async () => {
     const { cifrar } = await import('./cripto');
     const chave = gerarChave(); const id = await idDaChave(chave);

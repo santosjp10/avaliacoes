@@ -6,7 +6,7 @@
 // QR de pareamento (exibido no PC, lido uma vez pelo celular):
 //   AVP1|<idChave>|<chave>|<professor>
 // QR da folha (impresso em cada prova):
-//   AV2|<idChave>|<código>|<versão>|<dados cifrados>
+//   AV3|<idChave>|<código>|<versão>|<dados cifrados>   (AV4 = mesmo conteúdo, cartão-resposta no fim da prova)
 //   dados = JSON { g: gabarito compacto (1 caractere por questão), p: peso(s) }
 //   O gabarito só é legível por quem tem a chave do professor.
 // Pacote de resultados (arquivo enviado do celular para o PC):
@@ -35,8 +35,8 @@ export interface DadosFolha {
   itens: ItemGabarito[];
   /** Folha personalizada: aluno impresso na folha. */
   aluno?: { nome: string; matricula: string };
-  /** Layout da folha: 1 = marcadores nos cantos da página (AV1/AV2); 2 = área de leitura compacta (AV3). */
-  layout?: 1 | 2;
+  /** Layout: 1 = marcadores nos cantos da página (AV1/AV2); 2 = área de leitura compacta (AV3); 3 = cartão-resposta no fim da prova (AV4). */
+  layout?: 1 | 2 | 3;
 }
 
 // Gabarito compacto, 1 caractere por questão (mantém o QR pequeno e fácil de ler pela câmera):
@@ -71,7 +71,7 @@ export async function qrFolha(chave: string, idChave: string, d: DadosFolha): Pr
   const dados: Record<string, unknown> = { g: d.itens.map(compactar).join(''), p: uniforme ? pesos[0] : pesos };
   if (d.aluno) dados.a = [d.aluno.nome.slice(0, 48), d.aluno.matricula.slice(0, 20)];
   const corpo = JSON.stringify(dados);
-  return ['AV3', idChave, d.codigo.replace(/\|/g, '-'), d.versao, await cifrar(chave, corpo)].join('|');
+  return [d.layout === 3 ? 'AV4' : 'AV3', idChave, d.codigo.replace(/\|/g, '-'), d.versao, await cifrar(chave, corpo)].join('|');
 }
 
 export type LeituraFolha =
@@ -80,12 +80,12 @@ export type LeituraFolha =
 
 export function idChaveDaFolha(txt: string): string | null {
   const p = txt.split('|');
-  return /^AV[123]$/.test(p[0]) ? p[1] : null;
+  return /^AV[1-4]$/.test(p[0]) ? p[1] : null;
 }
 
 export async function lerQrFolha(txt: string, chave: string, idChave: string): Promise<LeituraFolha> {
   const p = txt.split('|');
-  if (!/^AV[123]$/.test(p[0]) || p.length !== 5) return { ok: false, motivo: 'formato' };
+  if (!/^AV[1-4]$/.test(p[0]) || p.length !== 5) return { ok: false, motivo: 'formato' };
   if (p[1] !== idChave) return { ok: false, motivo: 'chave', idChave: p[1] };
   try {
     const c = JSON.parse(await decifrar(chave, p[4]));
@@ -96,7 +96,7 @@ export async function lerQrFolha(txt: string, chave: string, idChave: string): P
     }
     const itens = [...String(c.g)].map((ch, i) => expandir(ch, peso(i)));
     const aluno = Array.isArray(c.a) ? { nome: String(c.a[0] ?? ''), matricula: String(c.a[1] ?? '') } : undefined;
-    return { ok: true, dados: { avaliacaoId: prefixoCodigo(p[2]), titulo: p[2], codigo: p[2], versao: p[3], itens, aluno, layout: p[0] === 'AV3' ? 2 : 1 } };
+    return { ok: true, dados: { avaliacaoId: prefixoCodigo(p[2]), titulo: p[2], codigo: p[2], versao: p[3], itens, aluno, layout: p[0] === 'AV4' ? 3 : p[0] === 'AV3' ? 2 : 1 } };
   } catch {
     return { ok: false, motivo: 'corrompido' };
   }
