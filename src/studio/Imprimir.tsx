@@ -4,16 +4,21 @@
 import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
 import type { Aluno, Avaliacao, Questao, Versao } from '../core/types';
-import { db, chaveDoEstudio } from '../data/db';
+import { db, chaveDoEstudio, lerConfig, gravarConfig } from '../data/db';
 import { alternativasNaVersao, itensDaVersao, valorTotal } from '../core/gabarito';
 import { ordenarAlunos } from '../core/alunos';
 import { atribuicao } from '../core/compartilhado';
 import { qrFolha } from '../core/payload';
-import { GRADE, MARCADOR, geometriaFolha } from '../core/folha';
+import { CARTAO, GRADE, MARCADOR, cabeNoCartao, dimensoesCartao, geometriaFolha } from '../core/folha';
 import { LETRAS, fmtNum } from '../core/util';
 import { useRota } from '../ui/base';
 
 type Tipo = 'prova' | 'folha' | 'completo' | 'lote' | 'gabarito';
+
+/** Preferências de impressão, lembradas entre avaliações. */
+interface PrefImpressao { colunas: 1 | 2; cartao: boolean; creditos: boolean }
+const PREF_PADRAO: PrefImpressao = { colunas: 2, cartao: false, creditos: true };
+const CHAVE_PREF = 'preferenciasImpressao';
 
 export function Imprimir({ id }: { id: string }) {
   const { params } = useRota();
@@ -21,7 +26,8 @@ export function Imprimir({ id }: { id: string }) {
   const versaoParam = params.get('versao');
   const copias = Math.min(200, Math.max(1, Number(params.get('copias') ?? 1)));
   const personalizado = params.get('personalizado') === '1';
-  const [colunas, setColunas] = useState<1 | 2>(1);
+  const [pref, setPref] = useState<PrefImpressao>(PREF_PADRAO);
+  const mudar = (p: Partial<PrefImpressao>) => setPref(x => { const n = { ...x, ...p }; void gravarConfig(CHAVE_PREF, n); return n; });
   const [av, setAv] = useState<Avaliacao | null | undefined>();
   const [qrs, setQrs] = useState<Record<string, string>>({});
 
@@ -31,20 +37,33 @@ export function Imprimir({ id }: { id: string }) {
       if (!a || a.status !== 'publicada') { setAv(null); return; }
       const k = await chaveDoEstudio();
       const out: Record<string, string> = {};
-      const gerar = async (v: Versao, aluno?: Aluno) => {
+      setPref({ ...PREF_PADRAO, ...(await lerConfig<Partial<PrefImpressao>>(CHAVE_PREF)) });
+      const gerar = async (v: Versao, aluno?: Aluno, layout?: 3) => {
         // o QR leva o gabarito vigente (com trocas de gabarito); anulações são tratadas no Estúdio
-        const txt = await qrFolha(k.chave, k.idChave, { avaliacaoId: a.id, titulo: a.titulo, codigo: a.codigo, versao: v.nome, itens: itensDaVersao(a, v.nome, { semAnulacao: true }), aluno });
+        const txt = await qrFolha(k.chave, k.idChave, { avaliacaoId: a.id, titulo: a.titulo, codigo: a.codigo, versao: v.nome, itens: itensDaVersao(a, v.nome, { semAnulacao: true }), aluno, layout });
         // SVG = vetorial: o QR sai nítido em qualquer impressora e é lido de mais longe pela câmera
         const svg = await QRCode.toString(txt, { type: 'svg', errorCorrectionLevel: 'L', margin: 0 });
         return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
       };
-      for (const v of a.versoes!) out[v.nome] = await gerar(v);
+      // dois QRs por folha: AV3 (folha separada) e AV4 (cartão-resposta no fim da prova)
+      for (const v of a.versoes!) { out[v.nome] = await gerar(v); out[`c:${v.nome}`] = await gerar(v, undefined, 3); }
       if (personalizado) {
         const lista = ordenarAlunos(a.alunos ?? []);
-        for (let i = 0; i < lista.length; i++) out[`aluno${i}`] = await gerar(a.versoes![i % a.versoes!.length], lista[i]);
+        for (let i = 0; i < lista.length; i++) {
+          const v = a.versoes![i % a.versoes!.length];
+          out[`aluno${i}`] = await gerar(v, lista[i]);
+          out[`c:aluno${i}`] = await gerar(v, lista[i], 3);
+        }
       }
       setQrs(out); setAv(a);
       document.title = `${a.codigo} — ${a.titulo}`;
+      // metadados da página: créditos das questões do Banco Aberto (mesmo quando não saem impressos)
+      const credito = atribuicao(a.snapshot!);
+      if (credito) {
+        let m = document.querySelector<HTMLMetaElement>('meta[name="dcterms.rights"]');
+        if (!m) { m = document.createElement('meta'); m.name = 'dcterms.rights'; document.head.appendChild(m); }
+        m.content = credito;
+      }
     })();
   }, [id]);
 
@@ -56,41 +75,62 @@ export function Imprimir({ id }: { id: string }) {
   const umaVersao = versoes.find(v => v.nome === versaoParam) ?? versoes[0];
 
   const turma = ordenarAlunos(av.alunos ?? []);
+  const { colunas, creditos } = pref;
+  const cabe = cabeNoCartao(av.snapshot!.map(q => ({ tipo: q.tipo, nAlt: q.tipo === 'me' ? q.alternativas.length : q.tipo === 'vf' ? 2 : 0 })));
+  const cartao = pref.cartao && cabe;
+  const prova = (key: string, v: Versao, chaveQr: string, aluno?: Aluno) => (
+    <Prova key={key} av={av} v={v} qr={qrs[chaveQr]} colunas={colunas} aluno={aluno} creditos={creditos} qrCartao={cartao ? qrs[`c:${chaveQr}`] : undefined} />
+  );
   if (tipo === 'gabarito') paginas.push(<GabaritoProfessor key="g" av={av} />);
   else if (tipo === 'lote' && personalizado) {
     turma.forEach((aluno, i) => {
       const v = versoes[i % versoes.length];
-      paginas.push(<Prova key={`p${i}`} av={av} v={v} qr={qrs[`aluno${i}`]} colunas={colunas} aluno={aluno} />);
-      paginas.push(<Folha key={`f${i}`} av={av} v={v} qr={qrs[`aluno${i}`]} aluno={aluno} />);
+      paginas.push(prova(`p${i}`, v, `aluno${i}`, aluno));
+      if (!cartao) paginas.push(<Folha key={`f${i}`} av={av} v={v} qr={qrs[`aluno${i}`]} aluno={aluno} />);
     });
   } else if (tipo === 'lote') {
     for (let i = 0; i < copias; i++) {
       const v = versoes[i % versoes.length];
-      paginas.push(<Prova key={`p${i}`} av={av} v={v} qr={qrs[v.nome]} colunas={colunas} />);
-      paginas.push(<Folha key={`f${i}`} av={av} v={v} qr={qrs[v.nome]} />);
+      paginas.push(prova(`p${i}`, v, v.nome));
+      if (!cartao) paginas.push(<Folha key={`f${i}`} av={av} v={v} qr={qrs[v.nome]} />);
     }
   } else {
-    if (tipo === 'prova' || tipo === 'completo') paginas.push(<Prova key="p" av={av} v={umaVersao} qr={qrs[umaVersao.nome]} colunas={colunas} />);
-    if (tipo === 'folha' || tipo === 'completo') paginas.push(<Folha key="f" av={av} v={umaVersao} qr={qrs[umaVersao.nome]} />);
+    if (tipo === 'prova' || tipo === 'completo') paginas.push(prova('p', umaVersao, umaVersao.nome));
+    if (tipo === 'folha' || (tipo === 'completo' && !cartao)) paginas.push(<Folha key="f" av={av} v={umaVersao} qr={qrs[umaVersao.nome]} />);
   }
 
-  const descricao = tipo === 'lote' && personalizado ? `Prova + folha personalizadas para ${turma.length} aluno(s), em ordem alfabética`
-    : tipo === 'lote' ? `Prova + folha para ${copias} aluno(s), versões alternadas` : tipo === 'gabarito' ? 'Gabarito do professor — não distribuir' : `Versão ${umaVersao.nome}`;
+  const doc = cartao ? 'Prova com cartão-resposta' : 'Prova + folha';
+  const descricao = tipo === 'lote' && personalizado ? `${doc} personalizadas para ${turma.length} aluno(s), em ordem alfabética`
+    : tipo === 'lote' ? `${doc} para ${copias} aluno(s), versões alternadas` : tipo === 'gabarito' ? 'Gabarito do professor — não distribuir' : `Versão ${umaVersao.nome}`;
+  const temBancoAberto = !!atribuicao(av.snapshot!);
   return (
     <div className="impressao">
       <div className="barra-impressao nao-imprimir">
         <div><strong>{av.titulo}</strong> · {descricao}</div>
         <div className="acoes">
-          {tipo !== 'folha' && tipo !== 'gabarito' && (
+          {tipo !== 'folha' && tipo !== 'gabarito' && (<>
             <div className="segmentos pequeno">
-              <button className={colunas === 1 ? 'ativo' : ''} onClick={() => setColunas(1)}>1 coluna</button>
-              <button className={colunas === 2 ? 'ativo' : ''} onClick={() => setColunas(2)}>2 colunas</button>
+              <button className={colunas === 1 ? 'ativo' : ''} onClick={() => mudar({ colunas: 1 })}>1 coluna</button>
+              <button className={colunas === 2 ? 'ativo' : ''} onClick={() => mudar({ colunas: 2 })}>2 colunas</button>
             </div>
-          )}
+            <div className="segmentos pequeno" title={cabe ? 'Onde o aluno marca as respostas (as duas formas são corrigidas pelo celular)' : `O cartão comporta até ${CARTAO.max} questões`}>
+              <button className={!cartao ? 'ativo' : ''} onClick={() => mudar({ cartao: false })}>Folha de respostas separada</button>
+              <button className={cartao ? 'ativo' : ''} disabled={!cabe} onClick={() => mudar({ cartao: true })}>Cartão na prova</button>
+            </div>
+            <label className="chk-barra" title="Autoria e licença das questões do Banco Aberto. Desmarcado, os créditos ficam só no gabarito do professor e nos metadados.">
+              <input type="checkbox" checked={creditos} onChange={e => mudar({ creditos: e.target.checked })} /> Créditos na prova
+            </label>
+          </>)}
           <button className="btn btn-primario" onClick={() => window.print()}>🖨 Imprimir / salvar PDF</button>
           <button className="btn" onClick={() => window.close()}>Fechar</button>
         </div>
       </div>
+      {!creditos && temBancoAberto && tipo !== 'folha' && tipo !== 'gabarito' && (
+        <p className="aviso-barra nao-imprimir">Créditos fora da prova impressa: ficam no gabarito do professor e nos metadados. A licença CC BY das questões do Banco Aberto pede crédito aos autores em cópias distribuídas.</p>
+      )}
+      {!cabe && pref.cartao && tipo !== 'folha' && tipo !== 'gabarito' && (
+        <p className="aviso-barra nao-imprimir">Esta avaliação tem mais de {CARTAO.max} questões: o cartão não cabe na coluna, então sai a folha de respostas separada.</p>
+      )}
       {paginas}
     </div>
   );
@@ -149,7 +189,7 @@ function ImagensQuestao({ q, pos }: { q: Questao; pos: 'acima' | 'abaixo' }) {
   return <>{imgs.map((i, k) => <img key={k} className="img-questao" src={i.src} alt="" />)}</>;
 }
 
-function Prova({ av, v, qr, colunas, aluno }: { av: Avaliacao; v: Versao; qr?: string; colunas: 1 | 2; aluno?: Aluno }) {
+function Prova({ av, v, qr, colunas, aluno, creditos, qrCartao }: { av: Avaliacao; v: Versao; qr?: string; colunas: 1 | 2; aluno?: Aluno; creditos: boolean; qrCartao?: string }) {
   const pesos = av.pesos!;
   const uniforme = pesos.every(p => p === pesos[0]);
   return (
@@ -157,7 +197,9 @@ function Prova({ av, v, qr, colunas, aluno }: { av: Avaliacao; v: Versao; qr?: s
       <CabecalhoInstitucional av={av} />
       <Cabecalho av={av} v={v} qr={qr} aluno={aluno} semDisciplina={temCabecalhoInstitucional(av)} subtitulo={`${v.ordem.length} questões · Valor: ${fmtNum(valorTotal(av), 2)} pontos${uniforme ? ` (${fmtNum(pesos[0], 2)} cada)` : ''}`} />
       {av.instrucoes && <p className="instrucoes">{av.instrucoes}</p>}
-      <p className="instrucoes">Marque suas respostas na <b>folha de respostas</b>. Questões discursivas devem ser respondidas no espaço indicado.</p>
+      <p className="instrucoes">{qrCartao
+        ? <>Marque suas respostas no <b>cartão-resposta</b>, no final da prova, preenchendo completamente uma bolha por questão. Questões discursivas devem ser respondidas no espaço indicado.</>
+        : <>Marque suas respostas na <b>folha de respostas</b>. Questões discursivas devem ser respondidas no espaço indicado.</>}</p>
       <div className={`questoes cols-${colunas}`}>
         {v.ordem.map((idx, pos) => {
           const q = av.snapshot![idx];
@@ -179,8 +221,9 @@ function Prova({ av, v, qr, colunas, aluno }: { av: Avaliacao; v: Versao; qr?: s
             </div>
           );
         })}
+        {qrCartao && <CartaoResposta av={av} v={v} qr={qrCartao} />}
       </div>
-      {atribuicao(av.snapshot!) && <p className="atribuicao">{atribuicao(av.snapshot!)}</p>}
+      {creditos && atribuicao(av.snapshot!) && <p className="atribuicao">{atribuicao(av.snapshot!)}</p>}
       <footer className="rodape-imp">{av.codigo} · Versão {v.nome}</footer>
     </section>
   );
@@ -227,6 +270,42 @@ function Folha({ av, v, qr, aluno }: { av: Avaliacao; v: Versao; qr?: string; al
   );
 }
 
+/**
+ * Cartão-resposta no fim da prova (layout 3): QR e bolhas entre 4 marcadores próprios.
+ * As posições vêm da mesma geometria usada na leitura pelo celular (core/folha.ts).
+ */
+function CartaoResposta({ av, v, qr }: { av: Avaliacao; v: Versao; qr: string }) {
+  const itens = itensDaVersao(av, v.nome, { semAnulacao: true });
+  const geo = geometriaFolha(itens, 3);
+  const dim = dimensoesCartao(geo);
+  const mm = (n: number) => `${n}mm`;
+  const a = CARTAO.afastamento + 1.5;
+  return (
+    <div className="bloco-cartao">
+      <p className="tit-cartao"><b>CARTÃO-RESPOSTA</b> · Versão {v.nome} · preencha completamente uma bolha por questão
+        <span className="exemplo">Certo: <svg className="b-ex-svg" viewBox="0 0 10 10" aria-hidden><circle cx="5" cy="5" r="4.6" fill="#000" /></svg> Errado: <i className="b-ex">✓</i> <i className="b-ex">✗</i></span></p>
+      <div className="cartao" style={{ width: mm(dim.largura), height: mm(dim.altura) }}>
+        <div className="zona-leitura" style={{ left: mm(geo.zona.x0 - a), top: mm(geo.zona.y0 - a), width: mm(geo.zona.x1 - geo.zona.x0 + 2 * a), height: mm(geo.zona.y1 - geo.zona.y0 + 2 * a) }} />
+        <img className="qr-zona" src={qr} alt="" style={{ left: mm(geo.qr.x), top: mm(geo.qr.y), width: mm(geo.qr.lado), height: mm(geo.qr.lado) }} />
+        {geo.marcadores.map(([x, y], i) => (
+          <svg key={i} className="marcador" viewBox="0 0 10 10" aria-hidden style={{ left: mm(x - MARCADOR.lado / 2), top: mm(y - MARCADOR.lado / 2), width: mm(MARCADOR.lado), height: mm(MARCADOR.lado) }}>
+            <rect width="10" height="10" fill="#000" />
+          </svg>
+        ))}
+        {geo.linhas.map(l => (
+          <div key={l.pos} className={`lin-abs ${(l.pos + 1) % 5 === 0 && l.pos + 1 < geo.linhas.length ? 'sep' : ''}`} style={{ left: mm(l.x), top: mm(l.y), width: mm(l.largura), height: mm(geo.linha) }}>
+            <span className="n" style={{ width: mm(CARTAO.numero - 1) }}>{l.pos + 1}</span>
+            {l.tipo === 'disc' && <span className="disc-campo">Discursiva — nota <i className="nota-box" /></span>}
+          </div>
+        ))}
+        {geo.linhas.flatMap(l => l.opcoes.map(o => (
+          <i key={`${l.pos}${o.op}`} className="b" style={{ left: mm(o.x - GRADE.bolha / 2), top: mm(o.y - GRADE.bolha / 2), width: mm(GRADE.bolha), height: mm(GRADE.bolha) }}>{o.op}</i>
+        )))}
+      </div>
+    </div>
+  );
+}
+
 function GabaritoProfessor({ av }: { av: Avaliacao }) {
   const discs = av.snapshot!.map((q, idx) => ({ q, idx })).filter(x => x.q.tipo === 'disc');
   return (
@@ -251,6 +330,7 @@ function GabaritoProfessor({ av }: { av: Avaliacao }) {
       {((av.anuladas?.length ?? 0) > 0 || Object.keys(av.gabaritoAlterado ?? {}).length > 0) && (
         <p className="pos-versoes">Gabarito com ajustes após a aplicação: {av.anuladas?.length ?? 0} questão(ões) anulada(s){av.anuladas?.length ? ` (${(av.politicaAnulacao ?? 'todos') === 'todos' ? 'ponto para todos' : 'retiradas da nota'})` : ''} e {Object.keys(av.gabaritoAlterado ?? {}).length} com gabarito alterado.</p>
       )}
+      {atribuicao(av.snapshot!) && <p className="atribuicao">{atribuicao(av.snapshot!)}</p>}
       {discs.length > 0 && (
         <div className="gab-disc">
           <h2>Critérios das discursivas</h2>

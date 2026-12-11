@@ -58,7 +58,7 @@ export function layoutFolha(itens: Pick<ItemGabarito, 'tipo' | 'nAlt'>[]): Linha
 // Layout 1 = folhas antigas (marcadores nos cantos da página, QR no cabeçalho).
 // ─────────────────────────────────────────────────────────────────────────────
 
-export type VersaoLayout = 1 | 2;
+export type VersaoLayout = 1 | 2 | 3;
 
 export interface GeometriaFolha {
   versao: VersaoLayout;
@@ -90,7 +90,47 @@ function larguraColuna(itens: Pick<ItemGabarito, 'tipo' | 'nAlt'>[]): number {
   return Math.max(bolhas, disc, 24);
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// Layout 3: CARTÃO-RESPOSTA impresso no fim da prova (última coluna).
+// Mesmo princípio do layout 2 (QR ao lado das bolhas, marcadores colados no conjunto),
+// em versão estreita para caber numa coluna de prova em 2 colunas (87,5 mm).
+// Coordenadas locais: origem no canto superior esquerdo do cartão (borda externa dos marcadores).
+// Bolhas do mesmo tamanho e passo da folha: a leitura não muda, só o número fica mais estreito.
+// ─────────────────────────────────────────────────────────────────────────────
+export const CARTAO = { qr: 22, vao: 3, linha: 7, numero: 7, afastamento: 5, max: 30, larguraMax: 87.5 };
+export const MAX_QUESTOES_CARTAO = CARTAO.max;
+
+function geometriaCartao(itens: Pick<ItemGabarito, 'tipo' | 'nAlt'>[]): GeometriaFolha {
+  const maxAlt = Math.max(0, ...itens.map(i => (i.tipo === 'vf' ? 2 : i.tipo === 'me' ? i.nAlt : 0)));
+  const colBolhas = maxAlt ? CARTAO.numero + GRADE.bolha + (maxAlt - 1) * GRADE.passo + 2.5 : 0;
+  const colDisc = itens.some(i => i.tipo === 'disc') ? CARTAO.numero + 34 : 0;
+  const larguraCol = Math.max(colBolhas, colDisc, 24);
+  const borda = MARCADOR.lado / 2 + CARTAO.afastamento; // da borda externa do marcador até o conteúdo
+  const x0 = borda, y0 = borda;
+  const gx = x0 + CARTAO.qr + CARTAO.vao;
+  const linhas = itens.map((it, pos) => {
+    const y = y0 + pos * CARTAO.linha, cy = y + CARTAO.linha / 2;
+    const opcoes = opcoesItem(it).map((op, i) => ({ op, x: gx + CARTAO.numero + GRADE.bolha / 2 + i * GRADE.passo, y: cy }));
+    return { pos, tipo: it.tipo, x: gx, y, largura: larguraCol, opcoes };
+  });
+  const zona = { x0, y0, x1: gx + larguraCol, y1: y0 + Math.max(CARTAO.qr, itens.length * CARTAO.linha) };
+  const a = CARTAO.afastamento;
+  const marcadores: [number, number][] = [[zona.x0 - a, zona.y0 - a], [zona.x1 + a, zona.y0 - a], [zona.x1 + a, zona.y1 + a], [zona.x0 - a, zona.y1 + a]];
+  return { versao: 3, linhas, marcadores, qr: { x: x0, y: y0, lado: CARTAO.qr }, zona, fim: zona.y1 + borda, linha: CARTAO.linha };
+}
+
+/** Largura e altura totais do cartão (mm), da borda externa de um marcador à do oposto. */
+export function dimensoesCartao(geo: GeometriaFolha) {
+  return { largura: geo.zona.x1 + MARCADOR.lado / 2 + CARTAO.afastamento, altura: geo.fim };
+}
+
+/** O cartão cabe? (até 30 questões e dentro da largura de uma coluna) */
+export function cabeNoCartao(itens: Pick<ItemGabarito, 'tipo' | 'nAlt'>[]): boolean {
+  return itens.length > 0 && itens.length <= CARTAO.max && dimensoesCartao(geometriaCartao(itens)).largura <= CARTAO.larguraMax;
+}
+
 export function geometriaFolha(itens: Pick<ItemGabarito, 'tipo' | 'nAlt'>[], versao: VersaoLayout = 2): GeometriaFolha {
+  if (versao === 3) return geometriaCartao(itens);
   if (versao === 1) {
     return {
       versao, linhas: layoutFolha(itens), marcadores: CENTROS_MARCADORES,

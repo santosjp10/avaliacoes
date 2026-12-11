@@ -76,7 +76,7 @@ export function Corretor() {
 
   async function aoLerFolha(txt: string, quadro: Quadro) {
     if (!k) return false;
-    if (txt.startsWith('AVP1|')) { aviso('Esse é o QR de pareamento. Aponte para o QR da folha de respostas.', 'info'); return false; }
+    if (txt.startsWith('AVP1|')) { aviso('Esse é o QR de pareamento. Aponte para o QR da folha ou do cartão-resposta.', 'info'); return false; }
     const r = await lerQrFolha(txt, k.chave, k.idChave);
     if (!r.ok) {
       const msg = r.motivo === 'chave'
@@ -84,7 +84,7 @@ export function Corretor() {
         : r.motivo === 'formato'
           ? (/^AV\d+\|/.test(txt)
             ? 'Esta folha foi gerada por uma versão mais nova do app. Atualize o Corretor: feche esta aba e abra o app de novo.'
-            : 'QR não reconhecido. Aponte para o QR no canto da folha de respostas.')
+            : 'QR não reconhecido. Aponte para o QR da folha ou do cartão-resposta.')
           : 'Não foi possível ler o gabarito desta folha.';
       aviso(msg, 'erro');
       return false;

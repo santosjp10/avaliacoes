@@ -3,7 +3,7 @@
 // Avaliações — Estúdio e Corretor · https://github.com/santosjp10/avaliacoes
 import { describe, expect, it } from 'vitest';
 import { homografia, aplicar, lerFolhaOMR, decidir } from './omr';
-import { GRADE, MARCADOR, geometriaFolha, type VersaoLayout } from './folha';
+import { GRADE, MARCADOR, cabeNoCartao, dimensoesCartao, geometriaFolha, type VersaoLayout } from './folha';
 import type { ItemGabarito } from './types';
 import { rngSemente } from './util';
 
@@ -12,8 +12,8 @@ const itens: ItemGabarito[] = Array.from({ length: 34 }, (_, i) =>
   i % 9 === 4 ? { tipo: 'vf', nAlt: 2, correta: 'V', peso: 1 } : i === 20 ? { tipo: 'disc', nAlt: 0, correta: null, peso: 2 } : { tipo: 'me', nAlt: 5, correta: 'A', peso: 1 });
 
 /** Desenha a folha (em mm) e a fotografa com a homografia dada: rotação, perspectiva, sombra e ruído. */
-function fotografar(marcas: Record<number, string[]>, cantosPx: P[], W: number, H: number, semente = 1, versao: VersaoLayout = 1) {
-  const geo = geometriaFolha(itens, versao);
+function fotografar(marcas: Record<number, string[]>, cantosPx: P[], W: number, H: number, semente = 1, versao: VersaoLayout = 1, lista: ItemGabarito[] = itens, texto = false) {
+  const geo = geometriaFolha(lista, versao);
   const Hinv = homografia(cantosPx, geo.marcadores); // pixel → mm
   const rnd = rngSemente(semente);
   const linhas = geo.linhas;
@@ -23,8 +23,12 @@ function fotografar(marcas: Record<number, string[]>, cantosPx: P[], W: number, 
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const [mx, my] = aplicar(Hinv, x, y);
     let v = 70; // mesa escura fora da folha
-    if (mx >= 0 && mx <= 210 && my >= 0 && my <= 297) {
+    // no cartão (layout 3) as coordenadas são locais: a página da prova se estende em volta dele
+    const naFolha = versao === 3 ? mx >= -95 && mx <= 92 && my >= -110 && my <= geo.fim + 30 : mx >= 0 && mx <= 210 && my >= 0 && my <= 297;
+    if (naFolha) {
       v = 235;
+      // texto da prova ao redor do cartão (traços finos, como letras), a ≥ 4 mm dos marcadores
+      if (texto && (mx > geo.zona.x1 + 8.5 + 4 || my > geo.fim + 4 || mx < -4 || my < -4) && (((my % 4.2) + 4.2) % 4.2) > 1.2 && (((my % 4.2) + 4.2) % 4.2) < 3.4 && (((mx % 0.9) + 0.9) % 0.9) < 0.35 && Math.floor(mx / 2.7) % 4 !== 3) v = 45;
       for (const [cx, cy] of geo.marcadores) if (Math.abs(mx - cx) <= MARCADOR.lado / 2 && Math.abs(my - cy) <= MARCADOR.lado / 2) v = 15;
       if (Math.abs(mx - CENTRO_QR[0]) < geo.qr.lado / 2 && Math.abs(my - CENTRO_QR[1]) < geo.qr.lado / 2) v = ((Math.floor(mx) + Math.floor(my * 1.3)) % 2) ? 20 : 235;
       for (const b of bolhas) {
@@ -104,6 +108,47 @@ describe('leitura óptica', { timeout: 60_000 }, () => {
     const cantos: P[] = [[920, 1220], [90, 1200], [70, 90], [930, 70]];
     const f = fotografar(marcas, cantos, W, H, 4, 2);
     conferir(lerFolhaOMR(f.img, itens, f.qr, 2));
+  });
+
+  // ── cartão-resposta no fim da prova (layout 3) ──
+  const itens20: ItemGabarito[] = Array.from({ length: 20 }, (_, i) =>
+    i === 6 ? { tipo: 'vf', nAlt: 2, correta: 'V', peso: 1 } : i === 15 ? { tipo: 'disc', nAlt: 0, correta: null, peso: 2 } : { tipo: 'me', nAlt: 5, correta: 'A', peso: 1 });
+  const marcas20: Record<number, string[]> = { 0: ['A'], 1: ['B'], 2: ['C'], 3: ['D'], 4: ['E'], 6: ['F'], 8: ['A', 'C'], 12: ['B'], 19: ['E'] };
+  function conferir20(r: ReturnType<typeof lerFolhaOMR>) {
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.respostas.slice(0, 9)).toEqual(['A', 'B', 'C', 'D', 'E', null, 'F', null, '*']);
+    expect(r.respostas[12]).toBe('B');
+    expect(r.respostas[15]).toBeNull();
+    expect(r.respostas[19]).toBe('E');
+    expect(r.respostas.filter(x => x !== null)).toHaveLength(9);
+  }
+  it('cartão-resposta: foto de perto, com o texto da prova em volta', () => {
+    const geo = geometriaFolha(itens20, 3);
+    const k = 7.5, ox = 70, oy = 60; // ~7,5 px/mm: cartão ocupando boa parte da foto
+    const cantos = geo.marcadores.map(([x, y]) => [ox + x * k, oy + y * k] as P);
+    const f = fotografar(marcas20, cantos, 900, 1400, 11, 3, itens20, true);
+    conferir20(lerFolhaOMR(f.img, itens20, f.qr, 3));
+  });
+  it('cartão-resposta: inclinado, em perspectiva e deitado', () => {
+    const f = fotografar(marcas20, [[1180, 130], [1160, 700], [150, 740], [120, 90]], 1300, 850, 13, 3, itens20, true);
+    conferir20(lerFolhaOMR(f.img, itens20, f.qr, 3));
+  });
+  it('cartão-resposta: de cabeça para baixo', () => {
+    const f = fotografar(marcas20, [[820, 1300], [180, 1290], [170, 90], [840, 80]], 1000, 1400, 17, 3, itens20, true);
+    conferir20(lerFolhaOMR(f.img, itens20, f.qr, 3));
+  });
+  it('geometria do cartão: cabe na coluna da prova', () => {
+    for (const n of [1, 5, 10, 20, 30]) {
+      const lista = Array.from({ length: n }, (_, i) => (i === 0 ? { tipo: 'disc' as const, nAlt: 0 } : { tipo: 'me' as const, nAlt: 5 }));
+      const g = geometriaFolha(lista, 3);
+      const d = dimensoesCartao(g);
+      expect(d.largura).toBeLessThanOrEqual(87.5);
+      expect(d.altura).toBeLessThan(250);
+      expect(cabeNoCartao(lista)).toBe(true);
+      for (const [x, y] of g.marcadores) { expect(x).toBeGreaterThanOrEqual(3.5); expect(y).toBeGreaterThanOrEqual(3.5); }
+    }
+    expect(cabeNoCartao(Array.from({ length: 31 }, () => ({ tipo: 'me' as const, nAlt: 5 })))).toBe(false);
   });
 
   it('geometria nova: área compacta e marcadores dentro da página', () => {

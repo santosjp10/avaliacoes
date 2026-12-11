@@ -482,6 +482,17 @@ i.b { position: absolute; font-style: normal; font-family: var(--fonte); border:
 .qr-zona { position: absolute; image-rendering: pixelated; }
 .folha .rodape-imp { top: 289mm; bottom: auto; }
 
+.bloco-cartao { break-inside: avoid; page-break-inside: avoid; margin-top: 5mm; font-family: var(--fonte); }
+.questoes.cols-1 .bloco-cartao { width: 87.5mm; margin-left: auto; margin-right: auto; }
+.tit-cartao { font-size: 7.5pt; color: #222; margin: 0 0 3mm; line-height: 1.5; }
+.tit-cartao .exemplo { margin-left: 0; display: flex; }
+.cartao { position: relative; }
+.cartao .lin-abs .n { font-size: 8.5pt; padding-right: 1mm; }
+.cartao .disc-campo { font-size: 7pt; }
+.cartao .nota-box { width: 10mm; height: 5mm; }
+.segmentos button:disabled { opacity: .4; cursor: not-allowed; }
+.chk-barra { display: inline-flex; align-items: center; gap: 6px; font-size: .85rem; color: #fff; cursor: pointer; white-space: nowrap; }
+.aviso-barra { max-width: 210mm; margin: 10px auto 0; background: #fff4cc; border: 1px solid #e0c766; border-radius: 8px; padding: 8px 12px; font-size: .85rem; }
 .gabarito-prof .cab-gab { border-bottom: 2px solid #000; padding-bottom: 3mm; margin-bottom: 5mm; }
 .gabarito-prof h1 { font-size: 15pt; }
 .gab-versao { margin-bottom: 5mm; break-inside: avoid; }
