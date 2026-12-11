@@ -8,7 +8,12 @@ import type { Pareamento } from '../core/payload';
 import { qrPareamento } from '../core/payload';
 import { aviso, escolherArquivo, useQr } from '../ui/base';
 import { backupProtegido, baixar, gerarBackup, restaurarBackup } from '../data/backup';
-import { fmtData } from '../core/util';
+import { fmtData, novoId } from '../core/util';
+import type { Aluno, Turma } from '../core/types';
+import { manterMarcas, ordenarAlunos } from '../core/alunos';
+import { ColarLista } from './AvaliacaoEditor';
+import { PainelPerfis } from '../ui/Perfis';
+import { PainelBackupAuto } from '../ui/BackupAuto';
 import { PainelSobre } from '../ui/Sobre';
 import { BotaoInstalar, rodandoInstalado } from '../ui/Instalar';
 
@@ -67,6 +72,10 @@ export function Ajustes() {
           : <><p>Instale o Avaliações no computador e no celular para abri-lo pelo ícone, em tela própria, e usá-lo sem internet. É gratuito e não usa loja de aplicativos.</p><BotaoInstalar className="btn btn-primario" /></>}
       </section>
 
+      <TurmasSalvas />
+
+      <PainelPerfis />
+
       <section className="painel">
         <h2 className="titulo-painel">Parear o celular</h2>
         <p>O Corretor no celular precisa da sua <b>chave de professor</b> para ler o gabarito cifrado nas folhas. Faça isso <b>uma vez</b>: abra o app no celular, toque em <i>Parear com o Estúdio</i> e aponte para o QR abaixo.</p>
@@ -100,6 +109,7 @@ export function Ajustes() {
         </div>
         <p className="dica">Quer só levar suas <b>questões</b> para outro computador ou trocar com colegas? Use <a href="#/questoes">Banco de questões → Exportar / Importar</a>: a importação junta as questões às que já existem, sem apagar nada. A restauração do backup, ao contrário, substitui todos os dados.</p>
         <p className="dica">O backup inclui a chave de professor; sem ela, folhas já impressas não podem ser lidas por um novo aparelho. Por isso, prefira proteger o arquivo com senha — e não esqueça a senha.</p>
+        <PainelBackupAuto />
       </section>
 
       <section className="painel">
@@ -114,5 +124,55 @@ export function Ajustes() {
 
       <PainelSobre />
     </div>
+  );
+}
+
+/** Turmas salvas: listas de alunos reutilizadas nas avaliações (Folhas personalizadas → Usar turma salva). */
+function TurmasSalvas() {
+  const turmas = useLiveQuery(() => db.turmas.orderBy('nome').toArray(), []) ?? [];
+  const [editando, setEditando] = useState<Turma | 'nova' | null>(null);
+
+  async function gravar(t: Turma | null, alunos: Aluno[]) {
+    const agora = Date.now();
+    if (t) { await db.turmas.update(t.id, { alunos: manterMarcas(alunos, t.alunos), atualizadaEm: agora }); aviso(`Turma "${t.nome}" atualizada.`); return; }
+    const nome = prompt('Nome da turma (ex.: 7º ano B — 2027):')?.trim();
+    if (!nome) return;
+    await db.turmas.put({ id: novoId(), nome, alunos, criadaEm: agora, atualizadaEm: agora });
+    aviso(`Turma "${nome}" criada.`);
+  }
+  async function renomear(t: Turma) {
+    const nome = prompt('Novo nome da turma:', t.nome)?.trim();
+    if (nome && nome !== t.nome) await db.turmas.update(t.id, { nome, atualizadaEm: Date.now() });
+  }
+  async function excluir(t: Turma) {
+    if (confirm(`Excluir a turma "${t.nome}"? As avaliações que já usam esta lista não mudam.`)) { await db.turmas.delete(t.id); aviso('Turma excluída.'); }
+  }
+
+  return (
+    <section className="painel">
+      <h2 className="titulo-painel">Turmas salvas</h2>
+      <p>Cadastre cada turma <b>uma vez</b> e reutilize a lista de alunos em todas as avaliações: na avaliação publicada, em <i>Folhas personalizadas por aluno</i>, escolha <b>Usar turma salva</b>.</p>
+      {turmas.length > 0 && (
+        <ul className="lista-turmas">
+          {turmas.map(t => {
+            const amp = t.alunos.filter(a => a.ampliada).length;
+            return (
+              <li key={t.id}>
+                <b>{t.nome}</b>
+                <span className="dica">{t.alunos.length} aluno(s){amp ? ` · ${amp} com prova ampliada` : ''}</span>
+                <button className="btn btn-sm" onClick={() => setEditando(t)}>Editar lista</button>
+                <button className="btn btn-sm" onClick={() => renomear(t)}>Renomear</button>
+                <button className="btn btn-sm btn-perigo" onClick={() => excluir(t)}>Excluir</button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      <button className="btn" onClick={() => setEditando('nova')}>+ Nova turma</button>
+      {editando && (
+        <ColarLista titulo={editando === 'nova' ? 'Nova turma' : `Turma ${editando.nome}`} inicial={editando === 'nova' ? [] : ordenarAlunos(editando.alunos)}
+          aoFechar={() => setEditando(null)} aoSalvar={l => { gravar(editando === 'nova' ? null : editando, l); setEditando(null); }} />
+      )}
+    </section>
   );
 }

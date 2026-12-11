@@ -34,6 +34,13 @@ export function lerListaAlunos(texto: string): Aluno[] {
   return out;
 }
 
+/** Ao reeditar a lista colada, mantém as marcações (prova ampliada) de quem já estava nela. */
+export function manterMarcas(novos: Aluno[], antigos: Aluno[]): Aluno[] {
+  const chave = (a: Aluno) => (a.matricula || a.nome).toLowerCase();
+  const marcados = new Set(antigos.filter(a => a.ampliada).map(chave));
+  return novos.map(a => (marcados.has(chave(a)) ? { ...a, ampliada: true } : a));
+}
+
 export function ordenarAlunos(lista: Aluno[]): Aluno[] {
   return [...lista].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
 }

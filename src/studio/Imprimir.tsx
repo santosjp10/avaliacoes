@@ -12,6 +12,7 @@ import { qrFolha } from '../core/payload';
 import { CARTAO, GRADE, MARCADOR, cabeNoCartao, dimensoesCartao, geometriaFolha } from '../core/folha';
 import { LETRAS, fmtNum } from '../core/util';
 import { useRota } from '../ui/base';
+import { Texto } from '../ui/Texto';
 
 type Tipo = 'prova' | 'folha' | 'completo' | 'lote' | 'gabarito';
 
@@ -27,6 +28,8 @@ export function Imprimir({ id }: { id: string }) {
   const copias = Math.min(200, Math.max(1, Number(params.get('copias') ?? 1)));
   const personalizado = params.get('personalizado') === '1';
   const [pref, setPref] = useState<PrefImpressao>(PREF_PADRAO);
+  // prova ampliada para todos: escolha de cada impressão (não fica lembrada)
+  const [ampliadaTodos, setAmpliadaTodos] = useState(false);
   const mudar = (p: Partial<PrefImpressao>) => setPref(x => { const n = { ...x, ...p }; void gravarConfig(CHAVE_PREF, n); return n; });
   const [av, setAv] = useState<Avaliacao | null | undefined>();
   const [qrs, setQrs] = useState<Record<string, string>>({});
@@ -79,7 +82,7 @@ export function Imprimir({ id }: { id: string }) {
   const cabe = cabeNoCartao(av.snapshot!.map(q => ({ tipo: q.tipo, nAlt: q.tipo === 'me' ? q.alternativas.length : q.tipo === 'vf' ? 2 : 0 })));
   const cartao = pref.cartao && cabe;
   const prova = (key: string, v: Versao, chaveQr: string, aluno?: Aluno) => (
-    <Prova key={key} av={av} v={v} qr={qrs[chaveQr]} colunas={colunas} aluno={aluno} creditos={creditos} dividir={dividir} qrCartao={cartao ? qrs[`c:${chaveQr}`] : undefined} />
+    <Prova key={key} av={av} v={v} qr={qrs[chaveQr]} colunas={colunas} aluno={aluno} creditos={creditos} dividir={dividir} ampliada={ampliadaTodos || !!aluno?.ampliada} qrCartao={cartao ? qrs[`c:${chaveQr}`] : undefined} />
   );
   if (tipo === 'gabarito') paginas.push(<GabaritoProfessor key="g" av={av} />);
   else if (tipo === 'lote' && personalizado) {
@@ -103,10 +106,11 @@ export function Imprimir({ id }: { id: string }) {
   const descricao = tipo === 'lote' && personalizado ? `${doc} personalizadas para ${turma.length} aluno(s), em ordem alfabética`
     : tipo === 'lote' ? `${doc} para ${copias} aluno(s), versões alternadas` : tipo === 'gabarito' ? 'Gabarito do professor — não distribuir' : `Versão ${umaVersao.nome}`;
   const temBancoAberto = !!atribuicao(av.snapshot!);
+  const nAmpliadas = tipo === 'lote' && personalizado ? turma.filter(a => a.ampliada).length : 0;
   return (
     <div className="impressao">
       <div className="barra-impressao nao-imprimir">
-        <div><strong>{av.titulo}</strong> · {descricao}</div>
+        <div><strong>{av.titulo}</strong> · {descricao}{nAmpliadas > 0 && !ampliadaTodos ? ` · ${nAmpliadas} prova(s) ampliada(s)` : ''}</div>
         <div className="acoes">
           {tipo !== 'folha' && tipo !== 'gabarito' && (<>
             <div className="segmentos pequeno">
@@ -117,6 +121,9 @@ export function Imprimir({ id }: { id: string }) {
               <button className={!cartao ? 'ativo' : ''} onClick={() => mudar({ cartao: false })}>Folha de respostas separada</button>
               <button className={cartao ? 'ativo' : ''} disabled={!cabe} onClick={() => mudar({ cartao: true })}>Cartão na prova</button>
             </div>
+            <label className="chk-barra" title="Fonte grande, uma coluna e mais espaço, para estudantes com baixa visão. Na impressão personalizada, os alunos marcados na lista já recebem a prova ampliada.">
+              <input type="checkbox" checked={ampliadaTodos} onChange={e => setAmpliadaTodos(e.target.checked)} /> Prova ampliada
+            </label>
             <label className="chk-barra" title="Uma questão que não cabe no espaço restante continua na coluna ou página seguinte, em vez de pular inteira (economiza papel). O enunciado nunca fica sozinho, e cada alternativa e imagem fica inteira.">
               <input type="checkbox" checked={dividir} onChange={e => mudar({ dividir: e.target.checked })} /> Dividir questões
             </label>
@@ -192,11 +199,12 @@ function ImagensQuestao({ q, pos }: { q: Questao; pos: 'acima' | 'abaixo' }) {
   return <>{imgs.map((i, k) => <img key={k} className="img-questao" src={i.src} alt="" />)}</>;
 }
 
-function Prova({ av, v, qr, colunas, aluno, creditos, dividir, qrCartao }: { av: Avaliacao; v: Versao; qr?: string; colunas: 1 | 2; aluno?: Aluno; creditos: boolean; dividir: boolean; qrCartao?: string }) {
+function Prova({ av, v, qr, colunas: colunasPref, aluno, creditos, dividir, qrCartao, ampliada }: { av: Avaliacao; v: Versao; qr?: string; colunas: 1 | 2; aluno?: Aluno; creditos: boolean; dividir: boolean; qrCartao?: string; ampliada?: boolean }) {
+  const colunas = ampliada ? 1 : colunasPref;
   const pesos = av.pesos!;
   const uniforme = pesos.every(p => p === pesos[0]);
   return (
-    <section className="pagina prova">
+    <section className={`pagina prova${ampliada ? ' ampliada' : ''}`}>
       <CabecalhoInstitucional av={av} />
       <Cabecalho av={av} v={v} qr={qr} aluno={aluno} semDisciplina={temCabecalhoInstitucional(av)} subtitulo={`${v.ordem.length} questões · Valor: ${fmtNum(valorTotal(av), 2)} pontos${uniforme ? ` (${fmtNum(pesos[0], 2)} cada)` : ''}`} />
       {av.instrucoes && <p className="instrucoes">{av.instrucoes}</p>}
@@ -211,13 +219,13 @@ function Prova({ av, v, qr, colunas, aluno, creditos, dividir, qrCartao }: { av:
             <div key={pos} className="questao">
               <ImagensQuestao q={q} pos="acima" />
               <div className={direita.length ? 'com-lateral' : ''}>
-                <p className="enunciado-imp"><b>{pos + 1}.</b> {!uniforme && <span className="valor-q">({fmtNum(pesos[idx], 2)} pt)</span>} {q.tipo === 'vf' && <span className="valor-q">(V ou F)</span>} {q.enunciado}</p>
+                <p className="enunciado-imp"><b>{pos + 1}.</b> {!uniforme && <span className="valor-q">({fmtNum(pesos[idx], 2)} pt)</span>} {q.tipo === 'vf' && <span className="valor-q">(V ou F)</span>} <Texto texto={q.enunciado} /></p>
                 {direita.map((i, k) => <img key={k} className="img-questao lateral" src={i.src} alt="" />)}
               </div>
               <ImagensQuestao q={q} pos="abaixo" />
               {q.tipo === 'me' && (
                 <ol className="alts-imp">
-                  {alternativasNaVersao(q, v).map((a, i) => <li key={a.id}><span className="letra">{LETRAS[i]}</span>{a.texto}</li>)}
+                  {alternativasNaVersao(q, v).map((a, i) => <li key={a.id}><span className="letra">{LETRAS[i]}</span><span><Texto texto={a.texto} /></span></li>)}
                 </ol>
               )}
               {q.tipo === 'disc' && Array.from({ length: q.linhas }, (_, i) => <div key={i} className="linha-escrita" />)}
@@ -227,7 +235,7 @@ function Prova({ av, v, qr, colunas, aluno, creditos, dividir, qrCartao }: { av:
         {qrCartao && <CartaoResposta av={av} v={v} qr={qrCartao} />}
         {/* créditos e rodapé dentro do fluxo das colunas: nunca vão sozinhos para uma página nova */}
         {creditos && atribuicao(av.snapshot!) && <p className="atribuicao">{atribuicao(av.snapshot!)}</p>}
-        <footer className="rodape-imp rodape-fluxo">{av.codigo} · Versão {v.nome}</footer>
+        <footer className="rodape-imp rodape-fluxo">{av.codigo} · Versão {v.nome}{ampliada ? ' · Prova ampliada' : ''}</footer>
       </div>
     </section>
   );
@@ -340,9 +348,9 @@ function GabaritoProfessor({ av }: { av: Avaliacao }) {
           <h2>Critérios das discursivas</h2>
           {discs.map(({ q, idx }) => (
             <div key={q.id} className="crit">
-              <p><b>{q.enunciado.slice(0, 140)}{q.enunciado.length > 140 ? '…' : ''}</b> <span className="valor-q">({fmtNum(av.pesos![idx], 2)} pt)</span></p>
+              <p><b><Texto texto={q.enunciado} max={140} /></b> <span className="valor-q">({fmtNum(av.pesos![idx], 2)} pt)</span></p>
               <p className="pos-versoes">Posição: {av.versoes!.map(v => `${v.nome} → ${v.ordem.indexOf(idx) + 1}`).join(' · ')}</p>
-              <p>{q.criterio || <i>Sem critério cadastrado.</i>}</p>
+              <p>{q.criterio ? <Texto texto={q.criterio} /> : <i>Sem critério cadastrado.</i>}</p>
             </div>
           ))}
         </div>

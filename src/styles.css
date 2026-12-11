@@ -113,6 +113,20 @@ textarea.campo { resize: vertical; line-height: 1.5; }
 .ico-texto { display: inline-block; padding: 0 5px; border: 1px solid var(--borda); border-radius: 6px; line-height: 1.2; }
 .btn-link { background: none; border: 0; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; padding: 6px; }
 .instalar-corretor { text-align: center; margin-top: 14px; }
+.barra-formula { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 6px 0 4px; }
+.rotulo-barra { font-size: .78rem; font-weight: 800; color: var(--tinta2); margin-right: 4px; }
+.btn-formula { min-width: 34px; height: 30px; padding: 0 8px; border: 1px solid var(--borda); background: var(--branco); border-radius: 7px; font: inherit; font-size: .85rem; cursor: pointer; color: var(--tinta); }
+.btn-formula:hover { background: var(--papel2); }
+.btn-formula.simbolo { min-width: 28px; padding: 0 4px; }
+.sep-barra { width: 1px; height: 20px; background: var(--borda); margin: 0 4px; }
+.ajuda-formula { background: var(--papel2); border-radius: 8px; padding: 8px 12px; font-size: .85rem; margin-bottom: 8px; line-height: 1.6; }
+.previa-formula { background: var(--branco); border: 1px dashed var(--borda); border-radius: 8px; padding: 6px 10px; margin: -4px 0 10px; font-size: .95rem; }
+.previa-formula small { color: var(--tinta3); font-weight: 700; margin-right: 6px; }
+.previa-formula.alt { margin: 4px 0 0; padding: 4px 8px; }
+.alt-campo { flex: 1; min-width: 0; }
+.formula .katex { font-size: 1.05em; }
+.formula-destaque { display: block; margin: 4px 0; }
+.alts-imp li > span:last-child { flex: 1; }
 .primeiros-passos { border: 2px solid var(--amarelo); }
 .pp-topo { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
 .pp-topo h2 { font-size: 1.15rem; margin-bottom: 4px; }
@@ -259,6 +273,24 @@ textarea.campo { resize: vertical; line-height: 1.5; }
 .lista-turma { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; max-height: 180px; overflow-y: auto; }
 .tag-aluno { display: inline-flex; align-items: center; gap: 6px; background: var(--papel); border: 1px solid var(--borda); border-radius: 20px; padding: 3px 4px 3px 10px; font-size: .78rem; }
 .tag-aluno small { color: var(--tinta3); }
+button.tag-aluno { font: inherit; font-size: .78rem; color: var(--tinta); cursor: pointer; }
+button.tag-aluno:hover { border-color: var(--tinta2); }
+.tag-aluno.ampliada { background: #e6f0ff; border-color: #1d4ed8; }
+.tela-bloqueio { min-height: 100dvh; display: grid; place-items: center; background: var(--tinta); padding: 20px; }
+.cartao-bloqueio { background: var(--branco); border-radius: 18px; padding: 28px 26px; width: min(380px, 100%); display: grid; gap: 12px; text-align: center; }
+.cartao-bloqueio .rotulo { text-align: left; }
+.cartao-bloqueio .marca-icone.grande { width: 52px; height: 52px; font-size: 1.6rem; margin: 0 auto; border-radius: 14px; }
+.lista-perfis { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.lista-perfis .btn { width: 100%; justify-content: center; }
+.erro-texto { color: var(--vermelho, #b00020); font-weight: 700; }
+.perfil-lateral { display: flex; flex-direction: column; gap: 2px; font-size: .78rem; color: #cfcfcf; padding: 6px 8px; border-top: 1px solid #2a2a2a; }
+.perfil-lateral a { color: #cfcfcf; }
+.bloco-auto { border-top: 1px solid var(--borda); margin-top: 14px; padding-top: 12px; }
+.bloco-auto h3 { font-size: 1rem; margin-bottom: 4px; }
+.faixa-backup { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; background: #e6f0ff; border-bottom: 1px solid #9db7e8; padding: 6px 12px; font-size: .85rem; }
+.lista-turmas { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 8px; }
+.lista-turmas li { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--papel); border-radius: 10px; padding: 8px 12px; }
+.lista-turmas li b { flex: 1; min-width: 160px; }
 .tag-aluno i { font-style: normal; font-weight: 800; font-size: .7rem; background: var(--amarelo); border-radius: 10px; padding: 1px 7px; }
 .previa-turma { margin: 0; padding: 8px 8px 8px 34px; max-height: 330px; overflow-y: auto; background: var(--papel); border-radius: var(--r); font-size: .85rem; }
 .previa-turma small { color: var(--tinta3); }
@@ -445,6 +477,7 @@ small.ruim { color: var(--vermelho); font-weight: 700; }
   /* celular: barra superior fina + menu fixo embaixo, ao alcance do polegar */
   .lateral { position: sticky; z-index: 50; height: auto; flex-direction: row; align-items: center; justify-content: space-between; padding: 8px 12px; gap: 8px; }
   .marca small, .lembrete, .lateral > .versao-app, .lateral > .credito-app { display: none; }
+  .perfil-lateral { border: 0; padding: 0; flex-direction: row; gap: 8px; align-items: center; }
   .marca-icone { width: 28px; height: 28px; }
   .menu { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; flex-direction: row; justify-content: space-around; gap: 0; background: var(--tinta); border-top: 1px solid #2a2a2a; padding: 4px 2px calc(4px + env(safe-area-inset-bottom)); }
   .menu a { flex: 1; flex-direction: column; gap: 2px; padding: 6px 2px; font-size: .68rem; text-align: center; border-radius: 8px; min-width: 0; }
@@ -510,6 +543,24 @@ small.ruim { color: var(--vermelho); font-weight: 700; }
 .alts-imp li { display: flex; gap: 2mm; align-items: baseline; }
 .alts-imp .letra { font-family: var(--fonte); font-weight: 700; font-size: 8.5pt; border: 1px solid #000; border-radius: 50%; width: 4.6mm; height: 4.6mm; display: inline-grid; place-items: center; flex-shrink: 0; }
 .linha-escrita { border-bottom: 0.6px solid #999; height: 7.5mm; }
+/* Prova ampliada: fonte grande, uma coluna, mais espaço (baixa visão). O cartão-resposta mantém o tamanho da leitura óptica. */
+.pagina.prova.ampliada { font-size: 15pt; line-height: 1.55; }
+.ampliada .instrucoes { font-size: 12pt; }
+.ampliada .cab-meta { font-size: 11pt; }
+.ampliada .campo-linha { height: 12mm; }
+.ampliada .campo-linha b { font-size: 13pt; }
+.ampliada .campo-linha span { font-size: 9pt; }
+.ampliada .questao { margin-bottom: 8mm; }
+.ampliada .enunciado-imp { margin-bottom: 3mm; }
+.ampliada .alts-imp { gap: 2.5mm; padding-left: 6mm; }
+.ampliada .alts-imp .letra { width: 7mm; height: 7mm; font-size: 12pt; }
+.ampliada .linha-escrita { height: 11mm; }
+.ampliada .img-questao { max-height: 120mm; }
+.ampliada .valor-q { font-size: 11pt; }
+.ampliada .tit-cartao { font-size: 11pt; }
+.ampliada .rodape-imp { font-size: 10pt; }
+.ampliada .cab-inst-nome { font-size: 15pt; }
+.ampliada .cab-inst-linha span { font-size: 13pt; }
 .rodape-imp { position: absolute; bottom: 6mm; left: 14mm; right: 14mm; font-size: 7pt; color: #777; text-align: center; }
 
 .folha { padding: 16mm 17mm; }

@@ -3,15 +3,16 @@
 // Avaliações — Estúdio e Corretor · https://github.com/santosjp10/avaliacoes
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import type { Aluno, Avaliacao, Questao } from '../core/types';
-import { lerListaAlunos, ordenarAlunos } from '../core/alunos';
+import type { Aluno, Avaliacao, Questao, Turma } from '../core/types';
+import { lerListaAlunos, manterMarcas, ordenarAlunos } from '../core/alunos';
 import { db, gravarConfig } from '../data/db';
 import { Modal, aviso, ir, Vazio } from '../ui/base';
 import { gerarVersoes, itensDaVersao, validarParaPublicar, valorTotal } from '../core/gabarito';
-import { fmtNum, NOMES_VERSAO } from '../core/util';
+import { fmtNum, NOMES_VERSAO, novoId } from '../core/util';
 import { CartaoQuestao, Filtros, filtrarQuestoes, ROTULO_TIPO, type Filtro, anosPresentes } from './Banco';
 import { QuestaoEditor, questaoNova } from './QuestaoEditor';
 import { CHAVE_CABECALHO, duplicarComoRascunho } from './Avaliacoes';
+import { Texto } from '../ui/Texto';
 
 export function AvaliacaoEditor({ id }: { id: string }) {
   const av = useLiveQuery(() => db.avaliacoes.get(id), [id]);
@@ -98,7 +99,7 @@ function Rascunho({ inicial }: { inicial: Avaliacao }) {
                 <li key={it.questaoId}>
                   <span className="num">{i + 1}</span>
                   {q ? <span className={`tag tag-${q.tipo}`}>{ROTULO_TIPO[q.tipo]}</span> : <span className="tag">?</span>}
-                  <span className="txt" title={q?.enunciado}>{q ? q.enunciado : 'Questão removida do banco'}</span>
+                  <span className="txt" title={q?.enunciado}>{q ? <Texto texto={q.enunciado} max={160} /> : 'Questão removida do banco'}</span>
                   <label className="peso">pts<input className="campo campo-sm" type="number" min={0.1} step={0.1} value={it.peso}
                     onChange={e => set({ itens: av.itens.map((x, j) => j === i ? { ...x, peso: Number(e.target.value) } : x) })} /></label>
                   <button className="btn-icone" aria-label="Subir" disabled={i === 0} onClick={() => mover(i, -1)}>↑</button>
@@ -208,13 +209,31 @@ function Publicada({ av }: { av: Avaliacao }) {
 
 function Turma({ av, abrir }: { av: Avaliacao; abrir: (q: string) => void }) {
   const [colando, setColando] = useState(false);
-  const outras = useLiveQuery(() => db.avaliacoes.filter(a => a.id !== av.id && (a.alunos?.length ?? 0) > 0).toArray(), [av.id]) ?? [];
+  const turmas = useLiveQuery(() => db.turmas.orderBy('nome').toArray(), []) ?? [];
   const alunos = ordenarAlunos(av.alunos ?? []);
+  const nAmpliada = alunos.filter(a => a.ampliada).length;
 
-  async function salvar(lista: Aluno[]) {
+  async function salvar(lista: Aluno[], silencioso = false) {
     await db.avaliacoes.update(av.id, { alunos: lista, atualizadaEm: Date.now() });
-    aviso(`Lista com ${lista.length} aluno(s) salva.`);
+    if (!silencioso) aviso(`Lista com ${lista.length} aluno(s) salva.`);
   }
+
+  async function usarTurma(t: Turma) {
+    await db.avaliacoes.update(av.id, { alunos: t.alunos, turma: av.turma || t.nome, atualizadaEm: Date.now() });
+    aviso(`Turma "${t.nome}" (${t.alunos.length} alunos) aplicada a esta avaliação.`);
+  }
+
+  async function salvarComoTurma() {
+    const nome = prompt('Nome da turma (ex.: 7º ano B — 2027):', av.turma || '')?.trim();
+    if (!nome) return;
+    const existente = turmas.find(t => t.nome.toLowerCase() === nome.toLowerCase());
+    if (existente && !confirm(`Já existe a turma "${existente.nome}". Substituir a lista dela por esta?`)) return;
+    const agora = Date.now();
+    await db.turmas.put({ id: existente?.id ?? novoId(), nome, alunos, criadaEm: existente?.criadaEm ?? agora, atualizadaEm: agora });
+    aviso(`Turma "${nome}" salva. Ela aparece em "Usar turma salva" nas próximas avaliações.`);
+  }
+
+  const alternarAmpliada = (a: Aluno) => salvar((av.alunos ?? []).map(x => (x === a || (x.nome === a.nome && x.matricula === a.matricula)) ? { ...x, ampliada: !x.ampliada } : x), true);
 
   return (
     <section className="painel">
@@ -222,30 +241,36 @@ function Turma({ av, abrir }: { av: Avaliacao; abrir: (q: string) => void }) {
       <p className="dica">Cada aluno recebe prova e folha com <b>nome e matrícula já impressos</b> (as versões se alternam em ordem alfabética). Na correção, o celular identifica o aluno pelo QR — não é preciso digitar nada.</p>
       {alunos.length > 0 && (
         <div className="lista-turma">
-          {alunos.slice(0, 60).map((a, i) => <span key={i} className="tag-aluno"><b>{a.nome}</b>{a.matricula && <small>{a.matricula}</small>}<i>{av.versoes![i % av.versoes!.length].nome}</i></span>)}
-          {alunos.length > 60 && <span className="tag-aluno">+ {alunos.length - 60}</span>}
+          {alunos.map((a, i) => (
+            <button key={i} type="button" className={`tag-aluno ${a.ampliada ? 'ampliada' : ''}`} aria-pressed={!!a.ampliada}
+              title={a.ampliada ? 'Recebe prova ampliada. Clique para desmarcar.' : 'Clique para marcar: este aluno recebe a prova ampliada (fonte grande).'} onClick={() => alternarAmpliada(a)}>
+              <b>{a.ampliada && '🔍 '}{a.nome}</b>{a.matricula && <small>{a.matricula}</small>}<i>{av.versoes![i % av.versoes!.length].nome}</i>
+            </button>
+          ))}
         </div>
       )}
+      {alunos.length > 0 && <p className="dica">Clique no nome de quem precisa de <b>prova ampliada</b> (fonte grande, uma coluna){nAmpliada ? ` — ${nAmpliada} marcado(s)` : ''}. Na impressão personalizada, só esses alunos recebem a versão ampliada.</p>}
       <div className="linha-imprimir">
         {alunos.length > 0 && <button className="btn btn-primario" onClick={() => abrir('tipo=lote&personalizado=1')}>🖨 Prova + folha personalizadas ({alunos.length})</button>}
         <button className="btn" onClick={() => setColando(true)}>{alunos.length ? 'Editar lista' : '📋 Colar lista da turma'}</button>
-        {outras.length > 0 && (
-          <select className="campo campo-sm" value="" aria-label="Copiar lista de outra avaliação" onChange={e => { const o = outras.find(x => x.id === e.target.value); if (o) salvar(o.alunos!); }}>
-            <option value="">Copiar lista de outra avaliação…</option>
-            {outras.map(o => <option key={o.id} value={o.id}>{o.titulo || o.codigo} ({o.alunos!.length})</option>)}
+        {turmas.length > 0 && (
+          <select className="campo campo-sm" value="" aria-label="Usar turma salva" onChange={e => { const t = turmas.find(x => x.id === e.target.value); if (t) usarTurma(t); }}>
+            <option value="">👥 Usar turma salva…</option>
+            {turmas.map(t => <option key={t.id} value={t.id}>{t.nome} ({t.alunos.length})</option>)}
           </select>
         )}
+        {alunos.length > 0 && <button className="btn" onClick={salvarComoTurma}>💾 Salvar como turma</button>}
       </div>
-      {colando && <ColarLista inicial={alunos} aoFechar={() => setColando(false)} aoSalvar={l => { salvar(l); setColando(false); }} />}
+      {colando && <ColarLista inicial={alunos} aoFechar={() => setColando(false)} aoSalvar={l => { salvar(manterMarcas(l, alunos)); setColando(false); }} />}
     </section>
   );
 }
 
-function ColarLista({ inicial, aoFechar, aoSalvar }: { inicial: Aluno[]; aoFechar: () => void; aoSalvar: (l: Aluno[]) => void }) {
+export function ColarLista({ inicial, aoFechar, aoSalvar, titulo = 'Lista da turma' }: { inicial: Aluno[]; aoFechar: () => void; aoSalvar: (l: Aluno[]) => void; titulo?: string }) {
   const [txt, setTxt] = useState(inicial.map(a => [a.nome, a.matricula].filter(Boolean).join('\t')).join('\n'));
   const lista = lerListaAlunos(txt);
   return (
-    <Modal titulo="Lista da turma" aoFechar={aoFechar} largo
+    <Modal titulo={titulo} aoFechar={aoFechar} largo
       rodape={<><span className="total-modal">{lista.length} aluno(s) reconhecido(s)</span><button className="btn" onClick={aoFechar}>Cancelar</button><button className="btn btn-primario" onClick={() => aoSalvar(lista)}>Salvar lista</button></>}>
       <p className="dica">Cole aqui as colunas <b>Nome</b> e <b>Matrícula</b> copiadas da planilha ou do sistema acadêmico — uma pessoa por linha. Também funciona com “Nome; Matrícula” ou só o nome.</p>
       <div className="grade-2">

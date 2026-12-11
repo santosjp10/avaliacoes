@@ -59,7 +59,15 @@ export interface Versao {
   alternativas: Record<string, string[]>;
 }
 
-export interface Aluno { nome: string; matricula: string }
+export interface Aluno {
+  nome: string;
+  matricula: string;
+  /** Recebe a prova ampliada (fonte grande, uma coluna) na impressão personalizada. */
+  ampliada?: boolean;
+}
+
+/** Turma salva para reutilizar a lista de alunos em várias avaliações. */
+export interface Turma { id: string; nome: string; alunos: Aluno[]; criadaEm: number; atualizadaEm: number }
 
 export type PoliticaAnulacao = 'todos' | 'excluir';
 
