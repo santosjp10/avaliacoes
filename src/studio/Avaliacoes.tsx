@@ -3,7 +3,8 @@
 // Avaliações — Estúdio e Corretor · https://github.com/santosjp10/avaliacoes
 import { useLiveQuery } from 'dexie-react-hooks';
 import type { Avaliacao } from '../core/types';
-import { db, lerConfig } from '../data/db';
+import { db, gravarConfig, lerConfig } from '../data/db';
+import { ASSUNTO_EXEMPLO, avaliacaoExemplo, questoesExemplo } from '../core/exemplo';
 import { Vazio, aviso, ir } from '../ui/base';
 import { novoId, fmtNum } from '../core/util';
 import { valorTotal } from '../core/gabarito';
@@ -15,6 +16,58 @@ export function avaliacaoNova(): Avaliacao {
     itens: [], nVersoes: 2, embaralharQuestoes: true, embaralharAlternativas: true,
     status: 'rascunho', criadaEm: agora, atualizadaEm: agora,
   };
+}
+
+const CHAVE_PASSOS = 'primeirosPassosOcultos';
+
+/** Cria 7 questões de Ciências e uma avaliação já publicada, para experimentar imprimir e corrigir. */
+export async function criarExemplo(): Promise<string> {
+  const cab = await lerConfig<CabecalhoPadrao>(CHAVE_CABECALHO);
+  let codigo = 'EXEMPLO-1';
+  for (let n = 2; await db.avaliacoes.where('codigo').equals(codigo).count(); n++) codigo = `EXEMPLO-${n}`;
+  const qs = questoesExemplo();
+  const av = avaliacaoExemplo(qs, codigo, cab ?? {});
+  await db.transaction('rw', db.questoes, db.avaliacoes, async () => { await db.questoes.bulkAdd(qs); await db.avaliacoes.add(av); });
+  return av.id;
+}
+
+/** Guia de primeiro uso: o que é cada parte do app e os 3 passos, com o progresso de cada um. */
+function PrimeirosPassos({ nQuestoes, publicadas, nCorrecoes }: { nQuestoes: number; publicadas: number; nCorrecoes: number }) {
+  const passos = [
+    { feito: nQuestoes > 0, titulo: 'Tenha questões no seu banco', texto: <>Crie questões em <a href="#/questoes">Banco de questões</a> ou copie prontas do <a href="#/compartilhado">Banco compartilhado</a>.</> },
+    { feito: publicadas > 0, titulo: 'Monte e publique uma avaliação', texto: <>Em <b>+ Nova avaliação</b>, escolha as questões e clique em <b>Publicar</b>: o app gera as versões embaralhadas e a prova fica pronta para imprimir.</> },
+    { feito: nCorrecoes > 0, titulo: 'Imprima e corrija pelo celular', texto: <>Imprima as provas. No celular, abra o app (<b>Corretor</b>), ligue-o a este computador uma única vez em <a href="#/ajustes">Ajustes → Parear o celular</a> e fotografe as folhas: a nota sai na hora.</> },
+  ];
+  const feitos = passos.filter(p => p.feito).length;
+  async function exemplo() {
+    try { const id = await criarExemplo(); aviso('Avaliação de exemplo criada: imprima, marque algumas bolhas e corrija pelo celular.'); ir(`avaliacoes/${id}`); }
+    catch (e) { aviso((e as Error).message, 'erro'); }
+  }
+  return (
+    <section className="painel primeiros-passos" aria-label="Primeiros passos">
+      <div className="pp-topo">
+        <div>
+          <h2>👋 Primeiros passos <small>{feitos} de 3</small></h2>
+          <p>O app tem duas partes: o <b>Estúdio</b>, no computador, onde você cria questões e provas, e o <b>Corretor</b>, no celular, que corrige as folhas pela câmera, mesmo sem internet.</p>
+        </div>
+        <button className="btn-icone" title="Ocultar primeiros passos" aria-label="Ocultar primeiros passos" onClick={() => gravarConfig(CHAVE_PASSOS, true)}>✕</button>
+      </div>
+      <ol className="pp-passos">
+        {passos.map((p, i) => (
+          <li key={i} className={p.feito ? 'feito' : ''}>
+            <span className="pp-num" aria-hidden>{p.feito ? '✓' : i + 1}</span>
+            <div><b>{p.titulo}</b>{p.feito && <span className="sr-only"> (concluído)</span>}<p>{p.texto}</p></div>
+          </li>
+        ))}
+      </ol>
+      {publicadas === 0 && (
+        <div className="pp-exemplo">
+          <button className="btn btn-primario" onClick={exemplo}>✨ Criar avaliação de exemplo</button>
+          <span className="dica">Para experimentar em 5 minutos: cria 7 questões de Ciências (assunto “{ASSUNTO_EXEMPLO}”) e uma prova pronta para imprimir. Pode apagar depois.</span>
+        </div>
+      )}
+    </section>
+  );
 }
 
 /** Instituição e curso usados por último: preenchem o cabeçalho das novas avaliações. */
@@ -37,7 +90,7 @@ export function Avaliacoes() {
     const avs = await db.avaliacoes.orderBy('atualizadaEm').reverse().toArray();
     const cont = new Map<string, number>();
     await db.correcoes.each(c => cont.set(c.avaliacaoId, (cont.get(c.avaliacaoId) ?? 0) + 1));
-    return { avs, cont, nQuestoes: await db.questoes.count() };
+    return { avs, cont, nQuestoes: await db.questoes.count(), nCorrecoes: await db.correcoes.count(), passosOcultos: !!(await lerConfig<boolean>(CHAVE_PASSOS)) };
   }, []);
 
   async function nova() {
@@ -58,9 +111,11 @@ export function Avaliacoes() {
   }
 
   if (!dados) return null;
-  const { avs, cont, nQuestoes } = dados;
+  const { avs, cont, nQuestoes, nCorrecoes, passosOcultos } = dados;
+  const publicadas = avs.filter(a => a.status === 'publicada').length;
   return (
     <>
+      {!passosOcultos && <PrimeirosPassos nQuestoes={nQuestoes} publicadas={publicadas} nCorrecoes={nCorrecoes} />}
       <div className="barra-acoes">
         <button className="btn btn-primario" onClick={nova}>+ Nova avaliação</button>
       </div>
