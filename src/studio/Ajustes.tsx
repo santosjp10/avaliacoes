@@ -10,6 +10,7 @@ import { aviso, escolherArquivo, useQr } from '../ui/base';
 import { backupProtegido, baixar, gerarBackup, restaurarBackup } from '../data/backup';
 import { fmtData } from '../core/util';
 import { PainelSobre } from '../ui/Sobre';
+import { BotaoInstalar, rodandoInstalado } from '../ui/Instalar';
 
 export function Ajustes() {
   const [chave, setChave] = useState<Pareamento | null>(null);
@@ -59,6 +60,13 @@ export function Ajustes() {
 
   return (
     <div className="ajustes">
+      <section className="painel">
+        <h2 className="titulo-painel">Instalar o aplicativo</h2>
+        {rodandoInstalado()
+          ? <p>✓ Você está usando o aplicativo <b>instalado</b>.</p>
+          : <><p>Instale o Avaliações no computador e no celular para abri-lo pelo ícone, em tela própria, e usá-lo sem internet. É gratuito e não usa loja de aplicativos.</p><BotaoInstalar className="btn btn-primario" /></>}
+      </section>
+
       <section className="painel">
         <h2 className="titulo-painel">Parear o celular</h2>
         <p>O Corretor no celular precisa da sua <b>chave de professor</b> para ler o gabarito cifrado nas folhas. Faça isso <b>uma vez</b>: abra o app no celular, toque em <i>Parear com o Estúdio</i> e aponte para o QR abaixo.</p>
