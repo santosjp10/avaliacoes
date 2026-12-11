@@ -18,6 +18,7 @@ import { desenharLeitura } from './previa';
 import { abrirEmail, abrirWhatsApp, compartilharArquivo, compartilharTexto, csvResumo, textoAluno, textoResumo, type LinhaResumo } from './envio';
 import { paraCSV } from '../core/csv';
 import { CreditoAutoria } from '../ui/Sobre';
+import { BotaoInstalar } from '../ui/Instalar';
 
 type Tela =
   | { t: 'inicio' }
@@ -152,7 +153,7 @@ export function Corretor() {
       </header>
       <main className="corretor-corpo">
         {tela.t === 'inicio' && <Inicio pareado={!!k} local={!!k?.local} salvarDireto={salvarDireto} ir={t => t.t === 'ler' ? lerFolha() : setTela(t)} />}
-        {tela.t === 'inicio' && <><small className="versao-app escura">versão {VERSAO}</small><CreditoAutoria escura /></>}
+        {tela.t === 'inicio' && <><div className="instalar-corretor"><BotaoInstalar className="btn-link" texto="📲 Instalar no celular" /></div><small className="versao-app escura">versão {VERSAO}</small><CreditoAutoria escura /></>}
         {tela.t === 'parear' && <LeitorQr aoLer={aoLerPareamento} dica="No computador, abra o Estúdio → Ajustes → Mostrar QR de pareamento, e aponte a câmera para ele." />}
         {tela.t === 'ler' && <LeitorQr aoLer={aoLerFolha}
           dica="Enquadre a área de leitura — o QR e as bolhas, com os 4 quadrados pretos visíveis. Pode aproximar o celular. A leitura é automática."

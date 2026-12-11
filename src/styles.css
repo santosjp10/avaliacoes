@@ -103,6 +103,16 @@ textarea.campo { resize: vertical; line-height: 1.5; }
 .nivel-m { background: var(--ambar-claro); color: var(--ambar); }
 .nivel-d { background: var(--vermelho-claro); color: var(--vermelho); }
 .tag-bncc { background: #e6f0ff; color: #1d4ed8; font-family: ui-monospace, monospace; }
+.convite-instalar { display: flex; gap: 14px; align-items: flex-start; }
+.convite-instalar img { border-radius: 14px; flex-shrink: 0; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+.convite-instalar ul { margin: 6px 0 0; padding-left: 18px; }
+.rotulo-passos { font-weight: 800; margin: 14px 0 6px; }
+.passos-instalar { margin: 0 0 10px; padding-left: 22px; display: grid; gap: 8px; }
+.passos-instalar li { line-height: 1.45; }
+.ico-passo { width: 1.2em; height: 1.2em; vertical-align: -0.2em; color: #0a84ff; }
+.ico-texto { display: inline-block; padding: 0 5px; border: 1px solid var(--borda); border-radius: 6px; line-height: 1.2; }
+.btn-link { background: none; border: 0; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; padding: 6px; }
+.instalar-corretor { text-align: center; margin-top: 14px; }
 .chk-termo { display: flex; gap: 10px; align-items: flex-start; background: var(--papel2); border-radius: 10px; padding: 10px 12px; margin: 10px 0; font-size: .88rem; cursor: pointer; }
 .chk-termo input { margin-top: 3px; }
 .componentes-banco { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }

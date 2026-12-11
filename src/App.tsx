@@ -16,13 +16,14 @@ import { Compartilhado } from './studio/Compartilhado';
 import { AvisoAtualizacao, VERSAO } from './ui/Atualizacao';
 import { CreditoAutoria } from './ui/Sobre';
 import { AvisoOrigem } from './ui/Origem';
+import { ConviteInstalar } from './ui/Instalar';
 
 export function App() {
   const { partes } = useRota();
   const [p0, p1, p2] = partes;
 
   if (p0 === 'imprimir' && p1) return <><Imprimir id={p1} /><Avisos /></>;
-  if (p0 === 'corretor') return <><AvisoOrigem /><AvisoAtualizacao /><Corretor /><Avisos /></>;
+  if (p0 === 'corretor') return <><AvisoOrigem /><AvisoAtualizacao /><Corretor /><ConviteInstalar /><Avisos /></>;
 
   let pagina: ReactNode;
   let titulo = 'Avaliações';
@@ -56,6 +57,7 @@ export function App() {
       <main className="principal">
         <AvisoOrigem />
         <AvisoAtualizacao />
+        <ConviteInstalar />
         <header className="topo"><h1>{titulo}</h1></header>
         <div className="conteudo">{pagina}</div>
       </main>
