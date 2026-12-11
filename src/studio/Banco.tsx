@@ -4,13 +4,15 @@
 import { useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import type { Questao } from '../core/types';
-import { db } from '../data/db';
+import { chaveDoEstudio, db } from '../data/db';
 import { Vazio, aviso, escolherArquivo } from '../ui/base';
 import { QuestaoEditor, questaoNova } from './QuestaoEditor';
 import { Contribuir } from './Contribuir';
 import { importarLegado } from '../core/legado';
 import { LETRAS, novoId } from '../core/util';
 import { ANOS } from '../core/compartilhado';
+import { ehArquivoBanco, juntarBanco, montarArquivoBanco, nomeArquivoBanco } from '../core/bancoArquivo';
+import { baixar } from '../data/backup';
 
 export const ROTULO_TIPO = { me: 'ME', vf: 'V/F', disc: 'DISC' } as const;
 
@@ -62,11 +64,34 @@ export function Banco() {
   const disciplinas = useMemo(() => [...new Set((questoes ?? []).map(q => q.disciplina))].sort(), [questoes]);
   const lista = useMemo(() => filtrarQuestoes(questoes ?? [], f), [questoes, f]);
 
+  const filtrando = !!(f.busca.trim() || f.disciplina || f.tipo || f.nivel || f.ano);
+  const descricaoFiltro = [f.disciplina, f.ano, f.tipo && ROTULO_TIPO[f.tipo as Questao['tipo']], f.nivel, f.busca.trim() && `"${f.busca.trim()}"`].filter(Boolean).join(' · ');
+
+  /** Exporta só as questões (todas, ou as que estão na tela com os filtros). */
+  async function exportar() {
+    if (!lista.length) { aviso('Nenhuma questão para exportar.', 'info'); return; }
+    const professor = (await chaveDoEstudio()).professor;
+    const arq = montarArquivoBanco(lista, { professor, descricao: filtrando ? descricaoFiltro : 'Banco completo' });
+    baixar(new Blob([JSON.stringify(arq)], { type: 'application/json' }), nomeArquivoBanco(filtrando ? descricaoFiltro : ''));
+    aviso(`${lista.length} questão(ões) exportada(s). Para usar noutro computador ou com um colega: Banco de questões → Importar.`);
+  }
+
+  /** Importa um arquivo de banco (junta, sem apagar nem duplicar) ou o banco do ProvaSystem. */
   async function importar() {
     const arq = await escolherArquivo('.json,application/json');
     if (!arq) return;
     try {
-      const r = importarLegado(JSON.parse(await arq.text()));
+      const dados = JSON.parse(await arq.text());
+      if (ehArquivoBanco(dados)) {
+        const r = juntarBanco(await db.questoes.toArray(), dados);
+        if (r.novas.length) await db.questoes.bulkAdd(r.novas);
+        const partes = [`${r.novas.length} questão(ões) nova(s) adicionada(s)`];
+        if (r.repetidas) partes.push(`${r.repetidas} já estava(m) no seu banco`);
+        if (r.invalidas) partes.push(`${r.invalidas} com problema ignorada(s)`);
+        aviso(partes.join(' · ') + '. Nada foi apagado.', r.novas.length ? 'ok' : 'info');
+        return;
+      }
+      const r = importarLegado(dados);
       await db.questoes.bulkPut(r.questoes);
       aviso(`${r.questoes.length} questão(ões) importada(s)${r.avisos.length ? ` — ${r.avisos.length} precisam de revisão` : ''}.`, r.avisos.length ? 'info' : 'ok');
       if (r.avisos.length) console.warn(r.avisos);
@@ -91,7 +116,8 @@ export function Banco() {
     <>
       <div className="barra-acoes">
         <button className="btn btn-primario" onClick={() => setEditando(questaoNova(f.disciplina))}>+ Nova questão</button>
-        <button className="btn" onClick={importar} title="Arquivo banco_questoes.json exportado pelo ProvaSystem">Importar do ProvaSystem</button>
+        <button className="btn" onClick={importar} title="Junta ao seu banco as questões de um arquivo exportado por este app (de outro computador ou de um colega), sem apagar nem duplicar. Também aceita o arquivo do ProvaSystem.">⬆ Importar</button>
+        <button className="btn" onClick={exportar} disabled={!lista.length} title={filtrando ? `Exporta só as ${lista.length} questões filtradas (${descricaoFiltro})` : 'Exporta todas as questões do seu banco'}>⬇ Exportar {filtrando ? `${lista.length} filtrada(s)` : 'banco'}</button>
         <a className="btn" href="#/compartilhado">🌐 Banco compartilhado</a>
         <span className="contador">{lista.length} de {questoes.length} questões</span>
       </div>
